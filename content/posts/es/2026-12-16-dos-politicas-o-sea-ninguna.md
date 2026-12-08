@@ -26,7 +26,7 @@ El problema está en la norma. La [RFC 7489](https://www.rfc-editor.org/rfc/rfc7
 
 Había un segundo defecto, más discreto. Cuando los informes de un dominio van a una dirección de *otro* dominio, ese otro dominio debe publicar que los acepta; si no, los servidores que respetan la norma no los envían. No era el caso. La segunda dirección nunca habría recibido nada.
 
-**Lo que hicimos:** un solo registro, con las dos direcciones de informe, y la autorización publicada del lado del destinatario. La política pasó de nada a `p=quarantine`. Antes, comprobamos que los dos servicios que escriben en nuestro nombre, nuestro proveedor de correo y el que envía el boletín del Observatorio, firman con DKIM para `mesa.black`. Sin esa comprobación, el boletín habría acabado en correo no deseado.
+**Lo que hicimos:** un solo registro, con las dos direcciones de informe, y la autorización publicada del lado del destinatario. La política pasó de nada a `p=quarantine`. Antes, comprobamos que los dos servicios que escriben en nuestro nombre, nuestro proveedor de correo y el que envía el boletín del [Observatorio](https://observatoire.mesa.black/), firman con DKIM para `mesa.black`. Sin esa comprobación, el boletín habría acabado en correo no deseado.
 
 ## Nada obligaba a escribirnos cifrado
 
@@ -47,8 +47,8 @@ Un detalle de la puesta en marcha, porque nos sorprendió. Habíamos consultado 
 
 Dos correcciones más pequeñas, en este sitio:
 
-- un archivo [`security.txt`](/.well-known/security.txt), con el formato de la [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116), que indica dónde señalar una vulnerabilidad. El Observatorio tenía uno; este blog, no;
-- dos cabeceras, `Cross-Origin-Opener-Policy` y `Cross-Origin-Resource-Policy`. La primera impide que una página abierta desde este sitio actúe sobre su ventana; la segunda impide que otro sitio integre lo que este sirve. El Observatorio también las tenía.
+- un archivo [`security.txt`](/.well-known/security.txt), con el formato de la [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116), que indica dónde señalar una vulnerabilidad. El [Observatorio](https://observatoire.mesa.black/) tenía [uno](https://observatoire.mesa.black/.well-known/security.txt); este blog, no;
+- dos cabeceras, `Cross-Origin-Opener-Policy` y `Cross-Origin-Resource-Policy`. La primera impide que una página abierta desde este sitio actúe sobre su ventana; la segunda impide que otro sitio integre lo que este sirve. El [Observatorio](https://observatoire.mesa.black/) también las tenía.
 
 ## Lo que sigue mal
 

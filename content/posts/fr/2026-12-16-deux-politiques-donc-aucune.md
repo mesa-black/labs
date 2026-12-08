@@ -26,7 +26,7 @@ Le problème est dans la norme. La [RFC 7489](https://www.rfc-editor.org/rfc/rfc
 
 Il y avait un second défaut, plus discret. Quand les rapports d'un domaine partent vers une adresse d'un *autre* domaine, cet autre domaine doit publier qu'il les accepte, faute de quoi les serveurs qui respectent la norme ne les envoient pas. Ce n'était pas le cas. La seconde adresse n'aurait donc jamais rien reçu.
 
-**Ce que nous avons fait :** un seul enregistrement, avec les deux adresses de rapport, et l'autorisation publiée côté destinataire. La politique est passée de rien à `p=quarantine`. Avant de le faire, nous avons vérifié que les deux services qui écrivent en notre nom, notre messagerie et celui qui envoie la lettre de l'Observatoire, signent bien en DKIM pour `mesa.black`. Sans cette vérification, la lettre de l'Observatoire serait partie en indésirables.
+**Ce que nous avons fait :** un seul enregistrement, avec les deux adresses de rapport, et l'autorisation publiée côté destinataire. La politique est passée de rien à `p=quarantine`. Avant de le faire, nous avons vérifié que les deux services qui écrivent en notre nom, notre messagerie et celui qui envoie la lettre de [l'Observatoire](https://observatoire.mesa.black/), signent bien en DKIM pour `mesa.black`. Sans cette vérification, la lettre de l'Observatoire serait partie en indésirables.
 
 ## Rien n'obligeait à nous écrire chiffré
 
@@ -47,8 +47,8 @@ Un détail de mise en place, parce qu'il nous a surpris. Nous avions interrogé 
 
 Deux corrections plus petites, sur ce site :
 
-- un fichier [`security.txt`](/.well-known/security.txt), au format de la [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116), qui dit où signaler une faille. L'Observatoire en avait un, pas ce blog ;
-- deux en-têtes, `Cross-Origin-Opener-Policy` et `Cross-Origin-Resource-Policy`. Le premier empêche une page ouverte depuis ce site d'agir sur sa fenêtre, le second empêche un autre site d'intégrer ce que celui-ci sert. L'Observatoire les avait aussi.
+- un fichier [`security.txt`](/.well-known/security.txt), au format de la [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116), qui dit où signaler une faille. [L'Observatoire](https://observatoire.mesa.black/) en avait [un](https://observatoire.mesa.black/.well-known/security.txt), pas ce blog ;
+- deux en-têtes, `Cross-Origin-Opener-Policy` et `Cross-Origin-Resource-Policy`. Le premier empêche une page ouverte depuis ce site d'agir sur sa fenêtre, le second empêche un autre site d'intégrer ce que celui-ci sert. [L'Observatoire](https://observatoire.mesa.black/) les avait aussi.
 
 ## Ce qui ne va toujours pas
 

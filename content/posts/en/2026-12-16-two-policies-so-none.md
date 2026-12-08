@@ -26,7 +26,7 @@ The problem is in the standard. [RFC 7489](https://www.rfc-editor.org/rfc/rfc748
 
 There was a second, quieter flaw. When a domain's reports go to an address on *another* domain, that other domain must publish that it accepts them, or servers that follow the standard do not send them. It did not. The second address would never have received anything.
 
-**What we did:** one record, with both report addresses, and the authorisation published on the receiving side. The policy went from nothing to `p=quarantine`. Before that, we checked that both services that write in our name, our mail provider and the one that sends the Observatory's newsletter, sign with DKIM for `mesa.black`. Without that check, the newsletter would have gone to spam.
+**What we did:** one record, with both report addresses, and the authorisation published on the receiving side. The policy went from nothing to `p=quarantine`. Before that, we checked that both services that write in our name, our mail provider and the one that sends [the Observatory](https://observatoire.mesa.black/)'s newsletter, sign with DKIM for `mesa.black`. Without that check, the newsletter would have gone to spam.
 
 ## Nothing required anyone to write to us encrypted
 
@@ -47,8 +47,8 @@ One detail of the setup, because it surprised us. We had queried the name `mta-s
 
 Two smaller fixes, on this site:
 
-- a [`security.txt`](/.well-known/security.txt) file, in the format of [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116), that says where to report a vulnerability. The Observatory had one, this blog did not;
-- two headers, `Cross-Origin-Opener-Policy` and `Cross-Origin-Resource-Policy`. The first stops a page opened from this site from acting on its window, the second stops another site from embedding what this one serves. The Observatory had them too.
+- a [`security.txt`](/.well-known/security.txt) file, in the format of [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116), that says where to report a vulnerability. [The Observatory](https://observatoire.mesa.black/) had [one](https://observatoire.mesa.black/.well-known/security.txt), this blog did not;
+- two headers, `Cross-Origin-Opener-Policy` and `Cross-Origin-Resource-Policy`. The first stops a page opened from this site from acting on its window, the second stops another site from embedding what this one serves. [The Observatory](https://observatoire.mesa.black/) had them too.
 
 ## What is still wrong
 
