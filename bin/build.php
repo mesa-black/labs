@@ -556,6 +556,16 @@ $write('robots.txt', implode("\n", [
     'Sitemap: '.$site['url'].'/sitemap.xml',
     '',
 ]));
+// Where to report a vulnerability (RFC 9116), as the Observatory already does.
+// Expires is a promise to read this file again: same date as the Observatory's,
+// so both are renewed together.
+$write('.well-known/security.txt', implode("\n", [
+    'Contact: https://github.com/mesa-black/labs/security/advisories/new',
+    'Expires: 2027-10-20T00:00:00.000Z',
+    'Preferred-Languages: fr, en, es',
+    'Canonical: '.$site['url'].'/.well-known/security.txt',
+    '',
+]));
 $write('404.html', $twig->render('404.html.twig', [
     'site' => $site, 'locale' => DEFAULT_LOCALE, 'locales' => LOCALES,
     't' => $strings[DEFAULT_LOCALE], 'home' => '/', 'feed_url' => '/feed.xml',

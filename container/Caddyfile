@@ -46,6 +46,12 @@
 		# to plain HTTP. Leaving the list takes months: every subdomain must
 		# stay HTTPS (cert-manager issues one for each Ingress).
 		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		# As on the Observatory (2026-12-08): a page opened from here cannot
+		# reach back into this window, and no other site can embed what this
+		# one serves. Social cards are fetched by servers, which CORP does not
+		# concern.
+		Cross-Origin-Opener-Policy "same-origin"
+		Cross-Origin-Resource-Policy "same-origin"
 		-Server
 	}
 
