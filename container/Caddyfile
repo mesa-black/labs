@@ -21,6 +21,14 @@
 :8080 {
 	# A symlink kept pointing at today's version by labs-switch.
 	root * /run/site/current
+
+	# mta-sts.mesa.black exists for one file, the mail policy (bin/build.php):
+	# anything else asked of that host is not the blog's to answer.
+	@mtasts {
+		host mta-sts.mesa.black
+		not path /.well-known/mta-sts.txt
+	}
+	respond @mtasts 404
 	encode zstd gzip
 	file_server
 	try_files {path} {path}/ {path}/index.html

@@ -566,6 +566,20 @@ $write('.well-known/security.txt', implode("\n", [
     'Canonical: '.$site['url'].'/.well-known/security.txt',
     '',
 ]));
+// MTA-STS (RFC 8461): senders must reach our mail exchangers over TLS, with a
+// valid certificate. Served on mta-sts.mesa.black only (container/Caddyfile),
+// and the TXT record _mta-sts.mesa.black announces it: change its id whenever
+// this changes. Lines end in CRLF, as the RFC's grammar writes them. Testing
+// first, with a day's max_age: failures are reported (TLS-RPT), nothing is
+// refused yet.
+$write('.well-known/mta-sts.txt', implode("\r\n", [
+    'version: STSv1',
+    'mode: testing',
+    'mx: mx01.mail.icloud.com',
+    'mx: mx02.mail.icloud.com',
+    'max_age: 86400',
+    '',
+]));
 $write('404.html', $twig->render('404.html.twig', [
     'site' => $site, 'locale' => DEFAULT_LOCALE, 'locales' => LOCALES,
     't' => $strings[DEFAULT_LOCALE], 'home' => '/', 'feed_url' => '/feed.xml',
