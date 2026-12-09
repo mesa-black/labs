@@ -6,7 +6,7 @@ date: 2026-10-08
 slug: cryptography-our-one-question
 ---
 
-Almost everything that protects a company's data today rests on sums that are easy one way and impractical the other. A powerful enough quantum computer makes the return trip possible, and states have set dates: today's methods will be discouraged around 2030 and disallowed around 2035.
+Almost everything that protects a company's data today rests on sums that are easy one way and impractical the other. A powerful enough [quantum computer](https://observatoire.mesa.black/comprendre#g-q-day) makes the return trip possible, and states have set dates: today's methods will be discouraged around 2030 and disallowed around 2035.
 
 This is not a problem for 2035, and that is the point almost everyone misses. An adversary does not have to wait: it is enough to **copy a backup or a stream today** and keep it until the day it can be opened. Which means data encrypted this morning that must stay confidential beyond 2035 is already lost — changing method later protects what comes after it, not it.
 

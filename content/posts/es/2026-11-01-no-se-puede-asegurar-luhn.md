@@ -50,7 +50,7 @@ El sector lo entendió tan bien que acabó jugando con la otra variable. Desde m
 
 En ambos casos, Luhn sigue siendo lo que es: un control de tecleo sobre un número, ya sea real, token o cifrado. La seguridad vive en otra parte, en una clave, un módulo hardware y un contador de intentos.
 
-Una precisión sobre la computación cuántica, ya que es nuestro tema habitual: nada de esto depende de ella. Un MAC se basa en una clave compartida, que un ordenador cuántico solo debilita marginalmente. Un CVV no necesita un ordenador cuántico para ser adivinado, necesita un comercio que no cuente los intentos.
+Una precisión sobre la [computación cuántica](https://observatoire.mesa.black/comprendre#g-post-quantique), ya que es nuestro tema habitual: nada de esto depende de ella. Un MAC se basa en una clave compartida, que un ordenador cuántico solo debilita marginalmente. Un CVV no necesita un ordenador cuántico para ser adivinado, necesita un comercio que no cuente los intentos.
 
 ## Lo que ve nuestra herramienta
 

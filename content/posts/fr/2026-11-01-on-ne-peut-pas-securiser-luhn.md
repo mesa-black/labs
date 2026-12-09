@@ -50,7 +50,7 @@ L'industrie l'a si bien compris qu'elle a fini par jouer sur l'autre variable. D
 
 Dans les deux cas, Luhn reste ce qu'il est : un contrôle de saisie posé sur un numéro, que ce numéro soit vrai, jeton ou chiffré. La sécurité vit ailleurs, dans une clé, un module matériel et un compteur d'essais.
 
-Une précision sur le quantique, puisque c'est notre sujet habituel : rien de tout ça n'en dépend. Un MAC repose sur une clé partagée, que le quantique n'affaiblit que marginalement. Le CVV n'a pas besoin d'un calculateur quantique pour être deviné, il a besoin d'un site marchand qui ne compte pas les essais.
+Une précision sur le [quantique](https://observatoire.mesa.black/comprendre#g-post-quantique), puisque c'est notre sujet habituel : rien de tout ça n'en dépend. Un MAC repose sur une clé partagée, que le quantique n'affaiblit que marginalement. Le CVV n'a pas besoin d'un calculateur quantique pour être deviné, il a besoin d'un site marchand qui ne compte pas les essais.
 
 ## Ce que notre outil voit
 

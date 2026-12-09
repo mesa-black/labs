@@ -6,7 +6,7 @@ date: 2026-10-08
 slug: cryptographie-notre-seule-question
 ---
 
-Presque tout ce qui protège aujourd'hui les données d'une entreprise repose sur des calculs faciles dans un sens et impraticables dans l'autre. Un calculateur quantique suffisamment puissant rendra le retour possible, et les États ont fixé des dates : les méthodes actuelles seront déconseillées vers 2030, interdites vers 2035.
+Presque tout ce qui protège aujourd'hui les données d'une entreprise repose sur des calculs faciles dans un sens et impraticables dans l'autre. Un [calculateur quantique](https://observatoire.mesa.black/comprendre#g-q-day) suffisamment puissant rendra le retour possible, et les États ont fixé des dates : les méthodes actuelles seront déconseillées vers 2030, interdites vers 2035.
 
 Ce n'est pas un problème pour 2035, et c'est le point que presque tout le monde manque. Un adversaire n'a pas besoin d'attendre : il lui suffit de **copier aujourd'hui** une sauvegarde ou un flux, et de la garder jusqu'au jour où il pourra l'ouvrir. Autrement dit, une donnée chiffrée ce matin qui doit rester confidentielle au-delà de 2035 est déjà perdue — changer de méthode plus tard protégera ce qui viendra après, pas elle.
 

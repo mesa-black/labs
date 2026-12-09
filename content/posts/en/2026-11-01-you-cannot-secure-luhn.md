@@ -50,7 +50,7 @@ The industry understood this well enough that it eventually turned the other dia
 
 In both cases Luhn stays what it is: a typing check laid over a number, whether that number is real, a token or encrypted. The security lives elsewhere, in a key, a hardware module and an attempt counter.
 
-A word on quantum computing, since it is our usual subject: none of this depends on it. A MAC rests on a shared key, which a quantum computer weakens only marginally. A CVV does not need a quantum computer to be guessed, it needs a merchant site that does not count attempts.
+A word on [quantum computing](https://observatoire.mesa.black/comprendre#g-post-quantique), since it is our usual subject: none of this depends on it. A MAC rests on a shared key, which a quantum computer weakens only marginally. A CVV does not need a quantum computer to be guessed, it needs a merchant site that does not count attempts.
 
 ## What our tool sees
 
