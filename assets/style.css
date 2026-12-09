@@ -327,7 +327,10 @@ main.wrap { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
    place — which is why it sits on <html>. Headings are never justified: they
    are distributed with `text-wrap: balance`. */
 .prose p,
-.prose li {
+.prose li,
+.standfirst,
+.post-standfirst,
+.site-footer p {
     text-align: justify;
     hyphens: auto;
     -webkit-hyphens: auto;
@@ -622,7 +625,10 @@ main.wrap { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
     /* In a narrow column, justification digs holes even with hyphenation:
        back to ragged right where it works against reading. */
     .prose p,
-    .prose li { text-align: left; }
+    .prose li,
+    .standfirst,
+    .post-standfirst,
+    .site-footer p { text-align: left; }
 
     .tagline { margin-bottom: 2rem; }
     .post-link { padding-block: 1.35rem; }
@@ -659,3 +665,10 @@ main.wrap { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
 }
+
+/* Links to Stellar in its own night blue, the colour of its skies; lighter on
+   the dark theme, where the night blue would not read. */
+:root { --stellar: #16204a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --stellar: #a9b8f0; } }
+:root[data-theme="dark"] { --stellar: #a9b8f0; }
+a[href^="https://stellar.mesa.black"] { color: var(--stellar); }
