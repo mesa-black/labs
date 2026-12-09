@@ -34,7 +34,7 @@ Between two [mail servers](https://observatoire.mesa.black/comprendre#g-mx), enc
 
 Two mechanisms let a domain say "deliver to me encrypted only".
 
-- **[DANE](https://observatoire.mesa.black/comprendre#g-dane)** pins the mail server's certificate in the DNS, signed with [DNSSEC](https://observatoire.mesa.black/comprendre#g-dns). Our zone is signed, but DANE is published on the mail servers' own domain, and ours belong to our provider, not to us.
+- **[DANE](https://observatoire.mesa.black/comprendre#g-dane)** pins the mail server's certificate in the DNS, signed with [DNSSEC](https://observatoire.mesa.black/comprendre#g-dns). Our zone is signed, but DANE is published on the mail servers' own domain, and ours belong to our provider, not to us. That fingerprint is written as 64 characters no one compares by eye: for a website, [Stellar](https://stellar.mesa.black/?lang=en) reads the same record and draws it as a constellation.
 - **[MTA-STS](https://observatoire.mesa.black/comprendre#g-mta-sts)** is the one left to us. The domain publishes a policy, on an https site at a fixed address, that lists its mail servers and says whether encryption is required. A DNS record announces that the policy exists.
 
 We had neither, nor **[TLS-RPT](https://observatoire.mesa.black/comprendre#g-tls-rpt)**, the record that says where to send a report when a server failed to deliver to us encrypted.
@@ -54,7 +54,7 @@ Two smaller fixes, on this site:
 
 - **MTA-STS does not enforce anything yet.** In `testing` mode, a server writing to us can still do so in clear; we will only learn it from its reports. We will move to `enforce` once a few weeks of reports show no failure. We could not check our provider's mail server certificates ourselves: the port they use is blocked from our workstations.
 - **DMARC sends to spam, it does not refuse.** Same reasoning: `p=reject` once the reports show that no legitimate message fails.
-- **Our mail is hosted by an American company.** It is therefore subject to the [CLOUD Act](https://observatoire.mesa.black/comprendre#g-cloud-act), like that of most of the organisations the relevé measures. The relevé holds it against them; it holds it against us too, in the same paragraph.
+- **Our mail is hosted by an American company.** It is therefore subject to the [CLOUD Act](https://observatoire.mesa.black/comprendre#g-cloud-act), under which American courts can demand it, and to section 702 of [FISA](https://observatoire.mesa.black/comprendre#g-fisa), under which American intelligence can collect it, like that of most of the organisations the relevé measures. The relevé holds it against them; it holds it against us too, in the same paragraph.
 
 ## What it says about the others
 
@@ -70,5 +70,5 @@ More than one line for the first: you have no DMARC. No line for the next two: n
 
 ## Sources
 
-- **Standards**: [RFC 7489](https://www.rfc-editor.org/rfc/rfc7489) (DMARC, in particular [§6.6.3](https://www.rfc-editor.org/rfc/rfc7489#section-6.6.3) on multiple records and [§7.1](https://www.rfc-editor.org/rfc/rfc7489#section-7.1) on reports sent to another domain), [RFC 8461](https://www.rfc-editor.org/rfc/rfc8461) (MTA-STS), [RFC 8460](https://www.rfc-editor.org/rfc/rfc8460) (TLS-RPT), [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116) (`security.txt`).
+- **Standards**: [RFC 7489](https://www.rfc-editor.org/rfc/rfc7489) (DMARC, in particular [section 6.6.3](https://www.rfc-editor.org/rfc/rfc7489#section-6.6.3) on multiple records and [section 7.1](https://www.rfc-editor.org/rfc/rfc7489#section-7.1) on reports sent to another domain), [RFC 8461](https://www.rfc-editor.org/rfc/rfc8461) (MTA-STS), [RFC 8460](https://www.rfc-editor.org/rfc/rfc8460) (TLS-RPT), [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116) (`security.txt`).
 - **Ours**: [the Observatory's glossary](https://observatoire.mesa.black/comprendre#glossaire) (in French, like the links on terms above), [relevé no. 3](https://observatoire.mesa.black/releve/3) (in French), our [MTA-STS policy](https://mta-sts.mesa.black/.well-known/mta-sts.txt), and [this site's cryptographic inventory](/en/audit/report.html).

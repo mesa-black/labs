@@ -34,7 +34,7 @@ Entre dos [servidores de correo](https://observatoire.mesa.black/comprendre#g-mx
 
 Dos mecanismos permiten a un dominio decir «entrégueme solo cifrado».
 
-- **[DANE](https://observatoire.mesa.black/comprendre#g-dane)** fija el certificado del servidor de correo en el DNS, firmado con [DNSSEC](https://observatoire.mesa.black/comprendre#g-dns). Nuestra zona está firmada, pero DANE se publica en el dominio de los servidores de correo, y los nuestros pertenecen a nuestro proveedor, no a nosotros.
+- **[DANE](https://observatoire.mesa.black/comprendre#g-dane)** fija el certificado del servidor de correo en el DNS, firmado con [DNSSEC](https://observatoire.mesa.black/comprendre#g-dns). Nuestra zona está firmada, pero DANE se publica en el dominio de los servidores de correo, y los nuestros pertenecen a nuestro proveedor, no a nosotros. Esa huella se escribe en 64 caracteres que nadie compara a simple vista: para un sitio web, [Stellar](https://stellar.mesa.black/?lang=es) lee el mismo registro y lo dibuja como una constelación.
 - **[MTA-STS](https://observatoire.mesa.black/comprendre#g-mta-sts)** es el que nos quedaba. El dominio publica una política, en un sitio https con una dirección fija, que enumera sus servidores de correo y dice si se exige el cifrado. Un registro DNS anuncia que esa política existe.
 
 No teníamos ni lo uno ni lo otro, ni **[TLS-RPT](https://observatoire.mesa.black/comprendre#g-tls-rpt)**, el registro que indica adónde enviar un informe cuando un servidor no ha logrado entregarnos cifrado.
@@ -54,7 +54,7 @@ Dos correcciones más pequeñas, en este sitio:
 
 - **MTA-STS todavía no impone nada.** En modo `testing`, un servidor que nos escribe aún puede hacerlo en claro; solo lo sabremos por sus informes. Pasaremos al modo `enforce` cuando unas semanas de informes no hayan señalado ningún fallo. No hemos podido comprobar nosotros mismos los certificados de los servidores de correo de nuestro proveedor: el puerto que usan está bloqueado desde nuestros equipos.
 - **DMARC manda a correo no deseado, no rechaza.** El mismo razonamiento: `p=reject` cuando los informes muestren que ningún mensaje legítimo falla.
-- **Nuestro correo lo aloja una empresa estadounidense.** Está, por tanto, sujeto a la [CLOUD Act](https://observatoire.mesa.black/comprendre#g-cloud-act), como el de la mayoría de las organizaciones que mide el relevé. El relevé se lo reprocha a ellas; nos lo reprocha también a nosotros, en el mismo párrafo.
+- **Nuestro correo lo aloja una empresa estadounidense.** Está, por tanto, sujeto a la [CLOUD Act](https://observatoire.mesa.black/comprendre#g-cloud-act), que permite a la justicia estadounidense exigirlo, y a la sección 702 de la [FISA](https://observatoire.mesa.black/comprendre#g-fisa), que permite a la inteligencia estadounidense recopilarlo, como el de la mayoría de las organizaciones que mide el relevé. El relevé se lo reprocha a ellas; nos lo reprocha también a nosotros, en el mismo párrafo.
 
 ## Lo que dice de los demás
 
@@ -70,5 +70,5 @@ Más de una línea en el primero: no tiene DMARC. Ninguna línea en los dos sigu
 
 ## Fuentes
 
-- **Normas**: [RFC 7489](https://www.rfc-editor.org/rfc/rfc7489) (DMARC, en particular el [§6.6.3](https://www.rfc-editor.org/rfc/rfc7489#section-6.6.3) sobre los registros múltiples y el [§7.1](https://www.rfc-editor.org/rfc/rfc7489#section-7.1) sobre los informes enviados a otro dominio), [RFC 8461](https://www.rfc-editor.org/rfc/rfc8461) (MTA-STS), [RFC 8460](https://www.rfc-editor.org/rfc/rfc8460) (TLS-RPT), [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116) (`security.txt`).
+- **Normas**: [RFC 7489](https://www.rfc-editor.org/rfc/rfc7489) (DMARC, en particular la [sección 6.6.3](https://www.rfc-editor.org/rfc/rfc7489#section-6.6.3) sobre los registros múltiples y la [sección 7.1](https://www.rfc-editor.org/rfc/rfc7489#section-7.1) sobre los informes enviados a otro dominio), [RFC 8461](https://www.rfc-editor.org/rfc/rfc8461) (MTA-STS), [RFC 8460](https://www.rfc-editor.org/rfc/rfc8460) (TLS-RPT), [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116) (`security.txt`).
 - **Lo nuestro**: [el glosario del Observatorio](https://observatoire.mesa.black/comprendre#glossaire) (en francés, como los enlaces de los términos de arriba), [el relevé n.º 3](https://observatoire.mesa.black/releve/3) (en francés), nuestra [política MTA-STS](https://mta-sts.mesa.black/.well-known/mta-sts.txt) y [el inventario criptográfico de este sitio](/es/audit/report.html).
