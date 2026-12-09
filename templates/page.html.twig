@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{# A page that is not a piece (content/pages/): no date of publication, no
+   author block, no corrections. What it has instead is the day it last
+   changed, because that is what a legal notice is read for. #}
+
+{% block title %}{{ page.title }} — {{ site.name }}{% endblock %}
+{% block description %}{{ page.standfirst ?: t.tagline }}{% endblock %}
+{% block og_title %}{{ page.title }}{% endblock %}
+{% block og_description %}{{ page.standfirst ?: t.tagline }}{% endblock %}
+
+{% block alternates %}
+    {% for loc, url in siblings %}
+    <link rel="alternate" hreflang="{{ loc }}" href="{{ site.url }}{{ url }}">
+    {% endfor %}
+    {% if siblings['fr'] is defined %}<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ siblings['fr'] }}">{% endif %}
+{% endblock %}
+
+{% block langswitch %}
+    {% for loc in locales %}
+        {% if siblings[loc] is defined %}
+            <a class="lang{{ loc == locale ? ' is-current' : '' }}" hreflang="{{ loc }}"
+               href="{{ siblings[loc] }}" {{ loc == locale ? 'aria-current="true"' : '' }}>{{ loc|upper }}</a>
+        {% else %}
+            <span class="lang is-missing" title="{{ loc|upper }}">{{ loc|upper }}</span>
+        {% endif %}
+    {% endfor %}
+{% endblock %}
+
+{% block main %}
+    <main class="wrap">
+        <article>
+            <header class="post-header">
+                <p class="post-meta">{{ t.updated }} <time datetime="{{ page.updated|date('Y-m-d') }}">{{ page.updated|long_date(locale) }}</time></p>
+                <h1>{{ page.title }}</h1>
+                {% if page.standfirst %}<p class="standfirst">{{ page.standfirst }}</p>{% endif %}
+            </header>
+            <div class="post-body">
+                <div class="prose">{{ page.html|raw }}</div>
+            </div>
+        </article>
+
+        <p class="back"><a href="{{ home }}">← {{ t.back }}</a></p>
+    </main>
+{% endblock %}

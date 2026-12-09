@@ -90,6 +90,7 @@ $strings = [
         'footer_observatoire' => 'Chaque mois, ce que les grandes organisations françaises exposent au déchiffrement quantique :', 'footer_observatoire_link' => 'l’Observatoire post-quantique', 'signature_observatoire' => 'Observatoire',
         'footer_audit' => 'Inventaire cryptographique de ce site, signé',
         'footer_audit_hint' => 'vérifiable sans nous',
+        'footer_legal' => 'Mentions légales et confidentialité', 'updated' => 'Mis à jour le',
     ],
     'en' => [
         'tagline' => 'Engineering notes: what we built, what we broke, what we took away.',
@@ -109,6 +110,7 @@ $strings = [
         'footer_observatoire' => 'Every month, what large French organisations leave open to quantum decryption:', 'footer_observatoire_link' => 'the post-quantum Observatory (in French)', 'signature_observatoire' => 'Observatory',
         'footer_audit' => 'This site’s cryptographic inventory, signed',
         'footer_audit_hint' => 'verifiable without us',
+        'footer_legal' => 'Legal notice and privacy', 'updated' => 'Last updated',
     ],
     'es' => [
         'tagline' => 'Notas de ingeniería: lo que construimos, lo que rompimos, lo que aprendimos.',
@@ -128,6 +130,7 @@ $strings = [
         'footer_observatoire' => 'Cada mes, lo que las grandes organizaciones francesas dejan expuesto al descifrado cuántico:', 'footer_observatoire_link' => 'el Observatorio poscuántico (en francés)', 'signature_observatoire' => 'Observatorio',
         'footer_audit' => 'Inventario criptográfico de este sitio, firmado',
         'footer_audit_hint' => 'verificable sin nosotros',
+        'footer_legal' => 'Aviso legal y privacidad', 'updated' => 'Actualizado el',
     ],
 ];
 
@@ -281,6 +284,15 @@ function externalLinksInNewTab(string $html, string $site): string
     );
 }
 
+/**
+ * One line of markdown, without the paragraph around it: a correction note has
+ * to be able to link to what it corrects with.
+ */
+$inline = static fn (string $md): string => externalLinksInNewTab(
+    (string) preg_replace('#^<p>(.*)</p>\s*$#s', '$1', (string) $markdown->convert($md)),
+    $site['url'],
+);
+
 // ---------------------------------------------------------------- read posts
 $byLocale = array_fill_keys(LOCALES, []);
 
@@ -358,7 +370,7 @@ foreach (LOCALES as $locale) {
                     'date' => \is_int($c['date'] ?? null)
                         ? (new DateTimeImmutable())->setTimestamp($c['date'])
                         : new DateTimeImmutable((string) ($c['date'] ?? 'now')),
-                    'note' => (string) ($c['note'] ?? ''),
+                    'note' => $inline((string) ($c['note'] ?? '')),
                 ],
                 // Loud rather than filtered. A correction silently dropped for
                 // a missing field is the exact failure this block exists to
@@ -405,6 +417,43 @@ foreach (LOCALES as $locale) {
 
 if ($byLocale[DEFAULT_LOCALE] === []) {
     $fail('no post to build (use --drafts to include drafts)');
+}
+
+// ---------------------------------------------------------------- read pages
+// content/pages/<lang>/*.md: what is not a piece. No date of publication, no
+// card, no place on the home page or in the feed; reached from the footer. Today
+// the legal notice alone (key "legal"), which has to exist in every language the
+// footer is printed in.
+$standalone = array_fill_keys(LOCALES, []);
+$pageUrls = [];
+foreach (LOCALES as $locale) {
+    foreach (glob(ROOT."/content/pages/$locale/*.md") ?: [] as $file) {
+        $rendered = $markdown->convert(file_get_contents($file));
+        $meta = $rendered instanceof RenderedContentWithFrontMatter ? $rendered->getFrontMatter() : [];
+        $name = basename($file);
+
+        foreach (['title', 'key', 'updated'] as $required) {
+            if (empty($meta[$required])) {
+                $fail("pages/$locale/$name: missing \"$required\" in the front matter");
+            }
+        }
+
+        $slug = (string) ($meta['slug'] ?? basename($file, '.md'));
+        $url = ($locale === DEFAULT_LOCALE ? '' : "/$locale")."/$slug/";
+        $html = str_replace(['<table>', '</table>'], ['<div class="scroll"><table>', '</table></div>'], (string) $rendered);
+
+        $standalone[$locale][] = [
+            'key' => (string) $meta['key'],
+            'url' => $url,
+            'title' => (string) $meta['title'],
+            'standfirst' => (string) ($meta['standfirst'] ?? ''),
+            'updated' => \is_int($meta['updated'])
+                ? (new DateTimeImmutable())->setTimestamp($meta['updated'])
+                : new DateTimeImmutable((string) $meta['updated']),
+            'html' => externalLinksInNewTab($html, $site['url']),
+        ];
+        $pageUrls[(string) $meta['key']][$locale] = $url;
+    }
 }
 
 // Which languages a given piece exists in, so a page can offer the others and
@@ -486,6 +535,7 @@ foreach (LOCALES as $locale) {
         'audit_url' => '/audit'.($locale === DEFAULT_LOCALE ? '' : "/$locale").'/report.html',
         'smtr_url' => 'https://showmetherex.com'.($locale === DEFAULT_LOCALE ? '/' : "/$locale/"),
         'translations' => $translations,
+        'legal_url' => $pageUrls['legal'][$locale] ?? null,
     ];
 
     echo "Building $locale (", \count($posts), " post(s))\n";
@@ -538,6 +588,13 @@ foreach (LOCALES as $locale) {
         $pages[] = ['url' => $post['url'], 'lastmod' => $post['date']->format('Y-m-d'), 'alternates' => $translations[$post['key']]];
     }
 
+    foreach ($standalone[$locale] as $page) {
+        $write(ltrim($page['url'], '/').'index.html', $twig->render('page.html.twig', $context + [
+            'page' => $page, 'page_url' => $page['url'], 'siblings' => $pageUrls[$page['key']],
+        ]));
+        $pages[] = ['url' => $page['url'], 'lastmod' => $page['updated']->format('Y-m-d'), 'alternates' => $pageUrls[$page['key']]];
+    }
+
     $write(ltrim($prefix.'/feed.xml', '/'), $twig->render('feed.xml.twig', $context + ['posts' => \array_slice($posts, 0, 20)]));
 }
 
@@ -567,6 +624,8 @@ $write('.well-known/security.txt', implode("\n", [
     'Expires: 2027-10-20T00:00:00.000Z',
     'Preferred-Languages: fr, en, es',
     'Canonical: '.$site['url'].'/.well-known/security.txt',
+    // Also as on the Observatory: what to expect once a report is sent.
+    'Policy: https://github.com/mesa-black/labs/security/policy',
     '',
 ]));
 // MTA-STS (RFC 8461): senders must reach our mail exchangers over TLS, with a
@@ -590,6 +649,7 @@ $write('404.html', $twig->render('404.html.twig', [
     'audit_url' => '/audit/report.html',
     'smtr_url' => 'https://showmetherex.com/',
     'translations' => $translations, 'page_url' => '/404.html',
+    'legal_url' => $pageUrls['legal'][DEFAULT_LOCALE] ?? null,
 ]));
 
 copy(ROOT.'/assets/style.css', OUT.'/style.css');

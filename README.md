@@ -332,3 +332,9 @@ them).
 
 The old path — dated releases uploaded by rsync under `/var/www/labs`, switched by
 `labs-release.timer` — was removed on 2026-10-14 as well.
+
+## License
+
+BlackMesa Labs is released under the [MIT License](LICENSE).
+
+The typefaces in `assets/fonts/` (Archivo, Instrument Serif, IBM Plex Mono) are not part of it and keep their own licence, the SIL Open Font License.

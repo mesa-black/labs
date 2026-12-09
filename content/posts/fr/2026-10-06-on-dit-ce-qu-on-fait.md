@@ -8,6 +8,9 @@ corrections:
   - date: 2026-10-09
     note: >-
       Le titre de la section 1 était à l'imparfait — « une signature qui ne couvrait pas la page qu'elle scellait » — ce qui laissait entendre qu'elle la couvre désormais. Le corps disait l'inverse depuis le premier jour : la cause est structurelle, aucun mécanisme ne la répare. Seul le titre entretenait l'ambiguïté ; il est au présent. Signalé par un lecteur.
+  - date: 2026-12-09
+    note: >-
+      L'article disait « aucun journal d'accès : vérifié, zéro ligne ». C'était vrai le 6 octobre. Depuis le 14 octobre, le point d'entrée du cluster (Traefik), qui a remplacé Caddy devant le site, écrit une ligne par requête : l'heure, la page demandée, la réponse et sa durée, jamais l'adresse IP. Ce que le serveur garde, et combien de temps, est dit dans les [mentions légales](/mentions-legales/). Le site ne compte toujours pas ses visites.
 ---
 
 « On dit ce qu'on fait et on fait ce qu'on dit » est une phrase qu'on lit sur beaucoup de sites, et qui ne coûte rien à écrire. Elle ne devient intéressante qu'à l'endroit où les deux moitiés s'écartent — et elles s'écartent toujours, parce qu'une affirmation est écrite une fois et que le code continue de bouger.
@@ -82,7 +85,7 @@ Une phrase fausse ne se corrige pas en promettant d'être plus attentif. Elle se
 
 La transparence sert aussi à dire ce qu'on ne fait pas, et pourquoi.
 
-Ce site **ne compte pas ses visites**. Il n'y a aucun journal d'accès : vérifié, zéro ligne de requête enregistrée. Ajouter un compteur honnête est possible — le journal de Caddy, l'adresse IP supprimée à la source, aucune donnée personnelle conservée — mais il compterait des *requêtes*, pas des personnes, et les robots gonfleraient le chiffre. Un compteur qui annonce des « visiteurs » en comptant des requêtes est exactement la fausse assurance que tout le reste de ce travail refuse. Alors non.
+Ce site **ne compte pas ses visites**. Il n'y a aucun journal d'accès : vérifié, zéro ligne de requête enregistrée. *(Vrai le 6 octobre, plus depuis le 14 : voir la [correction](#corrections).)* Ajouter un compteur honnête est possible — le journal de Caddy, l'adresse IP supprimée à la source, aucune donnée personnelle conservée — mais il compterait des *requêtes*, pas des personnes, et les robots gonfleraient le chiffre. Un compteur qui annonce des « visiteurs » en comptant des requêtes est exactement la fausse assurance que tout le reste de ce travail refuse. Alors non.
 
 Il **n'a pas de commentaires** non plus. Il faudrait un exécutable sur le serveur, une base, de la modération, de l'anti-spam et le stockage du nom des autres — cinq choses dont ce site est défini par l'absence. À la place, une adresse en bas de chaque article. Elle coûte une ligne et filtre toute seule : qui prend la peine d'écrire a quelque chose à dire.
 

@@ -80,6 +80,7 @@
             <p>{{ t.footer_stellar }} <a href="https://stellar.mesa.black/?lang={{ locale }}" target="_blank" rel="noopener">{{ t.footer_stellar_link }}</a>.</p>
             {% if audit_published %}<p>{{ t.footer_audit }} :
                 <a href="{{ audit_url }}" target="_blank" rel="noopener">{{ t.footer_audit_hint }}</a>.</p>{% endif %}
+            {% if legal_url %}<p><a href="{{ legal_url }}">{{ t.footer_legal }}</a></p>{% endif %}
         </div>
     </footer>
 </body>

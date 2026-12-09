@@ -8,6 +8,9 @@ corrections:
   - date: 2026-10-09
     note: >-
       The heading of section 1 was in the past tense — "a signature that did not cover the page it sealed" — which suggested it covers it now. The body had said the opposite since day one: the cause is structural, no mechanism repairs it. Only the heading kept the ambiguity alive; it is in the present tense now. Reported by a reader.
+  - date: 2026-12-09
+    note: >-
+      The piece said "no access log at all: checked, zero lines". That was true on 6 October. Since 14 October, the cluster's entry point (Traefik), which replaced Caddy in front of the site, writes one line per request: the time, the page asked for, the response and how long it took, never the IP address. What the server keeps, and for how long, is set out in the [legal notice](/en/legal/). The site still does not count its visits.
 ---
 
 "We say what we do and we do what we say" is a sentence found on a great many websites, and it costs nothing to write. It only becomes interesting where the two halves drift apart — and they always do, because a claim is written once while the code keeps moving.
@@ -82,7 +85,7 @@ A false sentence is not corrected by promising to be more careful. It is correct
 
 Transparency is also for saying what you do not do, and why.
 
-This site **does not count its visits**. There is no access log at all: checked, zero request lines recorded. An honest counter is possible — Caddy's log, the IP address dropped at source, no personal data kept — but it would count *requests*, not people, and robots would inflate the figure. A counter announcing "visitors" while counting requests is exactly the false assurance the rest of this work refuses. So no.
+This site **does not count its visits**. There is no access log at all: checked, zero request lines recorded. *(True on 6 October, no longer since the 14th: see the [correction](#corrections).)* An honest counter is possible — Caddy's log, the IP address dropped at source, no personal data kept — but it would count *requests*, not people, and robots would inflate the figure. A counter announcing "visitors" while counting requests is exactly the false assurance the rest of this work refuses. So no.
 
 It has **no comments** either. That would need an executable on the server, a database, moderation, spam defence and the storage of other people's names — five things this site is defined by not having. Instead, an address at the end of every piece. It costs one line and filters on its own: whoever takes the trouble to write has something to say.
 

@@ -8,6 +8,9 @@ corrections:
   - date: 2026-10-09
     note: >-
       El título de la sección 1 estaba en pasado — «una firma que no cubría la página que sellaba» — lo que daba a entender que ahora sí la cubre. El cuerpo decía lo contrario desde el primer día: la causa es estructural, ningún mecanismo la repara. Solo el título mantenía la ambigüedad; ahora está en presente. Señalado por un lector.
+  - date: 2026-12-09
+    note: >-
+      El artículo decía «ningún registro de acceso: comprobado, cero líneas». Era cierto el 6 de octubre. Desde el 14 de octubre, el punto de entrada del clúster (Traefik), que sustituyó a Caddy delante del sitio, escribe una línea por petición: la hora, la página pedida, la respuesta y lo que tardó, nunca la dirección IP. Qué guarda el servidor, y durante cuánto tiempo, está en el [aviso legal](/es/aviso-legal/). El sitio sigue sin contar sus visitas.
 ---
 
 «Decimos lo que hacemos y hacemos lo que decimos» es una frase que se lee en muchísimos sitios, y escribirla no cuesta nada. Solo se vuelve interesante allí donde las dos mitades se separan — y siempre se separan, porque una afirmación se escribe una vez y el código sigue moviéndose.
@@ -82,7 +85,7 @@ Una frase falsa no se corrige prometiendo estar más atento. Se corrige haciendo
 
 La transparencia sirve también para decir lo que no se hace, y por qué.
 
-Este sitio **no cuenta sus visitas**. No hay ningún registro de acceso: comprobado, cero líneas de petición registradas. Un contador honesto es posible — el registro de Caddy, la dirección IP eliminada en origen, ningún dato personal conservado — pero contaría *peticiones*, no personas, y los robots inflarían la cifra. Un contador que anuncia «visitantes» contando peticiones es exactamente la falsa seguridad que el resto de este trabajo rechaza. Así que no.
+Este sitio **no cuenta sus visitas**. No hay ningún registro de acceso: comprobado, cero líneas de petición registradas. *(Cierto el 6 de octubre, ya no desde el 14: ver la [corrección](#corrections).)* Un contador honesto es posible — el registro de Caddy, la dirección IP eliminada en origen, ningún dato personal conservado — pero contaría *peticiones*, no personas, y los robots inflarían la cifra. Un contador que anuncia «visitantes» contando peticiones es exactamente la falsa seguridad que el resto de este trabajo rechaza. Así que no.
 
 Tampoco tiene **comentarios**. Harían falta un ejecutable en el servidor, una base de datos, moderación, antispam y el almacenamiento del nombre de otras personas — cinco cosas por cuya ausencia se define este sitio. En su lugar, una dirección al final de cada artículo. Cuesta una línea y filtra sola: quien se toma la molestia de escribir tiene algo que decir.
 
