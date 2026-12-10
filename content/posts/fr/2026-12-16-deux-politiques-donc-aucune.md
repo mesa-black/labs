@@ -41,8 +41,6 @@ Nous n'avions ni l'un ni l'autre, ni **[TLS-RPT](https://observatoire.mesa.black
 
 **Ce que nous avons fait :** la politique MTA-STS est servie sur [`mta-sts.mesa.black`](https://mta-sts.mesa.black/.well-known/mta-sts.txt), par le même serveur que ce blog, et ce sous-domaine ne répond rien d'autre. Elle est en mode `testing` : un expéditeur qui la respecte nous signale un échec au lieu de refuser le message. TLS-RPT envoie ces signalements à une adresse que nous lisons.
 
-Un détail de mise en place, parce qu'il nous a surpris. Nous avions interrogé le nom `mta-sts.mesa.black` avant de le créer, pour vérifier qu'il n'existait pas. Le [résolveur public](https://observatoire.mesa.black/comprendre#g-resolveur) de Quad9 a retenu la réponse « ce nom n'existe pas », comme la norme l'y autorise, pour la durée que notre zone lui indique : trois heures. Cloudflare et Google voyaient le nouveau nom quelques minutes après sa création ; Quad9, non. Un expéditeur qui passe par lui aurait trouvé l'annonce de la politique, mais pas la politique.
-
 ## Le reste, le même jour
 
 Deux corrections plus petites, sur ce site :
