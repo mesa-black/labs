@@ -1,6 +1,6 @@
 ---
 title: "Silence is not an answer"
-standfirst: "On 8 December, a public DNS resolver gave us nothing back, and we took it to be remembering a name that did not exist yet. It was not answering at all: Quad9 left France on 24 November rather than obey a blocking order. What we misread, what a resolver really says, and the one we chose."
+standfirst: "On 8 December, a public DNS resolver gave us nothing back, and we took it to be remembering a name that did not exist yet. It was not answering at all: Quad9 left France on 24 November rather than obey a blocking order. What we misread, what a resolver really says, and the one we ended up running ourselves."
 key: un-silence-n-est-pas-une-reponse
 date: 2026-12-10
 slug: silence-is-not-an-answer
@@ -63,11 +63,17 @@ It can say so. The same RFC 8914 has a code for a name blocked on outside orders
 
 ## What we chose
 
-For our workstations, DNS4EU, unfiltered version (`86.54.11.100`). We tested it from our network:
+First, DNS4EU, unfiltered version (`86.54.11.100`). We tested it from our network:
 
 - it checks DNSSEC: the `ad` flag on `mesa.black`, a failure on `dnssec-failed.org`, and it returns the checked [DANE](https://observatoire.mesa.black/comprendre#g-dane) fingerprints our tool needs;
 - it does not pass our address on to the servers it queries: Google, queried through it, sees only the resolver's address, without the piece of the client's address that the ECS option (EDNS Client Subnet) allows.
 
-We choose it knowing that it applies French blocking rulings, and more widely than they require. No large public resolver that answers from France escapes them. The only one that would apply our own rules alone would be a resolver of our own; that is one more service to maintain, and we have not built it.
+We chose it knowing that it applies French blocking rulings, and more widely than they require. No large public resolver that answers from France escapes them. The only one that would answer what each domain's servers say, taking nothing away, would be a resolver of our own. That was one more service to maintain; we set it up the same night.
+
+It is [Unbound](https://nlnetlabs.nl/projects/unbound/about/), the resolver from NLnet Labs, a Dutch foundation, on our own server. It asks each domain's servers itself, from the root down. Its rules fit in five lines: it blocks nothing, it checks DNSSEC, it keeps no trace of the queries, it passes on nothing of our address, and it answers us alone. Our workstations reach it through an encrypted WireGuard tunnel, and nothing else on the internet can query it: a resolver open to all serves to amplify attacks on third parties, and answering strangers is a responsibility we have not taken on.
+
+Those rules, why each one, and what actually runs are public, [on GitHub](https://github.com/mesa-black/resolver): our server deploys it from that repository, and every change will be dated there.
+
+Same tests, same results, through the tunnel: the `ad` flag, a failure on `dnssec-failed.org`, checked DANE fingerprints, and Google sees only our server's address. DNS4EU remains our fallback: if our server goes down, switching the tunnel off is enough.
 
 And we now read the header, not just the addresses.

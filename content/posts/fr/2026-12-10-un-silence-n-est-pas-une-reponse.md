@@ -1,6 +1,6 @@
 ---
 title: "Un silence n'est pas une réponse"
-standfirst: "Le 8 décembre, un résolveur DNS public ne nous a rien répondu, et nous avons cru qu'il gardait en mémoire un nom qui n'existait pas encore. Il ne répondait plus du tout : Quad9 a quitté la France le 24 novembre, plutôt que d'obéir à une décision de blocage. Ce que nous avions mal lu, ce que dit vraiment un résolveur, et celui que nous avons choisi."
+standfirst: "Le 8 décembre, un résolveur DNS public ne nous a rien répondu, et nous avons cru qu'il gardait en mémoire un nom qui n'existait pas encore. Il ne répondait plus du tout : Quad9 a quitté la France le 24 novembre, plutôt que d'obéir à une décision de blocage. Ce que nous avions mal lu, ce que dit vraiment un résolveur, et celui que nous avons fini par monter nous-mêmes."
 key: un-silence-n-est-pas-une-reponse
 date: 2026-12-10
 slug: un-silence-n-est-pas-une-reponse
@@ -63,11 +63,17 @@ Il peut le dire. La même RFC 8914 prévoit un code pour un nom bloqué sur ordr
 
 ## Ce que nous avons choisi
 
-Pour nos postes de travail, DNS4EU, version non filtrée (`86.54.11.100`). Nous l'avons testé depuis notre réseau :
+D'abord DNS4EU, version non filtrée (`86.54.11.100`). Nous l'avons testé depuis notre réseau :
 
 - il vérifie DNSSEC : drapeau `ad` sur `mesa.black`, échec sur `dnssec-failed.org`, et il donne les empreintes [DANE](https://observatoire.mesa.black/comprendre#g-dane) vérifiées dont notre outil a besoin ;
 - il ne transmet pas notre adresse aux serveurs qu'il interroge : Google, interrogé à travers lui, ne voit que l'adresse du résolveur, sans le morceau d'adresse du client que permet l'option ECS (EDNS Client Subnet).
 
-Nous le choisissons en sachant qu'il applique les décisions françaises de blocage, et plus largement qu'elles ne le demandent. Aucun grand résolveur public qui répond depuis la France n'y échappe. Le seul qui n'appliquerait que nos propres règles serait un résolveur à nous ; c'est un service de plus à maintenir, et nous ne l'avons pas fait.
+Nous l'avions choisi en sachant qu'il applique les décisions françaises de blocage, et plus largement qu'elles ne le demandent. Aucun grand résolveur public qui répond depuis la France n'y échappe. Le seul qui répondrait ce que disent les serveurs de chaque domaine, sans rien y retrancher, serait un résolveur à nous. C'était un service de plus à maintenir ; nous l'avons monté la nuit même.
+
+C'est [Unbound](https://nlnetlabs.nl/projects/unbound/about/), le résolveur de NLnet Labs, une fondation néerlandaise, sur notre serveur. Il interroge lui-même les serveurs de chaque domaine, depuis la racine. Ses règles tiennent en cinq lignes : il ne bloque rien, il vérifie DNSSEC, il ne garde aucune trace des questions, il ne transmet rien de notre adresse, et il ne répond qu'à nous. Nos postes l'atteignent par un tunnel chiffré WireGuard, et rien d'autre, sur Internet, ne peut l'interroger : un résolveur ouvert à tous sert à amplifier des attaques contre des tiers, et répondre à des inconnus est une responsabilité que nous n'avons pas prise.
+
+Ces règles, leur justification et ce qui tourne réellement sont publics, [sur GitHub](https://github.com/mesa-black/resolver) : c'est de ce dépôt que notre serveur le déploie, et chaque changement y sera daté.
+
+Mêmes tests, mêmes résultats, à travers le tunnel : drapeau `ad`, échec sur `dnssec-failed.org`, empreintes DANE vérifiées, et Google ne voit que l'adresse de notre serveur. DNS4EU reste notre solution de repli : si notre serveur tombe, il suffit de couper le tunnel.
 
 Et nous lisons désormais l'en-tête, pas seulement les adresses.

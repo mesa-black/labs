@@ -1,6 +1,6 @@
 ---
 title: "Un silencio no es una respuesta"
-standfirst: "El 8 de diciembre, un resolvedor DNS público no nos devolvió nada, y creímos que guardaba en memoria un nombre que aún no existía. No respondía en absoluto: Quad9 dejó Francia el 24 de noviembre antes que obedecer una orden de bloqueo. Lo que leímos mal, lo que dice de verdad un resolvedor, y el que elegimos."
+standfirst: "El 8 de diciembre, un resolvedor DNS público no nos devolvió nada, y creímos que guardaba en memoria un nombre que aún no existía. No respondía en absoluto: Quad9 dejó Francia el 24 de noviembre antes que obedecer una orden de bloqueo. Lo que leímos mal, lo que dice de verdad un resolvedor, y el que acabamos montando nosotros mismos."
 key: un-silence-n-est-pas-une-reponse
 date: 2026-12-10
 slug: un-silencio-no-es-una-respuesta
@@ -63,11 +63,17 @@ Puede decirlo. La misma RFC 8914 prevé un código para un nombre bloqueado por 
 
 ## Lo que elegimos
 
-Para nuestros puestos de trabajo, DNS4EU, versión sin filtrar (`86.54.11.100`). Lo probamos desde nuestra red:
+Primero, DNS4EU, versión sin filtrar (`86.54.11.100`). Lo probamos desde nuestra red:
 
 - comprueba DNSSEC: marca `ad` en `mesa.black`, fallo en `dnssec-failed.org`, y devuelve las huellas [DANE](https://observatoire.mesa.black/comprendre#g-dane) comprobadas que nuestra herramienta necesita;
 - no transmite nuestra dirección a los servidores que consulta: Google, consultado a través de él, solo ve la dirección del resolvedor, sin el trozo de la dirección del cliente que permite la opción ECS (EDNS Client Subnet).
 
-Lo elegimos sabiendo que aplica las resoluciones francesas de bloqueo, y de forma más amplia de lo que exigen. Ningún gran resolvedor público que responda desde Francia escapa a ellas. El único que aplicaría solo nuestras propias reglas sería un resolvedor nuestro; es un servicio más que mantener, y no lo hemos hecho.
+Lo elegimos sabiendo que aplica las resoluciones francesas de bloqueo, y de forma más amplia de lo que exigen. Ningún gran resolvedor público que responda desde Francia escapa a ellas. El único que respondería lo que dicen los servidores de cada dominio, sin quitarle nada, sería un resolvedor nuestro. Era un servicio más que mantener; lo montamos esa misma noche.
+
+Es [Unbound](https://nlnetlabs.nl/projects/unbound/about/), el resolvedor de NLnet Labs, una fundación neerlandesa, en nuestro propio servidor. Consulta él mismo los servidores de cada dominio, desde la raíz. Sus reglas caben en cinco líneas: no bloquea nada, comprueba DNSSEC, no guarda ningún rastro de las consultas, no transmite nada de nuestra dirección y solo nos responde a nosotros. Nuestros puestos llegan a él por un túnel cifrado WireGuard, y nada más en internet puede consultarlo: un resolvedor abierto a todos sirve para amplificar ataques contra terceros, y responder a desconocidos es una responsabilidad que no hemos asumido.
+
+Esas reglas, su justificación y lo que realmente funciona son públicos, [en GitHub](https://github.com/mesa-black/resolver): nuestro servidor lo despliega desde ese repositorio, y cada cambio quedará fechado allí.
+
+Mismas pruebas, mismos resultados, a través del túnel: marca `ad`, fallo en `dnssec-failed.org`, huellas DANE comprobadas, y Google solo ve la dirección de nuestro servidor. DNS4EU sigue siendo nuestra solución de respaldo: si nuestro servidor cae, basta con desactivar el túnel.
 
 Y ahora leemos la cabecera, no solo las direcciones.
