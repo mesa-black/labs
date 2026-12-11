@@ -628,6 +628,14 @@ $write('.well-known/security.txt', implode("\n", [
     'Policy: https://github.com/mesa-black/labs/security/policy',
     '',
 ]));
+// The site's declaration to Sablier (sablier.json): what it holds, with which
+// cryptography, and how long each part must stay confidential, with its
+// signature by the repository's key. Copied byte for byte, where a program
+// looking for what the site declares would look; `sablier verify
+// sablier.json.sig --declare=sablier.json` checks the pair.
+foreach (['sablier.json', 'sablier.json.sig'] as $file) {
+    $write('.well-known/'.$file, (string) file_get_contents(ROOT.'/'.$file));
+}
 // MTA-STS (RFC 8461): senders must reach our mail exchangers over TLS, with a
 // valid certificate. Served on mta-sts.mesa.black only (container/Caddyfile),
 // and the TXT record _mta-sts.mesa.black announces it: change its id whenever
