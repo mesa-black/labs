@@ -63,15 +63,33 @@ RUN test -n "$SITE_DATE" || { echo "✗ --build-arg SITE_DATE=YYYY-MM-DD is requ
      && printf '  version %s — %s pages\n' "$d" "$(find "/out/releases/$d" -name '*.html' | wc -l)"; \
     done
 
-# ------------------------------------------------------------------ serve
-FROM caddy:2.11.7-alpine
+# ------------------------------------------------------------------ caddy
+# Caddy rebuilt rather than taken as released: 2.11.9, the latest release, still
+# links golang.org/x/net and klauspost/compress at versions with known, fixed
+# vulnerabilities (Trivy, 2026-12-12), and the image job refuses those. Same
+# Caddy, same standard modules, newer Go and newer dependencies; xcaddy is
+# Caddy's own build tool. Raise these when Trivy says so, or drop the
+# replacements once a release carries the fixes.
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS caddy
+ARG TARGETOS TARGETARCH
+RUN go install github.com/caddyserver/xcaddy/cmd/xcaddy@v0.4.7 \
+ && GOOS=$TARGETOS GOARCH=$TARGETARCH CGO_ENABLED=0 xcaddy build v2.11.9 \
+      --replace golang.org/x/net=golang.org/x/net@v0.65.0 \
+      --replace github.com/klauspost/compress=github.com/klauspost/compress@v1.20.5 \
+      --output /caddy
 
-# The official image gives the binary a file capability (cap_net_bind_service)
+# ------------------------------------------------------------------ serve
+FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+
+# Alpine's own fixes, published after the base image was: the same scan.
+RUN apk upgrade --no-cache
+
+# The official image's binary carries a file capability (cap_net_bind_service)
 # so that it can bind port 80 without root. This image listens on 8080, and the
 # pod drops every capability and forbids gaining any: the kernel then refuses to
 # exec a binary that asks for one ("exec /usr/bin/caddy: operation not
-# permitted"). Removed rather than granted back: least privilege.
-RUN setcap -r /usr/bin/caddy
+# permitted"). The binary built above asks for none: least privilege.
+COPY --from=caddy /caddy /usr/bin/caddy
 
 COPY --from=build /out/releases /srv/releases
 COPY container/Caddyfile /etc/caddy/Caddyfile
