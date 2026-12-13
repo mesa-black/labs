@@ -51,7 +51,7 @@ Une déclaration non signée est une phrase. Une phrase signée dit qui l'a écr
 $ gh attestation verify oci://ghcr.io/mesa-black/stellar@sha256:… --owner mesa-black
 ```
 
-Notre déploiement la vérifie avant de mettre une image en ligne. Une image qui ne la porte pas n'est jamais déployée, même quand c'est la faute de Sigstore : son journal a répondu par des erreurs plusieurs fois le 11 décembre. Nous avons ajouté des tentatives, espacées de deux puis cinq minutes, mais pas de contournement. Une seule image n'est pas attestée, celle qui sauvegarde nos coffres : construite dans un dépôt privé, elle ne peut pas l'être avec notre abonnement GitHub. Elle est analysée chaque semaine à la place.
+Notre déploiement la vérifie avant de mettre une image en ligne. Une image qui ne la porte pas n'est jamais déployée, même quand c'est la faute de Sigstore : son journal a répondu par des erreurs plusieurs fois le 11 décembre. Nous avons ajouté des tentatives, espacées de deux puis cinq minutes, mais pas de contournement. Une seule image n'est pas attestée, celle qui sauvegarde nos coffres : construite dans un dépôt privé, elle ne peut pas l'être avec notre abonnement GitHub. Elle est analysée chaque matin, comme les autres.
 
 **L'historique.** Ce que nous déployons est décrit dans des dépôts Git, et un déploiement est un commit. Ce que nous avons changé, et quand, est dans l'historique ; ce qui est public est vérifiable.
 

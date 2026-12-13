@@ -71,6 +71,13 @@ preview: $(PHP_DEPS) ## Preview the site as of a date: make preview [DATE=2026-1
 serve: drafts ## Build with drafts and serve on http://localhost:8000
 	@$(call SERVE,8000) -t public
 
+# The pieces, their state and their LinkedIn posts, on this machine only:
+# bin/admin.php says why it never ships. The site is served beside it, drafts
+# included, so that every link in the admin opens the page it names.
+admin: drafts ## Local admin: the pieces and their LinkedIn posts, http://localhost:8001/_admin/
+	@printf '\n  admin · http://localhost:8001/_admin/ · Ctrl-C to stop\n\n'
+	@$(call SERVE,8001) -t public bin/admin.php
+
 clean: ## Remove the generated site
 	@rm -rf public
 

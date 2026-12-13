@@ -1,0 +1,13 @@
+Le 11 décembre, nos sites sont tombés pendant une heure. Pendant cette heure-là, toutes nos signatures étaient valides.
+
+C'est la limite qu'on oublie : une signature prouve qui a dit quoi, et quand. Elle ne prouve pas que c'est vrai, ni que ça le restera.
+
+Nous avons donc fait l'inventaire de ce que nos trois sites déclarent (DNSSEC et DANE, TLS 1.3 hybride post-quantique, SSH qui n'accepte plus que ML-KEM et sntrup), de ce qu'ils prouvent (rapports signés deux fois et ancrés dans Bitcoin, images attestées par Sigstore), et de ce que nous mesurons chaque matin depuis l'extérieur. Puis de ce que rien de tout cela n'a empêché : une installation testée, en mode « observer seulement », qui a rempli la mémoire du serveur.
+
+Et une proposition : un site sait dire à qui signaler une faille (security.txt). Il ne sait pas dire ce qu'il protège, combien de temps, ni qui en répond. Les nôtres le publient désormais sous /.well-known/, signé et daté. Ce n'est pas une norme. C'est une idée à discuter.
+
+Mors certa, hora incerta : la panne viendra. Le jour où elle vient, on doit savoir ce qui avait été promis, et depuis quand.
+
+https://mesa.black/mors-certa-hora-incerta/
+
+#cybersécurité #postquantique #DevSecOps #transparence

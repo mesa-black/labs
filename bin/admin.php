@@ -1,0 +1,376 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * The workstation's admin: the pieces, their state, and the LinkedIn post that
+ * goes with each. A router for PHP's built-in server, started by `make admin`:
+ * /_admin/ is answered here, every other path falls through to public/, the
+ * site built with its drafts.
+ *
+ * It never ships. The site declares — in sablier.json, signed, in its legal
+ * notice and in a published piece — no accounts, no forms, no database. An
+ * admin on mesa.black would make all three false; one on localhost changes
+ * nothing anybody else can reach. The Dockerfile builds the site with
+ * bin/build.php and copies public/ only, so this file never reaches the image.
+ *
+ * The post texts are files, content/linkedin/<key>.<locale>.txt: versioned like
+ * the pieces, reviewed in a diff, and nothing to keep in a browser. Nothing is
+ * sent to LinkedIn: the text is copied and pasted by hand, so no LinkedIn token
+ * ever sits on a machine.
+ */
+
+use Symfony\Component\Yaml\Yaml;
+
+const ROOT = __DIR__.'/..';
+const DEFAULT_LOCALE = 'fr';
+const SITE = 'https://mesa.black';
+const LIMIT = 3000;
+// LinkedIn folds a post after three lines, behind "… voir plus". In characters
+// that is about 210 on a computer and fewer on a phone: an approximation,
+// shown as one.
+const FOLD = 210;
+
+require ROOT.'/vendor/autoload.php';
+
+// -------------------------------------------------------------------- assets
+const CSS = <<<'CSS'
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Archivo"; src: url("/fonts/archivo-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Instrument Serif"; src: url("/fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+:root { --paper: #faf7f1; --surface: #f5f1e9; --ink: #14181a; --muted: #6b6558; --accent: #b24c00; --warn: #9c5510; --rule: #e2ddd1; --chip: #efe9dd; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --paper: #15130e; --surface: #1d1a14; --ink: #ece7dc; --muted: #9d9687; --accent: #f08a3c; --warn: #e0a050; --rule: #2e2a22; --chip: #26221a; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 "Archivo", "Helvetica Neue", Arial, sans-serif; }
+header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding: 1rem; border-bottom: 1px solid var(--rule); }
+header a { color: var(--muted); text-decoration: none; font-size: 14px; }
+header .home { color: var(--ink); font-weight: 600; font-size: 16px; }
+header .home span { color: var(--accent); font-weight: 400; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin-left: .5rem; }
+main { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+h1 { font: 400 2.2rem/1.1 "Instrument Serif", Georgia, serif; margin: .2rem 0 1rem; }
+a { color: var(--accent); }
+.hint, .crumb, .count { color: var(--muted); font-size: 14px; }
+.crumb a { color: var(--muted); }
+code { font: 13px "IBM Plex Mono", ui-monospace, monospace; background: var(--chip); padding: .1rem .3rem; border-radius: 3px; overflow-wrap: anywhere; }
+.pieces { list-style: none; padding: 0; margin: 0; }
+.pieces li { display: grid; grid-template-columns: 13rem 1fr auto; gap: .5rem 1rem; align-items: baseline; padding: .7rem 0; border-bottom: 1px solid var(--rule); }
+.state { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.scheduled .state, span.scheduled { color: var(--accent); }
+.draft .state, span.draft { color: var(--warn); }
+.links { display: flex; gap: .3rem .6rem; flex-wrap: wrap; font-size: 14px; }
+.links .lang { font: 12px "IBM Plex Mono", monospace; text-transform: uppercase; }
+.links .post { color: var(--muted); }
+.links .post.has { color: var(--accent); }
+.locale { display: inline-flex; gap: .35rem; align-items: baseline; }
+.icon { display: inline-block; margin-right: .35rem; color: var(--warn); font-size: 15px; text-transform: none; }
+.move { display: flex; gap: .4rem; align-items: center; margin-top: .4rem; }
+.move input { font: 13px "IBM Plex Mono", monospace; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .2rem .35rem; }
+.move button { font-size: 12px; padding: .25rem .6rem; }
+@media (max-width: 760px) { .pieces li { grid-template-columns: 1fr; } }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); gap: 2rem; align-items: start; }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+label { display: block; font-weight: 600; margin-bottom: .4rem; }
+textarea { width: 100%; font: 15px/1.5 "Archivo", sans-serif; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: .8rem; resize: vertical; }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0; }
+button { font: 600 14px "Archivo", sans-serif; padding: .55rem 1rem; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); cursor: pointer; }
+button[type=submit] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.saved { color: var(--accent); font-size: 14px; }
+.checks { list-style: none; padding: 0; margin: .5rem 0; font-size: 14px; }
+.checks li::before { content: "✓ "; color: var(--accent); }
+.checks li.bad { color: var(--warn); }
+.checks li.bad::before { content: "✗ "; }
+details { font-size: 14px; color: var(--muted); }
+.li { background: #fff; color: #191919; border: 1px solid #e0dfdc; border-radius: 8px; padding: 12px 0 8px; font: 14px/1.43 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; position: sticky; top: 1rem; }
+.li-head { display: flex; gap: 8px; align-items: center; padding: 0 16px 8px; }
+.li-head b { display: block; font-size: 14px; }
+.li-head small { color: #666; font-size: 12px; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; background: #14181a; color: #f08a3c; display: grid; place-items: center; font-weight: 600; }
+.li-text { padding: 0 16px 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.li-text .more { color: #666; cursor: pointer; }
+.li-text .tag { color: #0a66c2; font-weight: 600; }
+.li-card { display: block; text-decoration: none; color: inherit; background: #eef3f8; }
+.li-card img { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; background: #ddd; }
+.li-card span { display: block; padding: 8px 12px; }
+.li-card b { display: block; font-size: 14px; font-weight: 600; }
+.li-card small { color: #666; font-size: 12px; }
+.li .hint { padding: 8px 16px 0; margin: 0; font-size: 12px; color: #666; }
+CSS;
+
+const JS = <<<'JS'
+const text = document.getElementById('text');
+const preview = document.getElementById('preview');
+const count = document.getElementById('count');
+const checks = document.getElementById('checks');
+const url = %URL%;
+let open = false;
+const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const tags = s => esc(s).replace(/(^|\s)(#[\p{L}\p{N}_]+)/gu, '$1<span class="tag">$2</span>');
+function fold(s) {
+  // Three lines or about %FOLD% characters, whichever comes first.
+  let at = %FOLD%, nl = -1;
+  for (let i = 0; i < 3; i++) { nl = s.indexOf('\n', nl + 1); if (nl < 0) break; }
+  if (nl >= 0 && nl < at) return nl;
+  if (s.length <= at) return -1;
+  // At a word boundary, as LinkedIn does.
+  const space = s.lastIndexOf(' ', at);
+  return space > 0 ? space : at;
+}
+function render() {
+  const s = text.value;
+  const length = [...s].length;
+  count.textContent = length;
+  count.parentElement.style.color = length > %LIMIT% ? 'var(--warn)' : '';
+  const at = fold(s);
+  preview.innerHTML = at < 0 || open ? tags(s) : tags(s.slice(0, at).trimEnd()) + '<span class="more">' + %MORE% + '</span>';
+  const more = preview.querySelector('.more');
+  if (more) more.onclick = () => { open = true; render(); };
+  const paragraphs = s.trim().split(/\n\s*\n/);
+  const body = paragraphs.slice(0, -1).join('\n');
+  const rules = [
+    [s.trim() !== '', 'Un texte'],
+    [length <= %LIMIT%, 'Sous la limite de %LIMIT% caractères'],
+    [!/(^|\s)#[\p{L}\p{N}_]/u.test(body), 'Les hashtags seulement dans le dernier paragraphe'],
+    [!/^\s*(→|->|➡|▶)/m.test(s), 'Pas de liste à flèches'],
+    [s.includes(url), 'Le lien de l’article dans le texte (sinon, en premier commentaire)'],
+  ];
+  checks.innerHTML = rules.map(([ok, label]) => `<li class="${ok ? '' : 'bad'}">${label}</li>`).join('');
+}
+text.addEventListener('input', () => { open = false; render(); });
+document.getElementById('copy').onclick = e => navigator.clipboard.writeText(text.value).then(() => { e.target.textContent = 'Copié'; });
+document.getElementById('copy-url').onclick = e => navigator.clipboard.writeText(url).then(() => { e.target.textContent = 'Lien copié'; });
+render();
+JS;
+
+$path = parse_url($_SERVER['REQUEST_URI'] ?? '/', \PHP_URL_PATH) ?: '/';
+if (!str_starts_with($path, '/_admin')) {
+    return false;
+}
+
+/** @return array<string, array<string, array{key: string, locale: string, slug: string, title: string, standfirst: string, date: string, draft: bool, url: string, file: string, own_slug: bool}>> */
+function pieces(): array
+{
+    $byKey = [];
+    foreach (glob(ROOT.'/content/posts/*/*.md') ?: [] as $file) {
+        $text = (string) file_get_contents($file);
+        if (preg_match('/\A---\n(.*?)\n---\n/s', $text, $m) !== 1) {
+            continue;
+        }
+        $meta = Yaml::parse($m[1]);
+        $locale = basename(\dirname($file));
+        $date = \is_int($meta['date'] ?? null) ? date('Y-m-d', $meta['date']) : (string) ($meta['date'] ?? '');
+        $slug = (string) ($meta['slug'] ?? preg_replace('/^\d{4}-\d{2}-\d{2}-/', '', basename($file, '.md')));
+        $key = (string) ($meta['key'] ?? $slug);
+        $byKey[$key][$locale] = [
+            'key' => $key,
+            'locale' => $locale,
+            'slug' => $slug,
+            'title' => (string) ($meta['title'] ?? $slug),
+            'standfirst' => (string) ($meta['standfirst'] ?? ''),
+            'date' => $date,
+            'draft' => (bool) ($meta['draft'] ?? false),
+            'url' => ($locale === DEFAULT_LOCALE ? '' : "/$locale")."/$slug/",
+            'file' => $file,
+            'own_slug' => isset($meta['slug']),
+        ];
+    }
+    // French first, then the order the site lists its languages in.
+    $order = array_flip(['fr', 'en', 'es']);
+    foreach ($byKey as &$locales) {
+        uksort($locales, static fn (string $a, string $b): int => ($order[$a] ?? 9) <=> ($order[$b] ?? 9));
+    }
+    unset($locales);
+    uasort($byKey, static fn (array $a, array $b): int => strcmp(current($b)['date'], current($a)['date']));
+
+    return $byKey;
+}
+
+function postFile(string $key, string $locale): string
+{
+    return ROOT."/content/linkedin/$key.$locale.txt";
+}
+
+function e(string $s): string
+{
+    return htmlspecialchars($s, \ENT_QUOTES | \ENT_HTML5, 'UTF-8');
+}
+
+/** @param array{date: string, draft: bool} $p */
+function state(array $p): array
+{
+    $today = (new DateTimeImmutable('now', new DateTimeZone('Europe/Paris')))->format('Y-m-d');
+
+    return match (true) {
+        $p['draft'] => ['draft', 'brouillon'],
+        $p['date'] > $today => ['scheduled', 'programmé · '.$p['date'].' 07:00'],
+        default => ['live', 'en ligne · '.$p['date']],
+    };
+}
+
+function page(string $title, string $body): void
+{
+    header('Content-Type: text/html; charset=utf-8');
+    header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; font-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+    echo '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
+        '<title>', e($title), ' · admin local</title><style>', CSS, '</style></head><body>',
+        '<header><a href="/_admin/" class="home">BlackMesa Labs <span>admin local</span></a><a href="/">le site (brouillons compris)</a></header>',
+        '<main>', $body, '</main></body></html>';
+}
+
+/*
+ * A new date for a post, in every language at once, as bin/publish.php does
+ * for the draft flag: one language left at the old date is the mistake nobody
+ * sees. The date line changes, and the file name's date prefix with it. A file
+ * whose URL came from its name gets a slug line first, so that the URL stays
+ * what it was.
+ *
+ * Only a draft or a scheduled post moves. A post already online keeps its date:
+ * changing it would rewrite what readers already saw, which is what the dated
+ * corrections are for. A scheduled post cannot be moved to today or before: it
+ * would go online at the next deployment, not at 07:00.
+ */
+function moveDate(string $key, string $date): never
+{
+    $fail = static function (int $code, string $why): never {
+        http_response_code($code);
+        page('Date refusée', '<h1>Date refusée</h1><p>'.e($why).'</p><p><a href="/_admin/">Les posts</a></p>');
+        exit;
+    };
+    $locales = pieces()[$key] ?? $fail(404, 'Ce post n’existe pas.');
+    if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $date, $d) !== 1 || !checkdate((int) $d[2], (int) $d[3], (int) $d[1])) {
+        $fail(422, 'Une date au format AAAA-MM-JJ.');
+    }
+    $first = $locales[DEFAULT_LOCALE] ?? current($locales);
+    [$class] = state($first);
+    $today = (new DateTimeImmutable('now', new DateTimeZone('Europe/Paris')))->format('Y-m-d');
+    if ($class === 'live') {
+        $fail(409, 'Ce post est déjà en ligne : sa date ne change plus.');
+    }
+    if (!$first['draft'] && $date <= $today) {
+        $fail(422, 'Un post programmé doit garder une date future : aujourd’hui ou avant, il sortirait au prochain déploiement, pas à 07:00.');
+    }
+
+    foreach ($locales as $p) {
+        $lines = file($p['file'], \FILE_IGNORE_NEW_LINES);
+        for ($i = 1; $i < \count($lines) && $lines[$i] !== '---'; ++$i) {
+            if (str_starts_with($lines[$i], 'date:')) {
+                $lines[$i] = 'date: '.$date;
+                if (!$p['own_slug']) {
+                    array_splice($lines, $i + 1, 0, ['slug: '.$p['slug']]);
+                }
+                break;
+            }
+        }
+        file_put_contents($p['file'], implode("\n", $lines)."\n");
+        $renamed = \dirname($p['file']).'/'.preg_replace('/^\d{4}-\d{2}-\d{2}-/', $date.'-', basename($p['file']));
+        if ($renamed !== $p['file'] && !file_exists($renamed)) {
+            rename($p['file'], $renamed);
+        }
+    }
+    header('Location: /_admin/?moved='.rawurlencode($key), true, 303);
+    exit;
+}
+
+// --------------------------------------------------------------- the writes
+// Bound to 127.0.0.1, but a page open in the same browser can still post a form
+// to localhost. A write is accepted only from this admin's own pages.
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $site = $_SERVER['HTTP_SEC_FETCH_SITE'] ?? '';
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    $host = $_SERVER['HTTP_HOST'] ?? '';
+    if ($site !== 'same-origin' || ($origin !== 'http://'.$host)) {
+        http_response_code(403);
+        exit('refused: not from this admin');
+    }
+    $key = (string) ($_POST['key'] ?? '');
+    if ($path === '/_admin/date') {
+        moveDate($key, (string) ($_POST['date'] ?? ''));
+    }
+    $locale = (string) ($_POST['locale'] ?? '');
+    if (!isset(pieces()[$key][$locale])) {
+        http_response_code(404);
+        exit('no such piece');
+    }
+    $text = str_replace("\r\n", "\n", (string) ($_POST['text'] ?? ''));
+    @mkdir(ROOT.'/content/linkedin', 0o755, true);
+    if (trim($text) === '') {
+        @unlink(postFile($key, $locale));
+    } else {
+        file_put_contents(postFile($key, $locale), rtrim($text)."\n");
+    }
+    header('Location: /_admin/linkedin/'.rawurlencode($key).'/'.rawurlencode($locale).'?saved=1', true, 303);
+    exit;
+}
+
+$all = pieces();
+
+// ------------------------------------------------------------------ the list
+if ($path === '/_admin' || $path === '/_admin/') {
+    $rows = '';
+    foreach ($all as $key => $locales) {
+        $first = $locales[DEFAULT_LOCALE] ?? current($locales);
+        [$class, $label] = state($first);
+        $links = '';
+        foreach ($locales as $locale => $p) {
+            $has = is_file(postFile($key, $locale));
+            $links .= '<span class="locale"><a class="lang" href="'.e($p['url']).'">'.e($locale).'</a>'
+                .'<a class="post'.($has ? ' has' : '').'" href="/_admin/linkedin/'.e(rawurlencode($key)).'/'.e($locale).'">'
+                .($has ? 'LinkedIn ✓' : 'LinkedIn').'</a></span>';
+        }
+        $icon = $class === 'draft' ? '<span class="icon" role="img" aria-label="brouillon" title="brouillon">✎</span>' : '';
+        $move = $class === 'live' ? '' : '<form class="move" method="post" action="/_admin/date">'
+            .'<input type="hidden" name="key" value="'.e($key).'">'
+            .'<input type="date" name="date" value="'.e($first['date']).'" aria-label="nouvelle date" required>'
+            .'<button type="submit">Changer la date</button></form>';
+        $rows .= '<li class="'.$class.'"><span class="state">'.$icon.e($label).'</span>'
+            .'<span class="title">'.e($first['title']).$move.'</span><span class="links">'.$links.'</span></li>';
+    }
+    $moved = isset($_GET['moved'], $all[(string) $_GET['moved']])
+        ? '<p class="saved">Nouvelle date enregistrée pour « '.e(current($all[(string) $_GET['moved']])['title']).' », dans toutes ses langues. Elle part avec le prochain <code>make push</code>.</p>'
+        : '';
+    page('Les posts', '<h1>Les posts</h1>'.$moved.'<p class="hint">Du plus récent au plus ancien. Chaque langue ouvre la page telle qu’elle sera, depuis le site construit avec ses brouillons. Un brouillon ou un post programmé peut changer de date ; un post en ligne garde la sienne.</p><ul class="pieces">'.$rows.'</ul>');
+
+    return true;
+}
+
+// ------------------------------------------------------ one LinkedIn post
+if (preg_match('#^/_admin/linkedin/([^/]+)/([a-z]{2})$#', $path, $m) === 1 && isset($all[rawurldecode($m[1])][$m[2]])) {
+    $p = $all[rawurldecode($m[1])][$m[2]];
+    [$class, $label] = state($p);
+    $text = is_file(postFile($p['key'], $p['locale'])) ? (string) file_get_contents(postFile($p['key'], $p['locale'])) : '';
+    $url = SITE.$p['url'];
+    $card = '/cards/'.$p['locale'].'/'.$p['slug'].'.png';
+    $when = match ($class) {
+        'draft' => 'Brouillon : la page n’est pas en ligne. Pas de post avant sa publication, sinon l’aperçu du lien sera vide.',
+        'scheduled' => 'La page sort le '.$p['date'].' à 07:00, heure de Paris : le post ce jour-là, à 07:00 au plus tôt.',
+        default => 'La page est en ligne : l’aperçu du lien peut être vérifié dans l’inspecteur de LinkedIn.',
+    };
+
+    $body = '<p class="crumb"><a href="/_admin/">Les posts</a> · '.e($p['locale']).' · <span class="'.$class.'">'.e($label).'</span></p>'
+        .'<h1>'.e($p['title']).'</h1>'
+        .(isset($_GET['saved']) ? '<p class="saved">Enregistré dans content/linkedin/'.e($p['key'].'.'.$p['locale']).'.txt</p>' : '')
+        .'<div class="split"><form method="post" action="/_admin/save">'
+        .'<input type="hidden" name="key" value="'.e($p['key']).'"><input type="hidden" name="locale" value="'.e($p['locale']).'">'
+        .'<label for="text">Le texte du post</label>'
+        .'<textarea id="text" name="text" rows="18" spellcheck="true" lang="'.e($p['locale']).'">'.e($text).'</textarea>'
+        .'<p class="count"><span id="count">0</span> / '.LIMIT.' caractères</p>'
+        .'<ul class="checks" id="checks"></ul>'
+        .'<div class="actions"><button type="submit">Enregistrer</button><button type="button" id="copy">Copier le texte</button><button type="button" id="copy-url">Copier le lien</button></div>'
+        .'<p class="hint">Le lien de l’article : <code>'.e($url).'</code></p>'
+        .'<p class="hint">'.e($when).'</p>'
+        .'<details><summary>Règles de ton</summary><ul><li>Pour des praticiens : l’argument d’abord, pas les bases.</li><li>Pro et personnel, jamais un ton de marque.</li><li>Pas de listes à flèches.</li><li>Les hashtags sur une ligne, à la fin, jamais dans le texte.</li></ul></details>'
+        .'</form>'
+        .'<section class="li" aria-label="Aperçu du post"><div class="li-head"><span class="avatar">JN</span><span><b>Jérôme Nadaud</b><small>'.e(['fr' => 'Maintenant', 'en' => 'Now', 'es' => 'Ahora'][$p['locale']] ?? 'Now').' · 🌐</small></span></div>'
+        .'<div class="li-text" id="preview"></div>'
+        .'<a class="li-card" href="'.e($p['url']).'"><img src="'.e($card).'" alt=""><span><b>'.e($p['title']).'</b><small>mesa.black</small></span></a>'
+        .'<p class="hint">Aperçu approché : LinkedIn replie le texte vers '.FOLD.' caractères (moins sur un téléphone) ; la carte est celle que le site sert, l’image comprise.</p></section></div>'
+        .'<script>'.str_replace(['%LIMIT%', '%FOLD%', '%URL%', '%MORE%'], [(string) LIMIT, (string) FOLD, json_encode($url), json_encode(['fr' => '… voir plus', 'en' => '… see more', 'es' => '… ver más'][$p['locale']] ?? '… see more')], JS).'</script>';
+    page($p['title'], $body);
+
+    return true;
+}
+
+http_response_code(404);
+page('Introuvable', '<h1>Introuvable</h1><p><a href="/_admin/">Les posts</a></p>');
+
+return true;
