@@ -78,12 +78,12 @@ works:
     text: "No bloquea nada, comprueba DNSSEC, no guarda nada. Sus cinco reglas y los manifiestos que lo hacen funcionar son públicos."
     url: "https://github.com/mesa-black/resolver"
     link: "github.com/mesa-black/resolver"
-  - name: "Notas de ingeniería"
-    glyph: notes
-    status: "Este blog"
-    text: "Lo que construimos, lo que rompimos, lo que aprendimos. Caídas incluidas."
-    url: "/es/"
-    link: "mesa.black"
+  - name: "Facteur"
+    glyph: facteur
+    status: "Código abierto · MIT"
+    text: "Lee en su máquina los informes DMARC y TLS-RPT que recibe su dominio: quién escribe en su nombre, y si puede pasar a p=reject y enforce."
+    url: "https://facteur.mesa.black/"
+    link: "facteur.mesa.black"
 principles_label: "Cómo trabajamos"
 principles:
   - title: "Público"

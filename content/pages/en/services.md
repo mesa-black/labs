@@ -78,12 +78,12 @@ works:
     text: "It blocks nothing, checks DNSSEC, keeps nothing. Its five rules and the manifests that run it are public."
     url: "https://github.com/mesa-black/resolver"
     link: "github.com/mesa-black/resolver"
-  - name: "Engineering notes"
-    glyph: notes
-    status: "This blog"
-    text: "What we built, what we broke, what we took away. Outages included."
-    url: "/en/"
-    link: "mesa.black"
+  - name: "Facteur"
+    glyph: facteur
+    status: "Open source · MIT"
+    text: "Reads the DMARC and TLS-RPT reports your domain receives, on your machine: who writes in your name, and whether you can go to p=reject and enforce."
+    url: "https://facteur.mesa.black/"
+    link: "facteur.mesa.black"
 principles_label: "How we work"
 principles:
   - title: "Public"
