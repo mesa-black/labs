@@ -35,10 +35,17 @@
             "declared_on": "2026-11-17"
         }
     },
-    "_probe": "This site's real cryptography is not in its files: it is negotiated by the server. Without this line the report would see nothing and say so — with it, it goes and looks.",
+    "_probe": "This site's real cryptography is not in its files: it is negotiated by the server. Without this line the report would see nothing and say so — with it, it goes and looks. And its mail: mx://mesa.black reads what the domain requires of the servers that write to it.",
     "probe": [
-        "mesa.black"
+        "mesa.black",
+        "mx://mesa.black"
     ],
     "_service_until": "Not declared: this blog has no planned end date. The report flags that as the optimistic assumption, which is exactly what it is.",
-    "service_until": 0
+    "service_until": 0,
+    "accepted": {
+        "4278d11e": {
+            "reason": "MTA-STS stays in testing until the TLS reports show no failure; enforce is planned after 17 December 2026, before the piece of 6 January says so.",
+            "until": "2027-01-05"
+        }
+    }
 }

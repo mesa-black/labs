@@ -30,5 +30,21 @@
         "because": "Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency.",
         "references": [],
         "accepted_until": ""
+    },
+    {
+        "fingerprint": "4278d11e",
+        "algorithm": "mail-tls-optional",
+        "purpose": "confidentiality",
+        "file": "mx://mesa.black",
+        "line": 0,
+        "domain": "",
+        "declared": false,
+        "lifetime_years": 0,
+        "verdict": "accepted",
+        "confidence": "high",
+        "inventory": false,
+        "because": "A BROKEN TODAY finding, accepted by the project until 2027-01-05.",
+        "references": [],
+        "accepted_until": "2027-01-05"
     }
 ]
