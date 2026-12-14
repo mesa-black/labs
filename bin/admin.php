@@ -73,6 +73,30 @@ code { font: 13px "IBM Plex Mono", ui-monospace, monospace; background: var(--ch
 .move input { font: 13px "IBM Plex Mono", monospace; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 4px; padding: .2rem .35rem; }
 .move button { font-size: 12px; padding: .25rem .6rem; }
 @media (max-width: 760px) { .pieces li { grid-template-columns: 1fr; } }
+.board { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.board > aside { position: sticky; top: 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 1.1rem 1.2rem .6rem; }
+.board > aside h2 { margin: 0 0 .2rem; font-size: 1.35rem; }
+.board .pieces li { grid-template-columns: 11rem minmax(0, 1fr); }
+.board .pieces li .links { grid-column: 2; }
+@media (max-width: 1000px) { .board { grid-template-columns: 1fr; } .board > aside { position: static; } }
+@media (max-width: 760px) { .board .pieces li { grid-template-columns: 1fr; } .board .pieces li .links { grid-column: auto; } }
+.frise { list-style: none; margin: .8rem 0 0; padding: 0; }
+.frise > li { position: relative; padding: 0 0 1.1rem 1.4rem; }
+.frise > li::before { content: ""; position: absolute; left: 4px; top: .55rem; bottom: -.2rem; width: 2px; background: var(--rule); }
+.frise > li:last-child::before { display: none; }
+.frise > li::after { content: ""; position: absolute; left: 0; top: .3rem; width: 10px; height: 10px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); }
+.frise > li.next::after { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.frise > li.undated::after { border-color: var(--warn); border-style: dashed; }
+.frise .when { display: flex; justify-content: space-between; gap: .5rem; font: 12px "IBM Plex Mono", monospace; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.frise .when b { color: var(--ink); font-weight: 400; }
+.frise .next .when b { color: var(--accent); }
+.frise .item { display: block; margin-top: .3rem; }
+.frise .kind { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.frise .item a { display: block; color: var(--ink); text-decoration: none; font: 400 1.15rem/1.2 "Instrument Serif", Georgia, serif; }
+.frise .item a:hover { color: var(--accent); }
+.chips { display: flex; gap: .25rem; margin-top: .25rem; }
+.chips span { font: 11px "IBM Plex Mono", monospace; text-transform: uppercase; padding: 0 .35rem; border-radius: 3px; background: var(--chip); color: var(--muted); }
+.chips span.ok { color: var(--accent); }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 34rem); gap: 2rem; align-items: start; }
 @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
 label { display: block; font-weight: 600; margin-bottom: .4rem; }
@@ -328,6 +352,57 @@ function moveDate(string $key, string $date): never
     exit;
 }
 
+/*
+ * What is still to come, in the order it comes: each scheduled piece and each
+ * free post on its day, the drafts after them with no day yet. Under each, the
+ * languages whose LinkedIn text is written.
+ */
+function frise(array $all, array $free): string
+{
+    $today = new DateTimeImmutable('today', new DateTimeZone('Europe/Paris'));
+    $days = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+    $months = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+    $dated = $undated = [];
+    foreach ($all + $free as $key => $locales) {
+        $first = $locales[DEFAULT_LOCALE] ?? current($locales);
+        [$class] = state($first);
+        if ($class === 'draft') {
+            $undated[$key] = $locales;
+        } elseif ($class === 'scheduled') {
+            $dated[$first['date'].' '.($first['free'] ? 1 : 0).' '.$key] = $locales;
+        }
+    }
+    ksort($dated);
+    $item = static function (array $locales, string $kind): string {
+        $first = $locales[DEFAULT_LOCALE] ?? current($locales);
+        $chips = '';
+        foreach ($locales as $locale => $p) {
+            $ok = trim(postText($p)) !== '';
+            $chips .= '<span class="'.($ok ? 'ok' : '').'" title="'.($ok ? 'texte LinkedIn écrit' : 'pas encore de texte LinkedIn').'">'.e($locale).($ok ? ' ✓' : ' –').'</span>';
+        }
+
+        return '<span class="item"><span class="kind">'.e($kind).'</span><a href="/_admin/linkedin/'.e(rawurlencode($first['key'])).'/'.e($first['locale']).'">'.e($first['title']).'</a><span class="chips">'.$chips.'</span></span>';
+    };
+    $out = '';
+    $next = true;
+    foreach ($dated as $locales) {
+        $first = $locales[DEFAULT_LOCALE] ?? current($locales);
+        $day = new DateTimeImmutable($first['date'], new DateTimeZone('Europe/Paris'));
+        $n = (int) $today->diff($day)->format('%r%a');
+        $in = match (true) { $n === 0 => 'aujourd’hui', $n === 1 => 'demain', default => 'dans '.$n.' j' };
+        $label = $days[(int) $day->format('w')].' '.(int) $day->format('j').' '.$months[(int) $day->format('n') - 1];
+        $out .= '<li class="'.($next ? 'next' : '').'"><span class="when"><b>'.e($label).' · 07:00</b><span>'.e($in).'</span></span>'
+            .$item($locales, $first['free'] ? 'post LinkedIn' : 'article + post LinkedIn').'</li>';
+        $next = false;
+    }
+    foreach ($undated as $locales) {
+        $out .= '<li class="undated"><span class="when"><b>sans date</b><span>✎ brouillon</span></span>'.$item($locales, 'article').'</li>';
+    }
+
+    return '<aside aria-label="À venir"><h2>À venir</h2><p class="hint">Ce qui reste à publier, dans l’ordre.</p>'
+        .($out === '' ? '<p class="hint">Rien de prévu.</p>' : '<ol class="frise">'.$out.'</ol>').'</aside>';
+}
+
 // --------------------------------------------------------------- the writes
 // Bound to 127.0.0.1, but a page open in the same browser can still post a form
 // to localhost. A write is accepted only from this admin's own pages.
@@ -393,12 +468,13 @@ if ($path === '/_admin' || $path === '/_admin/') {
     return $rows;
     };
     $both = $all + $free;
+    $frise = frise($all, $free);
     $moved = isset($_GET['moved'], $both[(string) $_GET['moved']])
         ? '<p class="saved">Nouvelle date enregistrée pour « '.e(current($both[(string) $_GET['moved']])['title']).' », dans toutes ses langues. Elle part avec le prochain <code>make push</code>.</p>'
         : '';
-    page('Les posts', '<h1>Les posts</h1>'.$moved.'<p class="hint">Du plus récent au plus ancien. Chaque langue ouvre la page telle qu’elle sera, depuis le site construit avec ses brouillons. Un brouillon ou un post programmé peut changer de date ; un post en ligne garde la sienne.</p><ul class="pieces">'.$rows($all).'</ul>'
+    page('Les posts', '<h1>Les posts</h1>'.$moved.'<div class="board">'.$frise.'<div><p class="hint">Du plus récent au plus ancien. Chaque langue ouvre la page telle qu’elle sera, depuis le site construit avec ses brouillons. Un brouillon ou un post programmé peut changer de date ; un post en ligne garde la sienne.</p><ul class="pieces">'.$rows($all).'</ul>'
         .'<h2>Posts sans article</h2><p class="hint">Une version, un dépôt : un post LinkedIn qui ne renvoie pas vers ce site. Un fichier par langue dans <code>content/linkedin/free/</code>, son titre, sa date et son lien en tête.</p>'
-        .($free === [] ? '<p class="hint">Aucun pour l’instant.</p>' : '<ul class="pieces">'.$rows($free).'</ul>'));
+        .($free === [] ? '<p class="hint">Aucun pour l’instant.</p>' : '<ul class="pieces">'.$rows($free).'</ul>').'</div></div>');
 
     return true;
 }
