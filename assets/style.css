@@ -767,7 +767,9 @@ body::before {
 .svc-path { margin-top: clamp(3rem, 7vw, 5rem); }
 .pipeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; position: relative; }
 .pipeline::before { content: ""; position: absolute; left: 0; right: 0; top: .42rem; height: 1px; background: linear-gradient(90deg, var(--rule), var(--hazard)); }
-.pipeline li { position: relative; padding-top: 1.7rem; display: grid; gap: .3rem; }
+/* From the top: a shorter step's rows would otherwise stretch to its
+   neighbours' height and drop its title below theirs. */
+.pipeline li { position: relative; padding-top: 1.7rem; display: grid; align-content: start; gap: .3rem; }
 .pipeline li::before {
     content: ""; position: absolute; top: 0; left: 0;
     width: .85rem; height: .85rem; border-radius: 50%;
