@@ -2,7 +2,7 @@ El 11 de diciembre nuestros sitios se cayeron durante una hora. Durante esa hora
 
 Es el límite que se olvida: una firma prueba quién dijo qué, y cuándo. No prueba que sea cierto, ni que vaya a seguir siéndolo.
 
-Así que hicimos inventario de lo que declaran nuestros tres sitios (DNSSEC y DANE, TLS 1.3 con intercambio de claves híbrido poscuántico, SSH que ya solo acepta ML-KEM y sntrup), de lo que prueban (informes firmados dos veces y anclados en Bitcoin, imágenes atestadas con Sigstore) y de lo que medimos cada mañana desde fuera. Y después, de lo que nada de eso evitó: una instalación probada, en modo «solo observar», que llenó la memoria del servidor.
+Así que hicimos inventario de lo que declaran nuestros tres sitios (DNSSEC y DANE, TLS 1.3 con intercambio de claves híbrido poscuántico, SSH que ya solo acepta ML-KEM y sntrup), de lo que prueban (informes firmados dos veces y anclados en Bitcoin, imágenes atestadas con Sigstore) y de lo que medimos cada día desde fuera. Y después, de lo que nada de eso evitó: una instalación probada, en modo «solo observar», que llenó la memoria del servidor.
 
 Y una propuesta: un sitio sabe decir a quién comunicar una vulnerabilidad (security.txt). No sabe decir qué protege, durante cuánto tiempo, ni quién responde de ello. Los nuestros lo publican ahora bajo /.well-known/, firmado y fechado. No es una norma. Es una idea para debatir.
 

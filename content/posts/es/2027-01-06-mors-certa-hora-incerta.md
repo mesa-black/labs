@@ -1,6 +1,6 @@
 ---
 title: "Mors certa, hora incerta"
-standfirst: "«La muerte es cierta, su hora no». Vale para un servidor, una clave, un algoritmo. Esto es lo que nuestros tres sitios declaran sobre su seguridad, lo que prueban, lo que medimos cada mañana y la caída de una hora que nada de eso evitó. Y después una propuesta: que cada sitio publique, en una dirección conocida, una declaración firmada y fechada de lo que hace."
+standfirst: "«La muerte es cierta, su hora no». Vale para un servidor, una clave, un algoritmo. Esto es lo que nuestros tres sitios declaran sobre su seguridad, lo que prueban, lo que medimos cada día y la caída de una hora que nada de eso evitó. Y después una propuesta: que cada sitio publique, en una dirección conocida, una declaración firmada y fechada de lo que hace."
 key: mors-certa-hora-incerta
 date: 2027-01-06
 slug: mors-certa-hora-incerta
@@ -51,18 +51,18 @@ Una declaración sin firmar es una frase. Una frase firmada dice quién la escri
 $ gh attestation verify oci://ghcr.io/mesa-black/stellar@sha256:… --owner mesa-black
 ```
 
-Nuestro despliegue la comprueba antes de poner una imagen en línea. Una imagen que no la lleva nunca se despliega, ni siquiera cuando la culpa es de Sigstore: su registro respondió con errores varias veces el 11 de diciembre. Añadimos reintentos, separados por dos y luego cinco minutos, pero ningún atajo. Solo una imagen no está atestada, la que hace las copias de seguridad de nuestras bóvedas: construida en un repositorio privado, no puede estarlo con nuestro plan de GitHub. Se analiza cada mañana, como las demás.
+Nuestro despliegue la comprueba antes de poner una imagen en línea. Una imagen que no la lleva nunca se despliega, ni siquiera cuando la culpa es de Sigstore: su registro respondió con errores varias veces el 11 de diciembre. Añadimos reintentos, separados por dos y luego cinco minutos, pero ningún atajo. Solo una imagen no está atestada, la que hace las copias de seguridad de nuestras bóvedas: construida en un repositorio privado, no puede estarlo con nuestro plan de GitHub. Se analiza cada día, como las demás.
 
 **El historial.** Lo que desplegamos está descrito en repositorios Git, y un despliegue es un commit. Lo que cambiamos, y cuándo, está en el historial; lo que es público se puede comprobar.
 
-## Lo que medimos cada mañana
+## Lo que medimos cada día
 
-Una prueba dice lo que era cierto en una fecha. No dice nada del día siguiente. Así que cada mañana unas tareas automáticas miran nuestros sitios desde fuera, como lo haría cualquiera, y fallan ruidosamente si algo ha cambiado:
+Una prueba dice lo que era cierto en una fecha. No dice nada del día siguiente. Así que cada día unas tareas automáticas miran nuestros sitios desde fuera, como lo haría cualquiera, y fallan ruidosamente si algo ha cambiado:
 
 - **los registros de certificados.** Todo certificado emitido para `mesa.black` debe inscribirse en registros públicos (Certificate Transparency), o los navegadores lo rechazan. Los leemos: un certificado que no es de Let's Encrypt, o cuya clave no es la que presentan nuestros servidores, es una alerta. Así se vería un certificado obtenido en nuestro nombre;
 - **las atestaciones.** Cada imagen en producción se vuelve a comprobar contra el único workflow autorizado a construirla;
 - **SSH.** Se vuelve a leer la oferta de intercambio de claves del servidor, sin iniciar sesión. Un algoritmo más de los dos esperados hace fallar la tarea;
-- **las vulnerabilidades conocidas.** Todas nuestras imágenes se analizan (Trivy). Una vulnerabilidad de gravedad alta o crítica con corrección publicada detiene la construcción: la imagen no se atesta ni se despliega. Las que están en marcha se vuelven a analizar cada mañana, porque un fallo publicado mañana afecta a una imagen construida ayer. El primer análisis de los tres sitios, el 12 de diciembre, encontró fallos en tres imágenes de cuatro: 39 en total, dos de ellos críticos. Los corregimos el mismo día, antes de poner la barrera, o habría bloqueado nuestra propia publicación. Caddy, el servidor de este blog, lo compilamos ahora nosotros: incluso su última versión traía dos dependencias vulnerables;
+- **las vulnerabilidades conocidas.** Todas nuestras imágenes se analizan (Trivy). Una vulnerabilidad de gravedad alta o crítica con corrección publicada detiene la construcción: la imagen no se atesta ni se despliega. Las que están en marcha se vuelven a analizar cada día, porque un fallo publicado mañana afecta a una imagen construida ayer. El primer análisis de los tres sitios, el 12 de diciembre, encontró fallos en tres imágenes de cuatro: 39 en total, dos de ellos críticos. Los corregimos el mismo día, antes de poner la barrera, o habría bloqueado nuestra propia publicación. Caddy, el servidor de este blog, lo compilamos ahora nosotros: incluso su última versión traía dos dependencias vulnerables;
 - **la memoria del servidor.** Más abajo, por qué.
 
 Y el [Observatoire](https://observatoire.mesa.black/), que mide la criptografía de sitios franceses, nos mide primero a nosotros, con las mismas sondas.
@@ -77,7 +77,7 @@ No fue la política, fue la instalación. Sus componentes llenaron la memoria de
 
 El reinicio reveló un segundo fallo, que esperaba desde el primer día: nuestro resolutor DNS ya no podía arrancar. En este servidor, la herramienta de WireGuard solo puede leer sus claves en una carpeta, y nosotros las poníamos en otra. Siempre había funcionado porque nunca se había reiniciado. Cualquier reinicio lo habría parado.
 
-Todas nuestras firmas eran válidas durante esa hora. Todas nuestras declaraciones también. Ese es el límite que hay que decir: **una firma prueba quién dijo qué, y cuándo. No prueba que sea cierto, ni que vaya a seguir siéndolo.** Una declaración solo sirve si alguien la contrasta con la realidad, y esa es la tarea de las mediciones diarias. Ninguna miraba la memoria del servidor. Desde el 12 de diciembre, una lo hace cada mañana, desde fuera: un usuario dedicado, cuya única clave no puede hacer otra cosa que leer el estado de la memoria, y una alerta por debajo de 256 MB libres. Tiene sus límites, y los decimos: una medición al día no ve un pico entre dos mañanas. Dice si el servidor empieza el día con margen, no que nunca le vaya a faltar.
+Todas nuestras firmas eran válidas durante esa hora. Todas nuestras declaraciones también. Ese es el límite que hay que decir: **una firma prueba quién dijo qué, y cuándo. No prueba que sea cierto, ni que vaya a seguir siéndolo.** Una declaración solo sirve si alguien la contrasta con la realidad, y esa es la tarea de las mediciones diarias. Ninguna miraba la memoria del servidor. Desde el 12 de diciembre, una lo hace cada día, desde fuera: un usuario dedicado, cuya única clave no puede hacer otra cosa que leer el estado de la memoria, y una alerta por debajo de 256 MB libres. Tiene sus límites, y los decimos: una medición al día no ve un pico entre dos pasadas, y su hora no es fija: GitHub, que la lanza, a veces la retrasa varias horas. Dice si el servidor tenía margen en ese momento, no que nunca le vaya a faltar.
 
 ## Mors certa
 

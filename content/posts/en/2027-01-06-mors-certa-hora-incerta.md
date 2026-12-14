@@ -1,6 +1,6 @@
 ---
 title: "Mors certa, hora incerta"
-standfirst: "\"Death is certain, its hour is not.\" That holds for a server, a key, an algorithm. Here is what our three sites declare about their security, what they prove, what we measure every morning, and the one-hour outage none of it prevented. Then a proposal: that every site publish, at a known address, a signed and dated declaration of what it does."
+standfirst: "\"Death is certain, its hour is not.\" That holds for a server, a key, an algorithm. Here is what our three sites declare about their security, what they prove, what we measure every day, and the one-hour outage none of it prevented. Then a proposal: that every site publish, at a known address, a signed and dated declaration of what it does."
 key: mors-certa-hora-incerta
 date: 2027-01-06
 slug: mors-certa-hora-incerta
@@ -51,18 +51,18 @@ An unsigned declaration is a sentence. A signed sentence says who wrote it. A se
 $ gh attestation verify oci://ghcr.io/mesa-black/stellar@sha256:… --owner mesa-black
 ```
 
-Our deployment checks it before putting an image online. An image without one is never deployed, even when Sigstore is at fault: its log answered with errors several times on 11 December. We added retries, two and then five minutes apart, but no bypass. Only one image is not attested, the one that backs up our vaults: built in a private repository, it cannot be on our GitHub plan. It is scanned every morning, like the others.
+Our deployment checks it before putting an image online. An image without one is never deployed, even when Sigstore is at fault: its log answered with errors several times on 11 December. We added retries, two and then five minutes apart, but no bypass. Only one image is not attested, the one that backs up our vaults: built in a private repository, it cannot be on our GitHub plan. It is scanned every day, like the others.
 
 **History.** What we deploy is described in Git repositories, and a deployment is a commit. What we changed, and when, is in the history; what is public can be checked.
 
-## What we measure every morning
+## What we measure every day
 
-A proof says what was true on a date. It says nothing about the next day. So every morning, automated jobs look at our sites from outside, as anybody could, and fail loudly if something has changed:
+A proof says what was true on a date. It says nothing about the next day. So every day, automated jobs look at our sites from outside, as anybody could, and fail loudly if something has changed:
 
 - **certificate logs.** Every certificate issued for `mesa.black` must be written to public logs (Certificate Transparency), or browsers refuse it. We read them: a certificate not from Let's Encrypt, or whose key is not the one our servers present, is an alert. That is how a certificate obtained in our name would show up;
 - **attestations.** Every image in production is checked again against the one workflow allowed to build it;
 - **SSH.** The server's key exchange offer is read again, without logging in. One algorithm beyond the two expected fails the job;
-- **known vulnerabilities.** All our images are scanned (Trivy). A high or critical vulnerability with a published fix stops the build: the image is neither attested nor deployed. Those running are scanned again every morning, because a flaw published tomorrow concerns an image built yesterday. The first scan of the three sites, on 12 December, found some in three images out of four: 39 in all, two of them critical. We fixed them the same day, before putting up the barrier, or it would have blocked our own release. Caddy, this blog's server, is now compiled by us: even its latest release shipped two vulnerable dependencies;
+- **known vulnerabilities.** All our images are scanned (Trivy). A high or critical vulnerability with a published fix stops the build: the image is neither attested nor deployed. Those running are scanned again every day, because a flaw published tomorrow concerns an image built yesterday. The first scan of the three sites, on 12 December, found some in three images out of four: 39 in all, two of them critical. We fixed them the same day, before putting up the barrier, or it would have blocked our own release. Caddy, this blog's server, is now compiled by us: even its latest release shipped two vulnerable dependencies;
 - **the server's memory.** See below for why.
 
 And the [Observatoire](https://observatoire.mesa.black/), which measures the cryptography of French sites, measures us first, with the same probes.
@@ -77,7 +77,7 @@ It was not the policy, it was the installation. Its components filled the server
 
 The restart revealed a second failure, one that had been waiting since day one: our DNS resolver could no longer start. On this server, the WireGuard tool may read its keys from one directory only, and we were putting them elsewhere. It had always worked because it had never restarted. Any restart would have stopped it.
 
-All our signatures were valid during that hour. All our declarations too. That is the limit that has to be stated: **a signature proves who said what, and when. It does not prove that it is true, nor that it will stay true.** A declaration is only useful if someone checks it against reality, and that is the job of the daily measurements. None of them looked at the server's memory. Since 12 December, one does, every morning, from outside: a dedicated user whose only key can do nothing but read the state of the memory, and an alert below 256 MB free. It has its limits, and we state them: one measurement a day does not see a spike between two mornings. It says whether the server starts the day with room to spare, not that it will never run short.
+All our signatures were valid during that hour. All our declarations too. That is the limit that has to be stated: **a signature proves who said what, and when. It does not prove that it is true, nor that it will stay true.** A declaration is only useful if someone checks it against reality, and that is the job of the daily measurements. None of them looked at the server's memory. Since 12 December, one does, every day, from outside: a dedicated user whose only key can do nothing but read the state of the memory, and an alert below 256 MB free. It has its limits, and we state them: one measurement a day does not see a spike between two runs, and its hour is not fixed: GitHub, which starts it, sometimes delays it by several hours. It says whether the server had room to spare at that moment, not that it will never run short.
 
 ## Mors certa
 

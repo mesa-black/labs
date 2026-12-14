@@ -18,6 +18,10 @@ declare(strict_types=1);
  * the pieces, reviewed in a diff, and nothing to keep in a browser. Nothing is
  * sent to LinkedIn: the text is copied and pasted by hand, so no LinkedIn token
  * ever sits on a machine.
+ *
+ * A post with no piece behind it (a release, a repository) is one file per
+ * language in content/linkedin/free/<key>.<locale>.txt, its title, date and
+ * link in a front matter above the text.
  */
 
 use Symfony\Component\Yaml\Yaml;
@@ -30,6 +34,7 @@ const LIMIT = 3000;
 // that is about 210 on a computer and fewer on a phone: an approximation,
 // shown as one.
 const FOLD = 210;
+const FREE = ROOT.'/content/linkedin/free';
 
 require ROOT.'/vendor/autoload.php';
 
@@ -94,6 +99,8 @@ details { font-size: 14px; color: var(--muted); }
 .li-card span { display: block; padding: 8px 12px; }
 .li-card b { display: block; font-size: 14px; font-weight: 600; }
 .li-card small { color: #666; font-size: 12px; }
+.li-card.bare span { border-top: 1px solid #e0dfdc; }
+h2 { font: 400 1.6rem/1.2 "Instrument Serif", Georgia, serif; margin: 2.5rem 0 .5rem; }
 .li .hint { padding: 8px 16px 0; margin: 0; font-size: 12px; color: #666; }
 CSS;
 
@@ -132,7 +139,7 @@ function render() {
     [length <= %LIMIT%, 'Sous la limite de %LIMIT% caractères'],
     [!/(^|\s)#[\p{L}\p{N}_]/u.test(body), 'Les hashtags seulement dans le dernier paragraphe'],
     [!/^\s*(→|->|➡|▶)/m.test(s), 'Pas de liste à flèches'],
-    [s.includes(url), 'Le lien de l’article dans le texte (sinon, en premier commentaire)'],
+    [s.includes(url), 'Le lien dans le texte (sinon, en premier commentaire)'],
   ];
   checks.innerHTML = rules.map(([ok, label]) => `<li class="${ok ? '' : 'bad'}">${label}</li>`).join('');
 }
@@ -147,7 +154,7 @@ if (!str_starts_with($path, '/_admin')) {
     return false;
 }
 
-/** @return array<string, array<string, array{key: string, locale: string, slug: string, title: string, standfirst: string, date: string, draft: bool, url: string, file: string, own_slug: bool}>> */
+/** @return array<string, array<string, array{key: string, locale: string, slug: string, title: string, standfirst: string, date: string, draft: bool, url: string, link: string, file: string, own_slug: bool, free: bool}>> */
 function pieces(): array
 {
     $byKey = [];
@@ -169,9 +176,11 @@ function pieces(): array
             'standfirst' => (string) ($meta['standfirst'] ?? ''),
             'date' => $date,
             'draft' => (bool) ($meta['draft'] ?? false),
-            'url' => ($locale === DEFAULT_LOCALE ? '' : "/$locale")."/$slug/",
+            'url' => $url = ($locale === DEFAULT_LOCALE ? '' : "/$locale")."/$slug/",
+            'link' => SITE.$url,
             'file' => $file,
             'own_slug' => isset($meta['slug']),
+            'free' => false,
         ];
     }
     // French first, then the order the site lists its languages in.
@@ -185,9 +194,50 @@ function pieces(): array
     return $byKey;
 }
 
-function postFile(string $key, string $locale): string
+/** @return array<string, array<string, array{key: string, locale: string, slug: string, title: string, standfirst: string, date: string, draft: bool, url: string, link: string, file: string, own_slug: bool, free: bool}>> */
+function freePosts(): array
 {
-    return ROOT."/content/linkedin/$key.$locale.txt";
+    $byKey = [];
+    foreach (glob(FREE.'/*.txt') ?: [] as $file) {
+        if (preg_match('/\A([a-z0-9-]+)\.([a-z]{2})\.txt\z/', basename($file), $n) !== 1
+            || preg_match('/\A---\n(.*?)\n---\n/s', (string) file_get_contents($file), $m) !== 1) {
+            continue;
+        }
+        $meta = Yaml::parse($m[1]);
+        $date = \is_int($meta['date'] ?? null) ? date('Y-m-d', $meta['date']) : (string) ($meta['date'] ?? '');
+        $link = (string) ($meta['link'] ?? '');
+        $byKey[$n[1]][$n[2]] = [
+            'key' => $n[1],
+            'locale' => $n[2],
+            'slug' => $n[1],
+            'title' => (string) ($meta['title'] ?? $n[1]),
+            'standfirst' => '',
+            'date' => $date,
+            'draft' => false,
+            'url' => $link,
+            'link' => $link,
+            'file' => $file,
+            'own_slug' => true,
+            'free' => true,
+        ];
+    }
+    uasort($byKey, static fn (array $a, array $b): int => strcmp(current($b)['date'], current($a)['date']));
+
+    return $byKey;
+}
+
+/** @param array{key: string, locale: string, free: bool, file: string} $p */
+function postFile(array $p): string
+{
+    return $p['free'] ? $p['file'] : ROOT."/content/linkedin/{$p['key']}.{$p['locale']}.txt";
+}
+
+/** The text of a post, without the front matter of a free one. */
+function postText(array $p): string
+{
+    $text = is_file(postFile($p)) ? (string) file_get_contents(postFile($p)) : '';
+
+    return $p['free'] ? (string) preg_replace('/\A---\n.*?\n---\n\n?/s', '', $text) : $text;
 }
 
 function e(string $s): string
@@ -195,13 +245,14 @@ function e(string $s): string
     return htmlspecialchars($s, \ENT_QUOTES | \ENT_HTML5, 'UTF-8');
 }
 
-/** @param array{date: string, draft: bool} $p */
+/** @param array{date: string, draft: bool, free: bool} $p */
 function state(array $p): array
 {
     $today = (new DateTimeImmutable('now', new DateTimeZone('Europe/Paris')))->format('Y-m-d');
 
     return match (true) {
         $p['draft'] => ['draft', 'brouillon'],
+        $p['free'] => $p['date'] >= $today ? ['scheduled', 'prévu · '.$p['date'].' 07:00'] : ['live', 'passé · '.$p['date']],
         $p['date'] > $today => ['scheduled', 'programmé · '.$p['date'].' 07:00'],
         default => ['live', 'en ligne · '.$p['date']],
     };
@@ -236,7 +287,7 @@ function moveDate(string $key, string $date): never
         page('Date refusée', '<h1>Date refusée</h1><p>'.e($why).'</p><p><a href="/_admin/">Les posts</a></p>');
         exit;
     };
-    $locales = pieces()[$key] ?? $fail(404, 'Ce post n’existe pas.');
+    $locales = (pieces() + freePosts())[$key] ?? $fail(404, 'Ce post n’existe pas.');
     if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $date, $d) !== 1 || !checkdate((int) $d[2], (int) $d[3], (int) $d[1])) {
         $fail(422, 'Une date au format AAAA-MM-JJ.');
     }
@@ -246,7 +297,10 @@ function moveDate(string $key, string $date): never
     if ($class === 'live') {
         $fail(409, 'Ce post est déjà en ligne : sa date ne change plus.');
     }
-    if (!$first['draft'] && $date <= $today) {
+    if ($first['free'] && $date < $today) {
+        $fail(422, 'Un post sans article se prévoit aujourd’hui ou plus tard.');
+    }
+    if (!$first['draft'] && !$first['free'] && $date <= $today) {
         $fail(422, 'Un post programmé doit garder une date future : aujourd’hui ou avant, il sortirait au prochain déploiement, pas à 07:00.');
     }
 
@@ -262,6 +316,9 @@ function moveDate(string $key, string $date): never
             }
         }
         file_put_contents($p['file'], implode("\n", $lines)."\n");
+        if ($p['free']) {
+            continue;
+        }
         $renamed = \dirname($p['file']).'/'.preg_replace('/^\d{4}-\d{2}-\d{2}-/', $date.'-', basename($p['file']));
         if ($renamed !== $p['file'] && !file_exists($renamed)) {
             rename($p['file'], $renamed);
@@ -287,32 +344,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         moveDate($key, (string) ($_POST['date'] ?? ''));
     }
     $locale = (string) ($_POST['locale'] ?? '');
-    if (!isset(pieces()[$key][$locale])) {
+    $p = (pieces() + freePosts())[$key][$locale] ?? null;
+    if ($p === null) {
         http_response_code(404);
         exit('no such piece');
     }
     $text = str_replace("\r\n", "\n", (string) ($_POST['text'] ?? ''));
     @mkdir(ROOT.'/content/linkedin', 0o755, true);
-    if (trim($text) === '') {
-        @unlink(postFile($key, $locale));
+    if ($p['free']) {
+        // The front matter stays: emptying the text keeps the post's title and date.
+        preg_match('/\A---\n.*?\n---\n/s', (string) file_get_contents($p['file']), $head);
+        file_put_contents($p['file'], $head[0]."\n".(trim($text) === '' ? '' : rtrim($text)."\n"));
+    } elseif (trim($text) === '') {
+        @unlink(postFile($p));
     } else {
-        file_put_contents(postFile($key, $locale), rtrim($text)."\n");
+        file_put_contents(postFile($p), rtrim($text)."\n");
     }
     header('Location: /_admin/linkedin/'.rawurlencode($key).'/'.rawurlencode($locale).'?saved=1', true, 303);
     exit;
 }
 
 $all = pieces();
+$free = array_diff_key(freePosts(), $all);
 
 // ------------------------------------------------------------------ the list
 if ($path === '/_admin' || $path === '/_admin/') {
+    $rows = static function (array $posts): string {
     $rows = '';
-    foreach ($all as $key => $locales) {
+    foreach ($posts as $key => $locales) {
         $first = $locales[DEFAULT_LOCALE] ?? current($locales);
         [$class, $label] = state($first);
         $links = '';
         foreach ($locales as $locale => $p) {
-            $has = is_file(postFile($key, $locale));
+            $has = trim(postText($p)) !== '';
             $links .= '<span class="locale"><a class="lang" href="'.e($p['url']).'">'.e($locale).'</a>'
                 .'<a class="post'.($has ? ' has' : '').'" href="/_admin/linkedin/'.e(rawurlencode($key)).'/'.e($locale).'">'
                 .($has ? 'LinkedIn ✓' : 'LinkedIn').'</a></span>';
@@ -325,22 +389,28 @@ if ($path === '/_admin' || $path === '/_admin/') {
         $rows .= '<li class="'.$class.'"><span class="state">'.$icon.e($label).'</span>'
             .'<span class="title">'.e($first['title']).$move.'</span><span class="links">'.$links.'</span></li>';
     }
-    $moved = isset($_GET['moved'], $all[(string) $_GET['moved']])
-        ? '<p class="saved">Nouvelle date enregistrée pour « '.e(current($all[(string) $_GET['moved']])['title']).' », dans toutes ses langues. Elle part avec le prochain <code>make push</code>.</p>'
+
+    return $rows;
+    };
+    $both = $all + $free;
+    $moved = isset($_GET['moved'], $both[(string) $_GET['moved']])
+        ? '<p class="saved">Nouvelle date enregistrée pour « '.e(current($both[(string) $_GET['moved']])['title']).' », dans toutes ses langues. Elle part avec le prochain <code>make push</code>.</p>'
         : '';
-    page('Les posts', '<h1>Les posts</h1>'.$moved.'<p class="hint">Du plus récent au plus ancien. Chaque langue ouvre la page telle qu’elle sera, depuis le site construit avec ses brouillons. Un brouillon ou un post programmé peut changer de date ; un post en ligne garde la sienne.</p><ul class="pieces">'.$rows.'</ul>');
+    page('Les posts', '<h1>Les posts</h1>'.$moved.'<p class="hint">Du plus récent au plus ancien. Chaque langue ouvre la page telle qu’elle sera, depuis le site construit avec ses brouillons. Un brouillon ou un post programmé peut changer de date ; un post en ligne garde la sienne.</p><ul class="pieces">'.$rows($all).'</ul>'
+        .'<h2>Posts sans article</h2><p class="hint">Une version, un dépôt : un post LinkedIn qui ne renvoie pas vers ce site. Un fichier par langue dans <code>content/linkedin/free/</code>, son titre, sa date et son lien en tête.</p>'
+        .($free === [] ? '<p class="hint">Aucun pour l’instant.</p>' : '<ul class="pieces">'.$rows($free).'</ul>'));
 
     return true;
 }
 
 // ------------------------------------------------------ one LinkedIn post
-if (preg_match('#^/_admin/linkedin/([^/]+)/([a-z]{2})$#', $path, $m) === 1 && isset($all[rawurldecode($m[1])][$m[2]])) {
-    $p = $all[rawurldecode($m[1])][$m[2]];
+if (preg_match('#^/_admin/linkedin/([^/]+)/([a-z]{2})$#', $path, $m) === 1 && isset(($all + $free)[rawurldecode($m[1])][$m[2]])) {
+    $p = ($all + $free)[rawurldecode($m[1])][$m[2]];
     [$class, $label] = state($p);
-    $text = is_file(postFile($p['key'], $p['locale'])) ? (string) file_get_contents(postFile($p['key'], $p['locale'])) : '';
-    $url = SITE.$p['url'];
+    $text = postText($p);
+    $url = $p['link'];
     $card = '/cards/'.$p['locale'].'/'.$p['slug'].'.png';
-    $when = match ($class) {
+    $when = $p['free'] ? 'Prévu le '.$p['date'].', à 07:00 au plus tôt. Rien sur ce site ne dépend de lui : la carte du lien est celle que sert la page liée.' : match ($class) {
         'draft' => 'Brouillon : la page n’est pas en ligne. Pas de post avant sa publication, sinon l’aperçu du lien sera vide.',
         'scheduled' => 'La page sort le '.$p['date'].' à 07:00, heure de Paris : le post ce jour-là, à 07:00 au plus tôt.',
         default => 'La page est en ligne : l’aperçu du lien peut être vérifié dans l’inspecteur de LinkedIn.',
@@ -348,7 +418,7 @@ if (preg_match('#^/_admin/linkedin/([^/]+)/([a-z]{2})$#', $path, $m) === 1 && is
 
     $body = '<p class="crumb"><a href="/_admin/">Les posts</a> · '.e($p['locale']).' · <span class="'.$class.'">'.e($label).'</span></p>'
         .'<h1>'.e($p['title']).'</h1>'
-        .(isset($_GET['saved']) ? '<p class="saved">Enregistré dans content/linkedin/'.e($p['key'].'.'.$p['locale']).'.txt</p>' : '')
+        .(isset($_GET['saved']) ? '<p class="saved">Enregistré dans '.e(substr(postFile($p), \strlen(ROOT) + 1)).'</p>' : '')
         .'<div class="split"><form method="post" action="/_admin/save">'
         .'<input type="hidden" name="key" value="'.e($p['key']).'"><input type="hidden" name="locale" value="'.e($p['locale']).'">'
         .'<label for="text">Le texte du post</label>'
@@ -356,13 +426,15 @@ if (preg_match('#^/_admin/linkedin/([^/]+)/([a-z]{2})$#', $path, $m) === 1 && is
         .'<p class="count"><span id="count">0</span> / '.LIMIT.' caractères</p>'
         .'<ul class="checks" id="checks"></ul>'
         .'<div class="actions"><button type="submit">Enregistrer</button><button type="button" id="copy">Copier le texte</button><button type="button" id="copy-url">Copier le lien</button></div>'
-        .'<p class="hint">Le lien de l’article : <code>'.e($url).'</code></p>'
+        .'<p class="hint">'.($p['free'] ? 'Le lien' : 'Le lien de l’article').' : <code>'.e($url).'</code></p>'
         .'<p class="hint">'.e($when).'</p>'
         .'<details><summary>Règles de ton</summary><ul><li>Pour des praticiens : l’argument d’abord, pas les bases.</li><li>Pro et personnel, jamais un ton de marque.</li><li>Pas de listes à flèches.</li><li>Les hashtags sur une ligne, à la fin, jamais dans le texte.</li></ul></details>'
         .'</form>'
         .'<section class="li" aria-label="Aperçu du post"><div class="li-head"><span class="avatar">JN</span><span><b>Jérôme Nadaud</b><small>'.e(['fr' => 'Maintenant', 'en' => 'Now', 'es' => 'Ahora'][$p['locale']] ?? 'Now').' · 🌐</small></span></div>'
         .'<div class="li-text" id="preview"></div>'
-        .'<a class="li-card" href="'.e($p['url']).'"><img src="'.e($card).'" alt=""><span><b>'.e($p['title']).'</b><small>mesa.black</small></span></a>'
+        .($p['free']
+            ? '<a class="li-card bare" href="'.e($url).'"><span><b>'.e($p['title']).'</b><small>'.e((string) parse_url($url, \PHP_URL_HOST)).'</small></span></a>'
+            : '<a class="li-card" href="'.e($p['url']).'"><img src="'.e($card).'" alt=""><span><b>'.e($p['title']).'</b><small>mesa.black</small></span></a>')
         .'<p class="hint">Aperçu approché : LinkedIn replie le texte vers '.FOLD.' caractères (moins sur un téléphone) ; la carte est celle que le site sert, l’image comprise.</p></section></div>'
         .'<script>'.str_replace(['%LIMIT%', '%FOLD%', '%URL%', '%MORE%'], [(string) LIMIT, (string) FOLD, json_encode($url), json_encode(['fr' => '… voir plus', 'en' => '… see more', 'es' => '… ver más'][$p['locale']] ?? '… see more')], JS).'</script>';
     page($p['title'], $body);

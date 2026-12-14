@@ -1,0 +1,19 @@
+---
+title: "Sablier 0.18 and 0.19"
+date: 2026-12-17
+link: https://github.com/mesa-black/sablier
+---
+
+Sablier now reads what a domain requires of its mail, not just what its servers offer.
+
+STARTTLS tells you a mail server can encrypt. It does not tell you a sender must: the offer travels in clear text, and anyone on the path can strip it. What makes encryption mandatory is published elsewhere, in an MTA-STS policy in enforce mode or in DANE records in a DNSSEC-signed zone. That is what an mx:// target now checks, from DNS and one HTTPS file, without touching port 25.
+
+Two new findings. Mail encryption not required, when neither holds for every server. Domain open to forged mail, when there is no single DMARC record that quarantines or rejects. "Single" matters: RFC 7489 says two DMARC records amount to none. The first domain to fail both was ours. We fixed DMARC on 8 December; the first finding still stands, because our MTA-STS policy is in testing mode for now.
+
+DANE records only count when the resolver validated them. Which, as last week reminded me, depends on which resolver you can still use. Ours, since last week, is our own.
+
+Also in this round: a Go detector (Stellar's own inventory went from seven findings to sixty-eight), and a page listing every command that reaches the network, what it sends and to whom. Writing it turned up Trivy's version check and anonymous telemetry, still on. Both are off now.
+
+Open source, MIT: https://github.com/mesa-black/sablier
+
+#PostQuantum #Cryptography #EmailSecurity #DMARC #MTASTS #DANE #DNSSEC #OpenSource

@@ -1,0 +1,12 @@
+Until 8 December, anyone could send mail in our domain's name.
+
+Under _dmarc.mesa.black there were two DMARC records instead of one. The second had been added in the belief that it helped mail get delivered. It did nothing of the sort, and it cancelled the first: RFC 7489 says a receiver that finds more than one policy applies none. Not the first, not the strictest. None. Nothing broke, no alert fired, the protection was simply off.
+
+And nothing required a server to write to us encrypted. STARTTLS is offered in clear text; anyone on the path can strip the offer, and both servers carry on in clear without noticing. No MTA-STS, no DANE, no TLS-RPT to tell us.
+
+We found it while preparing the third report of our post-quantum observatory, which measures the mail of 115 French organisations. Every report starts with us, measured with the same tools. This one found a flaw we would never have seen from the inside.
+
+What we fixed, what is still wrong, and three dig commands to check your own domain:
+https://mesa.black/en/two-policies-so-none/
+
+#EmailSecurity #DMARC #MTASTS #DNS #CyberSecurity

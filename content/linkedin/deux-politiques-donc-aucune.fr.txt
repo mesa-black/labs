@@ -1,0 +1,12 @@
+Jusqu'au 8 décembre, n'importe qui pouvait envoyer un courriel au nom de notre domaine.
+
+Sous _dmarc.mesa.black, il y avait deux enregistrements DMARC au lieu d'un. Le second avait été ajouté en croyant qu'il servait à l'acheminement du courrier. Il ne servait à rien, et il annulait le premier : la RFC 7489 dit qu'un serveur qui trouve plusieurs politiques n'en applique aucune. Pas la première, pas la plus stricte. Aucune. Rien ne cassait, aucune alerte, la protection était simplement éteinte.
+
+Et rien n'obligeait un serveur à nous écrire chiffré. STARTTLS se propose en clair ; quelqu'un sur le trajet peut effacer la proposition, et les deux serveurs continuent en clair sans le savoir. Ni MTA-STS, ni DANE, ni TLS-RPT pour nous prévenir.
+
+Nous l'avons vu en préparant le relevé n° 3 de l'Observatoire, qui mesure le courrier de 115 organisations françaises. Chaque relevé commence par nous, avec les mêmes outils. Celui-ci nous a trouvé ce défaut, et nous ne l'aurions jamais vu de l'intérieur.
+
+Ce que nous avons corrigé, ce qui ne va toujours pas, et trois commandes dig pour vérifier votre propre domaine :
+https://mesa.black/deux-politiques-donc-aucune/
+
+#cybersécurité #courriel #DMARC #MTASTS #DNS
