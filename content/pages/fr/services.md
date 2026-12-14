@@ -13,6 +13,7 @@ hero:
   contact: "Parlons de votre projet"
   works: "Voir nos travaux"
 pipeline_label: "Le chemin"
+pipeline_next: "Et après ?"
 pipeline:
   - name: "Prototype"
     text: "Ça fonctionne, sur une machine."

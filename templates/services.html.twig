@@ -103,6 +103,9 @@
                                 <span>{{ step.text }}</span>
                             </li>
                         {% endfor %}
+                        {# The line does not stop at the last station: what
+                           comes next is what the rest of the page offers. #}
+                        <li class="pipeline-end"><a href="#services">{{ d.pipeline_next }}</a></li>
                     </ol>
                 </div>
             </div>
