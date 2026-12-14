@@ -74,7 +74,7 @@ $site = [
 $strings = [
     'fr' => [
         'tagline' => "Notes d'ingénierie : ce qu'on a construit, ce qu'on a cassé, ce qu'on en a tiré.",
-        'feed' => 'Flux', 'nav_audit' => 'Audit', 'card_kicker' => 'Notes d’ingénierie', 'reply' => 'Une remarque, une correction, un désaccord ?', 'minutes' => 'min', 'reading' => 'min de lecture',
+        'feed' => 'Flux', 'nav_audit' => 'Audit', 'nav_services' => 'Services', 'card_kicker' => 'Notes d’ingénierie', 'reply' => 'Une remarque, une correction, un désaccord ?', 'minutes' => 'min', 'reading' => 'min de lecture',
         'draft' => 'brouillon', 'elsewhere' => 'sur Show me the REX',
         'corrections' => 'Corrections',
         'corrections_seal' => "Une correction de texte ne change pas l'empreinte de l'inventaire cryptographique de ce site : elle porte sur les constats que l'analyse trouve, pas sur la prose d'un article. Si une correction la déplaçait un jour, ce serait dit ici.",
@@ -94,7 +94,7 @@ $strings = [
     ],
     'en' => [
         'tagline' => 'Engineering notes: what we built, what we broke, what we took away.',
-        'feed' => 'Feed', 'nav_audit' => 'Audit', 'card_kicker' => 'Engineering notes', 'reply' => 'A remark, a correction, a disagreement?', 'minutes' => 'min', 'reading' => 'min read',
+        'feed' => 'Feed', 'nav_audit' => 'Audit', 'nav_services' => 'Services', 'card_kicker' => 'Engineering notes', 'reply' => 'A remark, a correction, a disagreement?', 'minutes' => 'min', 'reading' => 'min read',
         'draft' => 'draft', 'elsewhere' => 'on Show me the REX',
         'corrections' => 'Corrections',
         'corrections_seal' => "A correction to the text does not move the digest of this site's cryptographic inventory: that digest covers the findings the analysis makes, not the prose of an article. If a correction ever moved it, it would be said here.",
@@ -114,7 +114,7 @@ $strings = [
     ],
     'es' => [
         'tagline' => 'Notas de ingeniería: lo que construimos, lo que rompimos, lo que aprendimos.',
-        'feed' => 'Feed', 'nav_audit' => 'Auditoría', 'card_kicker' => 'Notas de ingeniería', 'reply' => '¿Una observación, una corrección, un desacuerdo?', 'minutes' => 'min', 'reading' => 'min de lectura',
+        'feed' => 'Feed', 'nav_audit' => 'Auditoría', 'nav_services' => 'Servicios', 'card_kicker' => 'Notas de ingeniería', 'reply' => '¿Una observación, una corrección, un desacuerdo?', 'minutes' => 'min', 'reading' => 'min de lectura',
         'draft' => 'borrador', 'elsewhere' => 'en Show me the REX',
         'corrections' => 'Correcciones',
         'corrections_seal' => "Una corrección del texto no cambia la huella del inventario criptográfico de este sitio: esa huella cubre los hallazgos que encuentra el análisis, no la prosa de un artículo. Si alguna corrección la moviera algún día, se diría aquí.",
@@ -421,9 +421,11 @@ if ($byLocale[DEFAULT_LOCALE] === []) {
 
 // ---------------------------------------------------------------- read pages
 // content/pages/<lang>/*.md: what is not a piece. No date of publication, no
-// card, no place on the home page or in the feed; reached from the footer. Today
-// the legal notice alone (key "legal"), which has to exist in every language the
-// footer is printed in.
+// card, no place on the home page or in the feed; reached from the footer. The
+// legal notice (key "legal"), which has to exist in every language the footer
+// is printed in, and the house's own page (key "services"), reached from beside
+// the name. A page may name its template: the services page is laid out from
+// the data in its front matter rather than from prose.
 $standalone = array_fill_keys(LOCALES, []);
 $pageUrls = [];
 foreach (LOCALES as $locale) {
@@ -451,6 +453,8 @@ foreach (LOCALES as $locale) {
                 ? (new DateTimeImmutable())->setTimestamp($meta['updated'])
                 : new DateTimeImmutable((string) $meta['updated']),
             'html' => externalLinksInNewTab($html, $site['url']),
+            'template' => (string) ($meta['template'] ?? 'page'),
+            'data' => $meta,
         ];
         $pageUrls[(string) $meta['key']][$locale] = $url;
     }
@@ -536,6 +540,7 @@ foreach (LOCALES as $locale) {
         'smtr_url' => 'https://showmetherex.com'.($locale === DEFAULT_LOCALE ? '/' : "/$locale/"),
         'translations' => $translations,
         'legal_url' => $pageUrls['legal'][$locale] ?? null,
+        'services_url' => $pageUrls['services'][$locale] ?? null,
     ];
 
     echo "Building $locale (", \count($posts), " post(s))\n";
@@ -589,7 +594,15 @@ foreach (LOCALES as $locale) {
     }
 
     foreach ($standalone[$locale] as $page) {
-        $write(ltrim($page['url'], '/').'index.html', $twig->render('page.html.twig', $context + [
+        $extra = [];
+        if ($page['template'] !== 'page') {
+            // A page shared on its own, so it gets its card like a piece does.
+            $card = '/cards/'.$locale.'/'.basename(rtrim($page['url'], '/')).'.png';
+            @mkdir(\dirname(OUT.$card), 0o755, true);
+            draw(['title' => (string) ($page['data']['card'] ?? $page['title']), 'kicker' => 'BlackMesa', 'footer' => '', 'out' => OUT.$card]);
+            $extra['og_image'] = $card;
+        }
+        $write(ltrim($page['url'], '/').'index.html', $twig->render($page['template'].'.html.twig', $context + $extra + [
             'page' => $page, 'page_url' => $page['url'], 'siblings' => $pageUrls[$page['key']],
         ]));
         $pages[] = ['url' => $page['url'], 'lastmod' => $page['updated']->format('Y-m-d'), 'alternates' => $pageUrls[$page['key']]];
@@ -658,9 +671,12 @@ $write('404.html', $twig->render('404.html.twig', [
     'smtr_url' => 'https://showmetherex.com/',
     'translations' => $translations, 'page_url' => '/404.html',
     'legal_url' => $pageUrls['legal'][DEFAULT_LOCALE] ?? null,
+    'services_url' => $pageUrls['services'][DEFAULT_LOCALE] ?? null,
 ]));
 
 copy(ROOT.'/assets/style.css', OUT.'/style.css');
+// The contour map behind every page, drawn by bin/topo.py.
+copy(ROOT.'/assets/topo.svg', OUT.'/topo.svg');
 echo '  ', str_pad('style.css', 48), number_format(filesize(OUT.'/style.css') / 1024, 1), " KB\n";
 
 // The web fonts, served from the site itself. Only the WOFF2: the TTF next to

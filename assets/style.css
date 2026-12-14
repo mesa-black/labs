@@ -131,7 +131,7 @@ a { color: inherit; }
 
 .masthead-in {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: .75rem 1rem;
     flex-wrap: wrap;          /* the bar wraps rather than overflowing */
@@ -672,3 +672,209 @@ main.wrap { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --stellar: #a9b8f0; } }
 :root[data-theme="dark"] { --stellar: #a9b8f0; }
 a[href^="https://stellar.mesa.black"] { color: var(--stellar); }
+
+/* ---------------------------------------------------------------- masthead link */
+
+/* The house beside the notebook: the name, then what the house does, set off
+   by the same rule that separates the groups on the right. */
+.masthead-brand { display: inline-flex; align-items: center; gap: .75rem; }
+.masthead-services { line-height: 1.35; }
+.masthead-services {
+    padding-left: .75rem;
+    border-left: 1px solid var(--rule);
+    font-size: .86rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+}
+.masthead-services:hover, .masthead-services[aria-current] { color: var(--accent); }
+
+/* ---------------------------------------------------------------- services */
+
+/* The one page wider than a column of prose: it shows things side by side.
+   Same faces, same orange, same rules; what changes is the scale. */
+.svc { --svc-wrap: 72rem; }
+.svc-wide { max-width: var(--svc-wrap); margin: 0 auto; padding-inline: clamp(1rem, 5vw, 2.5rem); }
+.svc ~ .site-footer .mesa { display: none; }
+
+/* The mesa from the sky, behind every page: contour lines on a surveyor's
+   map (bin/topo.py), the plateau off the top right corner, as the
+   Observatoire has its star chart. A mask, so the page gives it its colour: ink on paper, orange on the
+   night. Fixed, faint, never under the reader's attention. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -8rem -10rem auto auto;
+    z-index: -1;
+    width: min(70rem, 130vw);
+    aspect-ratio: 1;
+    pointer-events: none;
+    background: var(--ink);
+    -webkit-mask: url("/topo.svg") no-repeat 0 0 / 100%;
+    mask: url("/topo.svg") no-repeat 0 0 / 100%;
+    opacity: .07;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) body::before { background: var(--hazard); opacity: .1; }
+}
+:root[data-theme="dark"] body::before { background: var(--hazard); opacity: .1; }
+
+.svc-label {
+    margin: 0 0 1.6rem;
+    font-family: var(--mono);
+    font-size: .72rem;
+    font-weight: 500;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--hazard-ink);
+}
+.svc-label::before { content: "— "; }
+
+/* The hero: the line in the house's own words, large, the last word in the
+   orange of the crowbar. */
+.svc-hero { padding-block: clamp(3rem, 9vw, 7rem) clamp(2.5rem, 6vw, 4.5rem); border-bottom: 1px solid var(--rule); overflow: hidden; }
+.svc-kicker { margin: 0 0 1.4rem; font-family: var(--mono); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.svc-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(3.1rem, 10.5vw, 8.4rem);
+    line-height: .92;
+    letter-spacing: -.025em;
+}
+.svc-title em { color: var(--hazard); font-style: italic; }
+.svc-translation { margin: 1rem 0 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 2.6vw, 1.7rem); color: var(--muted); }
+.svc-lead { max-width: 40rem; margin: 2rem 0 0; font-size: clamp(1.05rem, 1.6vw, 1.22rem); line-height: 1.6; }
+.svc-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 0; }
+.svc-button {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .8rem 1.25rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+    font-size: .95rem;
+    text-decoration: none;
+    transition: background .15s, border-color .15s, color .15s;
+}
+.svc-button:hover { background: var(--hazard); border-color: var(--hazard); color: #fff; }
+.svc-button.is-quiet { background: transparent; color: var(--ink); border-color: var(--rule); }
+.svc-button.is-quiet:hover { border-color: var(--ink); background: transparent; color: var(--ink); }
+
+/* The path, four stations on one line; the last one lit, because it is the
+   one that never ends. */
+.svc-path { margin-top: clamp(3rem, 7vw, 5rem); }
+.pipeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; position: relative; }
+.pipeline::before { content: ""; position: absolute; left: 0; right: 0; top: .42rem; height: 1px; background: linear-gradient(90deg, var(--rule), var(--hazard)); }
+.pipeline li { position: relative; padding-top: 1.7rem; display: grid; gap: .3rem; }
+.pipeline li::before {
+    content: ""; position: absolute; top: 0; left: 0;
+    width: .85rem; height: .85rem; border-radius: 50%;
+    background: var(--paper); border: 1.5px solid var(--muted);
+}
+.pipeline li.is-live::before { background: var(--hazard); border-color: var(--hazard); box-shadow: 0 0 0 .35rem var(--mark); }
+.pipeline-n { font-family: var(--mono); font-size: .7rem; color: var(--muted); letter-spacing: .1em; }
+.pipeline strong { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1.1; }
+.pipeline li > span:last-child { color: var(--muted); font-size: .93rem; line-height: 1.5; }
+
+.svc-section { padding-block: clamp(3.5rem, 8vw, 6rem); border-bottom: 1px solid var(--rule); }
+.svc-intro { max-width: 40rem; margin: -.6rem 0 2.2rem; color: var(--muted); }
+
+/* What the house does: four, two by two, each with the proof beside it. */
+.services { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(2rem, 5vw, 4.5rem); }
+.service { padding: 1.6rem 0 2.2rem; border-top: 1px solid var(--ink); display: grid; align-content: start; gap: .7rem; }
+.service-n { font-family: var(--mono); font-size: .72rem; color: var(--hazard-ink); letter-spacing: .1em; }
+.service h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(1.65rem, 2.8vw, 2.15rem); line-height: 1.08; }
+.service p { margin: 0; }
+.service-proof { margin-top: .3rem; font-family: var(--mono); font-size: .76rem; line-height: 1.55; color: var(--muted); text-decoration: none; }
+.service-proof:hover { color: var(--accent); }
+/* An odd one out takes the whole row: the last service, interim leadership,
+   is the one that is a person rather than a piece of work. */
+.service:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.service:last-child:nth-child(odd) p { max-width: 46rem; }
+
+/* The work: cards, because each is a thing that runs somewhere. */
+.works { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.works li { display: flex; }
+.work {
+    position: relative;
+    display: grid; align-content: start; gap: .55rem;
+    width: 100%;
+    padding: 1.4rem 1.4rem 1.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.work[href] { color: var(--ink); }
+.work:hover { transform: translateY(-3px); border-color: var(--hazard); box-shadow: 0 14px 30px -18px rgba(20, 24, 26, .35); }
+.work-glyph { width: 2.6rem; height: 2.6rem; color: var(--hazard); margin-bottom: .4rem; }
+.work-status { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.work-name { font-family: var(--serif); font-size: 1.7rem; line-height: 1.1; }
+.work-text { font-size: .95rem; line-height: 1.55; }
+.work-link { margin-top: .4rem; font-family: var(--mono); font-size: .74rem; color: var(--accent); overflow-wrap: anywhere; }
+
+/* How: the page turned over, the ink as ground. */
+.svc-band { padding-block: clamp(3.5rem, 8vw, 6rem); background: var(--ink); color: var(--paper); }
+.svc-band .svc-label { color: var(--hazard); }
+.principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3.5rem); counter-reset: p; }
+.principles li { display: grid; align-content: start; gap: .7rem; }
+.principles h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1; }
+.principles h3::after { content: "."; color: var(--hazard); }
+.principles p { margin: 0; opacity: .82; }
+.principles a { font-family: var(--mono); font-size: .76rem; color: var(--hazard); text-decoration: none; }
+.principles a:hover { text-decoration: underline; }
+
+/* Who: a sentence and three numbers. */
+.about { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.about figure { margin: 0; }
+.about blockquote { margin: 0; }
+.about blockquote p { margin: 0; font-family: var(--serif); font-size: clamp(1.8rem, 3.6vw, 2.75rem); line-height: 1.12; }
+.about blockquote p::before { content: "« "; color: var(--hazard); }
+:lang(en) .about blockquote p::before { content: "“"; }
+:lang(en) .about blockquote p::after { content: "”"; color: var(--hazard); }
+:lang(fr) .about blockquote p::after, :lang(es) .about blockquote p::after { content: " »"; color: var(--hazard); }
+.about figcaption { margin-top: 1.2rem; font-size: .92rem; color: var(--muted); }
+.about figcaption strong { color: var(--ink); font-weight: 600; }
+.about > div > p { margin: 0 0 1.8rem; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; }
+/* The number first and the label under it, both from the top: in a column
+   laid out from the bottom, a two-line label pushed its number up. */
+.facts div { border-top: 1px solid var(--ink); padding-top: .7rem; display: flex; flex-direction: column; justify-content: flex-start; gap: .2rem; }
+.facts dd { order: -1; }
+.facts dd { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; }
+.facts dt { font-size: .82rem; color: var(--muted); line-height: 1.35; }
+
+/* The address, large, under the mesa. */
+.svc-contact { padding-block: clamp(4rem, 10vw, 7rem); text-align: center; }
+.svc-mesa { display: block; width: min(22rem, 80%); height: auto; margin: 0 auto 2.2rem; color: var(--muted); }
+.svc-contact h2 { margin: 0 auto; max-width: 18ch; font-family: var(--serif); font-weight: 400; font-size: clamp(2.3rem, 5.5vw, 4rem); line-height: 1.02; }
+.svc-contact p { max-width: 34rem; margin: 1.2rem auto 2rem; color: var(--muted); }
+.svc-mail {
+    display: inline-block;
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 4.5vw, 2.8rem);
+    color: var(--ink);
+    text-decoration: none;
+    background-image: linear-gradient(var(--hazard), var(--hazard));
+    background-size: 100% 2px;
+    background-position: 0 92%;
+    background-repeat: no-repeat;
+    transition: background-size .25s, color .25s;
+}
+.svc-mail:hover { color: var(--hazard); }
+
+@media (max-width: 960px) {
+    .works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+    .pipeline { grid-template-columns: 1fr; gap: 1.4rem; }
+    .pipeline::before { left: .42rem; right: auto; top: .4rem; bottom: .4rem; width: 1px; height: auto; background: linear-gradient(180deg, var(--rule), var(--hazard)); }
+    .pipeline li { padding: 0 0 0 2rem; }
+    .services, .works, .principles, .about { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .masthead-services { font-size: .8rem; }
+}
