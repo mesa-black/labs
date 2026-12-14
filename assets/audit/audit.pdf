@@ -15,7 +15,7 @@ BT 0 g /F2 15.0 Tf 56.00 769.89 Td (Rapport d'audit — BlackMesa Labs) Tj ET
 0.85 G 0.4 w 56.00 745.19 m 539.28 745.19 l S
 BT 0 g /F1 9.5 Tf 56.00 739.19 Td (Rapport d'audit) Tj ET
 BT 0 g /F2 11.5 Tf 56.00 710.08 Td (BlackMesa Labs) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 690.21 Td (Exposition cryptographique et durées de confidentialité · 14/12/2026 10:23 UTC) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 690.21 Td (Exposition cryptographique et durées de confidentialité · 14/12/2026 23:16 UTC) Tj ET
 BT 0 g /F2 11.5 Tf 56.00 661.10 Td (Sommaire) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 641.23 Td (-) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 641.23 Td (Objet et périmètre) Tj ET
@@ -51,11 +51,11 @@ BT 0 g /F1 9.5 Tf 206.00 388.82 Td ([à compléter]) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 373.71 Td (Périmètre analysé) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 373.71 Td (.) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 358.60 Td (Date de l'analyse) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 358.60 Td (14/12/2026 10:23 UTC) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 358.60 Td (14/12/2026 23:16 UTC) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 343.49 Td (Volume examiné) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 343.49 Td (458 fichiers lus) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 343.49 Td (471 fichiers lus) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 328.38 Td (Outil) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 328.38 Td (Sablier 0.19.0) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 328.38 Td (Sablier 0.20.0) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 313.27 Td (Commande exécutée) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 313.27 Td (/Users/jerome/Development/BlackMesa/sablier/bin/sablier scan .) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 300.16 Td (--out=assets/audit/report.html --audit=assets/audit/audit.html) Tj ET
@@ -73,7 +73,7 @@ BT 0 g /F1 9.5 Tf 56.00 122.19 Td (Sonde réseau : un handshake TLS ordinaire, id
 BT 0 g /F1 9.5 Tf 56.00 109.08 Td (ce qui est réellement négocié, que le dépôt peut contredire dans les deux sens.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 90.97 Td (L'inventaire est ensuite croisé avec la durée pendant laquelle chaque catégorie de donnée doit rester) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 77.86 Td (confidentielle. Le raisonnement est celui de l'inégalité de Mosca \(2015\), simplifié :) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · BlackMesa Labs · Sablier 0.19.0 · 1/7) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · BlackMesa Labs · Sablier 0.20.0 · 1/7) Tj ET
 
 endstream
 endobj
@@ -133,9 +133,9 @@ BT 0 g /F1 9.5 Tf 56.00 245.59 Td (pour que vous puissiez juger la portée de la 
 BT 0 g /F1 9.5 Tf 56.00 227.48 Td (-) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 227.48 Td (7 fichier\(s\) PHP lu\(s\) : aucun appel cryptographique.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 211.37 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 211.37 Td (458 fichier\(s\) lu\(s\) : aucune clé privée, aucun certificat, aucun magasin de clés dans l'arborescence versionnée.) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 211.37 Td (471 fichier\(s\) lu\(s\) : aucune clé privée, aucun certificat, aucun magasin de clés dans l'arborescence versionnée.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 195.26 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 195.26 Td (124 fichier\(s\) binaire\(s\) examiné\(s\) : aucun ne porte de bloc de clé, d'octets après la fin de l'image, ni) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 195.26 Td (127 fichier\(s\) binaire\(s\) examiné\(s\) : aucun ne porte de bloc de clé, d'octets après la fin de l'image, ni) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 182.15 Td (d'extension qui mente sur son contenu.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 166.04 Td (-) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 166.04 Td (2 fichier\(s\) de dépendances lu\(s\) : aucune bibliothèque cryptographique du catalogue.) Tj ET
@@ -145,7 +145,7 @@ BT 0 g /F1 9.5 Tf 56.00 133.82 Td (-) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 133.82 Td (7 script\(s\) et Dockerfile lu\(s\) : aucune commande cryptographique.) Tj ET
 BT 0 g /F2 11.5 Tf 56.00 106.71 Td (4. Références normatives) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 86.84 Td (La date de péremption retenue est une échéance réglementaire, pas une prédiction de rupture cryptographique.) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · BlackMesa Labs · Sablier 0.19.0 · 2/7) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · BlackMesa Labs · Sablier 0.20.0 · 2/7) Tj ET
 
 endstream
 endobj
@@ -224,7 +224,7 @@ BT 0 g /F1 9.5 Tf 56.00 133.12 Td (Échéance retenue pour ce rapport : 2035. Éché
 BT 0 g /F2 11.5 Tf 56.00 104.01 Td (5. Constatations de fait) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 84.14 Td (Chaque ligne est une observation directe, numérotée pour pouvoir être citée. Elle n'emporte aucun jugement :) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 71.03 Td (l'avis figure en section 7.) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · BlackMesa Labs · Sablier 0.19.0 · 3/7) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · BlackMesa Labs · Sablier 0.20.0 · 3/7) Tj ET
 
 endstream
 endobj
@@ -330,7 +330,7 @@ BT 0 g /F1 9.5 Tf 56.00 114.95 Td (Durée appliquée aux domaines non déclarés : 0
 BT 0 g /F1 9.5 Tf 56.00 96.84 Td (Déclaration endossée le 14/12/2026 11:22, empreinte des clefs 2ED4 E986 E4B7 4AAB 443F D356 19B5 10A7.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 83.73 Td (La signature couvre les durées, les chemins, le régime et les auteurs ci-dessus ; elle survit à une remise en forme) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 70.62 Td (du fichier et pas à une correction de son contenu.) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · BlackMesa Labs · Sablier 0.19.0 · 4/7) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · BlackMesa Labs · Sablier 0.20.0 · 4/7) Tj ET
 
 endstream
 endobj
@@ -395,7 +395,7 @@ BT 0 g /F2 9.5 Tf 56.00 101.82 Td (Authenticité) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 101.82 Td (Ce que protège une signature : l'origine est établie. Une signature ne se) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 88.71 Td (capture pas pour être forgée plus tard ; l'urgence ne porte que sur les ancres) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 75.60 Td (de confiance à longue durée.) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · BlackMesa Labs · Sablier 0.19.0 · 5/7) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · BlackMesa Labs · Sablier 0.20.0 · 5/7) Tj ET
 
 endstream
 endobj
@@ -403,7 +403,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 17 0 R /F2 18 0 R /F3 19 0 R >> >> /Contents 14 0 R >>
 endobj
 14 0 obj
-<< /Length 5934 >>
+<< /Length 6187 >>
 stream
 BT 0 g /F2 9.5 Tf 56.00 785.89 Td (Durée de confidentialité) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 785.89 Td (Nombre d'années pendant lesquelles une catégorie de donnée doit rester) Tj ET
@@ -438,28 +438,29 @@ BT 0 g /F1 9.5 Tf 56.00 462.93 Td (ces conclusions. Aucune signature de ce rappo
 BT 0 g /F1 9.5 Tf 56.00 449.82 Td (de la machine qui a signé. Sa limite : le jeton est signé en RSA-4096, que ce rapport classe lui-même comme) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 436.71 Td (vulnérable au quantique — c'est une preuve pour un litige dans les prochaines années, pas pour 2040.) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 418.60 Td (ancrage Bitcoin) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 418.60 Td (en attente · soumis à alice.btc.calendar.opentimestamps.org,) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 405.49 Td (bob.btc.calendar.opentimestamps.org, finney.calendar.eternitywall.com,) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 392.38 Td (btc.calendar.catallaxy.com le 14/12/2026 10:23 UTC, complet d'ici quelques) Tj ET
-BT 0 g /F1 9.5 Tf 206.00 379.27 Td (heures) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 360.16 Td (Ce que l'ancrage établira : que l'empreinte ci-dessus existait au plus tard à un bloc de la chaîne Bitcoin, sans) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 347.05 Td (autorité à croire. Tant que la transaction des calendriers n'est pas dans un bloc, le fichier dit seulement quels) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 333.94 Td (calendriers interroger ; sablier verify le complète alors, et à partir de là la preuve n'a plus besoin d'eux.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 315.83 Td (Se vérifie sans aucune autorité, avec la preuve déposée à côté du rapport : ots verify -d) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 302.72 Td (e00fa670a076e41eb8b345cd8803b3a5af38b5fe95c00fbc924288c4d0458a8b report.html.ots) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 284.61 Td (Le client officiel \(pip install opentimestamps-client\) prend l'en-tête du bloc auprès d'un nœud Bitcoin à vous. sablier) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 271.50 Td (verify le prend auprès de deux explorateurs publics qui doivent concorder, et vérifie lui-même la preuve de travail) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 258.39 Td (de l'en-tête plutôt que de les croire ; sur une machine sans réseau, l'en-tête se passe à la main avec) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 245.28 Td (--block-header.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 227.17 Td (Ce rapport porte deux signatures : Ed25519, vérifiable partout, et ML-DSA-65, qui résiste aux algorithmes) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 214.06 Td (quantiques connus. Aucune ne remplace l'autre — c'est l'hybridation que l'ANSSI demande, appliquée ici au) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 200.95 Td (document lui-même.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 182.84 Td (Vérification par un tiers : sablier verify report.html.sig --declare=sablier.json) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 164.73 Td (Ce document a sa propre signature, dans le fichier audit.html.page.sig déposé à côté de lui. Elle est calculée sur) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 151.62 Td (une empreinte du fichier — changez un seul caractère et l'empreinte change complètement —, si bien que si un seul) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 138.51 Td (caractère de ce document est modifié, la vérification échoue. Le PDF, quand il y en a un, a la sienne à côté de lui,) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 125.40 Td (de la même façon. Pour la vérifier : sablier verify audit.html.page.sig --declare=sablier.json) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · BlackMesa Labs · Sablier 0.19.0 · 6/7) Tj ET
+BT 0 g /F1 9.5 Tf 206.00 418.60 Td (bloc 980118 · 14/12/2026 10:33 UTC) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 399.49 Td (Ce que l'ancrage établit : l'empreinte ci-dessus existait au plus tard à ce bloc de la chaîne Bitcoin, que des milliers) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 386.38 Td (de machines indépendantes détiennent. Personne n'a à être cru : la preuve est une suite d'opérations SHA-256) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 373.27 Td (qui mène de l'empreinte à la racine de Merkle du bloc, vérifiée sans cet outil et sans aucun certificat. Ses limites :) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 360.16 Td (elle prouve quand, pas qui — c'est le rôle de la signature. Face à un ordinateur quantique, la preuve elle-même) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 347.05 Td (n'est faite que d'empreintes \(SHA-256, parfois RIPEMD-160\), que l'algorithme de Grover affaiblit sans les casser :) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 333.94 Td (elle n'expire pas comme le RSA des jetons ; que la chaîne Bitcoin garde son consensus à travers cette transition) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 320.83 Td (est hors de ce que la preuve peut dire.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 302.72 Td (Se vérifie sans aucune autorité, avec la preuve déposée à côté du rapport : ots verify -d) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 289.61 Td (e00fa670a076e41eb8b345cd8803b3a5af38b5fe95c00fbc924288c4d0458a8b report.html.ots) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 271.50 Td (Le client officiel \(pip install opentimestamps-client\) prend l'en-tête du bloc auprès d'un nœud Bitcoin à vous. sablier) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 258.39 Td (verify le prend auprès de deux explorateurs publics qui doivent concorder, et vérifie lui-même la preuve de travail) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 245.28 Td (de l'en-tête plutôt que de les croire ; sur une machine sans réseau, l'en-tête se passe à la main avec) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 232.17 Td (--block-header.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 214.06 Td (Ce rapport porte deux signatures : Ed25519, vérifiable partout, et ML-DSA-65, qui résiste aux algorithmes) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 200.95 Td (quantiques connus. Aucune ne remplace l'autre — c'est l'hybridation que l'ANSSI demande, appliquée ici au) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 187.84 Td (document lui-même.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 169.73 Td (Vérification par un tiers : sablier verify report.html.sig --declare=sablier.json) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 151.62 Td (Ce document a sa propre signature, dans le fichier audit.html.page.sig déposé à côté de lui. Elle est calculée sur) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 138.51 Td (une empreinte du fichier — changez un seul caractère et l'empreinte change complètement —, si bien que si un seul) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 125.40 Td (caractère de ce document est modifié, la vérification échoue. Le PDF, quand il y en a un, a la sienne à côté de lui,) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 112.29 Td (de la même façon. Pour la vérifier : sablier verify audit.html.page.sig --declare=sablier.json) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · BlackMesa Labs · Sablier 0.20.0 · 6/7) Tj ET
 
 endstream
 endobj
@@ -472,7 +473,7 @@ stream
 BT 0 g /F2 10.0 Tf 56.00 785.89 Td (Déclaration de l'auditeur) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 768.09 Td (Aucune déclaration de l'auditeur n'a été fournie. Elle doit être rédigée, datée et signée avant que ce document soit) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 754.98 Td (produit devant un tiers.) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · BlackMesa Labs · Sablier 0.19.0 · 7/7) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Rapport d'audit · BlackMesa Labs · Sablier 0.20.0 · 7/7) Tj ET
 
 endstream
 endobj
@@ -486,7 +487,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
 endobj
 20 0 obj
-<< /Title (Rapport d'audit — BlackMesa Labs) /Producer (Sablier 0.19.0) /CreationDate (D:20261214112304) >>
+<< /Title (Rapport d'audit — BlackMesa Labs) /Producer (Sablier 0.20.0) /CreationDate (D:20261215001602) >>
 endobj
 xref
 0 21
@@ -505,14 +506,14 @@ xref
 0000024699 00000 n 
 0000029956 00000 n 
 0000030113 00000 n 
-0000036099 00000 n 
-0000036256 00000 n 
-0000036703 00000 n 
-0000036801 00000 n 
-0000036904 00000 n 
-0000037000 00000 n 
+0000036352 00000 n 
+0000036509 00000 n 
+0000036956 00000 n 
+0000037054 00000 n 
+0000037157 00000 n 
+0000037253 00000 n 
 trailer
 << /Size 21 /Root 1 0 R /Info 20 0 R >>
 startxref
-37124
+37377
 %%EOF
