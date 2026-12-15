@@ -255,3 +255,10 @@ anchor: $(PHP_DEPS) ## Complete the Bitcoin anchoring of the inventory, hours af
 # actually deployed and runs without an install.
 deps: $(PHP_DEPS) ## Check the dependencies against the advisory database
 	@$(COMPOSER) audit --locked --no-interaction
+
+# The site's declaration in the format of draft-nadaud-crypto-declaration: the
+# decisions of sablier.json for mesa.black, signed in full by both halves of the
+# repository's key, served at /.well-known/crypto-declaration.json. It prints
+# the TXT record that binds the key to the domain, at _crypto-declaration.
+declaration: ## Write /.well-known/crypto-declaration.json and print its DNS record
+	@$(PHP) $(SABLIER) publish-declaration sablier.json --host=mesa.black --sign=$(SABLIER_KEY) --out=. --lang=fr

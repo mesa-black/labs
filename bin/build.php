@@ -646,7 +646,10 @@ $write('.well-known/security.txt', implode("\n", [
 // signature by the repository's key. Copied byte for byte, where a program
 // looking for what the site declares would look; `sablier verify
 // sablier.json.sig --declare=sablier.json` checks the pair.
-foreach (['sablier.json', 'sablier.json.sig'] as $file) {
+// And the same decisions in the format of draft-nadaud-crypto-declaration
+// (`make declaration`): what the site says about itself, bound to the domain by
+// the TXT record at _crypto-declaration.mesa.black.
+foreach (['sablier.json', 'sablier.json.sig', 'crypto-declaration.json', 'crypto-declaration.json.sig'] as $file) {
     $write('.well-known/'.$file, (string) file_get_contents(ROOT.'/'.$file));
 }
 // MTA-STS (RFC 8461): senders must reach our mail exchangers over TLS, with a

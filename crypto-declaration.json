@@ -1,0 +1,42 @@
+{
+    "version": 1,
+    "host": "mesa.black",
+    "declared_by": "Jérôme Nadaud, BlackMesa",
+    "declared_on": "2026-11-17",
+    "deadlines": {
+        "deprecation": 2030,
+        "disallowance": 2035,
+        "source": "NIST IR 8547"
+    },
+    "default_lifetime_years": 0,
+    "data": [
+        {
+            "name": "contenu publié",
+            "lifetime_years": 0,
+            "scope": [
+                "content/*",
+                "templates/*",
+                "assets/*",
+                "public/*",
+                "bin/*"
+            ],
+            "note": "Articles, gabarits et générateur. Tout est écrit pour être servi en clair à qui le demande : la confidentialité due est nulle, par construction et pas par négligence."
+        },
+        {
+            "name": "chaîne de construction et de déploiement",
+            "lifetime_years": 0,
+            "scope": [
+                "Dockerfile",
+                "container/*",
+                ".github/*",
+                "Makefile",
+                ".dockerignore"
+            ],
+            "note": "Construction de l'image et sa mise en ligne. La CI construit l'image et la pousse sur ghcr.io avec le jeton du run (GITHUB_TOKEN), qui expire avec lui ; elle écrit ensuite l'empreinte de l'image dans le dépôt de déploiement avec une clé qui ne peut écrire que là (K3S_STACK_DEPLOY_KEY), un secret GitHub qui n'entre jamais dans ce dépôt. Argo CD déploie depuis ce dépôt-là. Dans le conteneur, Caddy sert en HTTP : le TLS est terminé par Traefik, avec un certificat de cert-manager, et sa configuration vit dans le dépôt de déploiement. Aucun de ces fichiers ne contient de secret : s'ils sortaient, ils n'apprendraient rien à personne."
+        }
+    ],
+    "keys": {
+        "ed25519": "zEMKv+R/IT+XlaqWadXXnTAuHX0jQ+dXNxPOporqHiM=",
+        "ml-dsa-65": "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"
+    }
+}
