@@ -93,24 +93,26 @@ La machine est incertaine. L'enregistrement, lui, ne l'est pas, à condition d'a
 
 Un site qui veut dire à qui signaler une faille a une adresse pour cela, `/.well-known/security.txt`, normalisée en 2022. Il n'en a aucune pour dire ce qu'il protège, combien de temps, et avec quoi.
 
-Depuis le 11 décembre, nos trois sites publient la leur, chacun la sienne, avec sa signature à côté (le même nom suivi de `.sig`) :
+Depuis le 11 décembre, nos trois sites publient la leur. Depuis le 15, dans un format que nous avons soumis à l'IETF : un Internet-Draft, [draft-nadaud-crypto-declaration](https://datatracker.ietf.org/doc/draft-nadaud-crypto-declaration/), qui propose l'adresse `/.well-known/crypto-declaration.json` :
 
 ```
-https://mesa.black/.well-known/sablier.json
-https://stellar.mesa.black/.well-known/sablier.json
-https://observatoire.mesa.black/.well-known/sablier.json
+https://mesa.black/.well-known/crypto-declaration.json
+https://stellar.mesa.black/.well-known/crypto-declaration.json
+https://observatoire.mesa.black/.well-known/crypto-declaration.json
 ```
 
-C'est la déclaration dont Sablier se sert pour nos rapports : le régime de confidentialité qui s'applique, la durée pendant laquelle chaque partie du code doit rester confidentielle, la clé qui signe nos rapports, et qui l'a déclaré, quand. Elle est signée, et la signature couvre les décisions, pas la mise en forme : reformater le fichier ne la casse pas, changer une durée la casse.
+Elle dit qui a déclaré quoi, et quand ; les années après lesquelles le site tient la cryptographie classique pour dépréciée, puis pour interdite ; les catégories de données qu'il protège et combien de temps chacune doit rester confidentielle ; et les clés qui signent nos rapports. Le document entier est signé, sous une forme canonique (JCS, RFC 8785) : reformater le fichier ne casse pas la signature, changer une durée la casse. Il l'est deux fois, en Ed25519 et en ML-DSA-65, et les deux signatures sont exigées. Et les clés sont liées au domaine par un enregistrement DNS signé en DNSSEC, `_crypto-declaration` : qui ne contrôle que le serveur web ne peut pas remplacer la déclaration et ses clés ensemble.
 
 ```
-$ curl -sO https://mesa.black/.well-known/sablier.json
-$ curl -sO https://mesa.black/.well-known/sablier.json.sig
-$ sablier verify sablier.json.sig --declare=sablier.json
+$ sablier check-declaration mesa.black
+  valide : les deux signatures tiennent, et un enregistrement validé
+  en DNSSEC lie les clés au domaine
 ```
 
-Elle ne contient pas encore tout ce que la première partie de cet article énumère. Ce qu'un site négocie (TLS, DNSSEC, en-têtes) se mesure de l'extérieur et n'a pas besoin d'être déclaré ; ce qui ne se voit pas, si. Combien de temps une donnée doit rester secrète, ce que le serveur garde, qui en répond : c'est cela qu'aucune sonde ne peut deviner, et c'est cela qu'une déclaration signée et datée rend vérifiable plus tard, le jour où quelqu'un demandera « qu'aviez-vous promis, et quand ? ».
+Écrire ce format pour d'autres nous a appris quelque chose sur le précédent, `sablier.json`, que nos sites publient depuis le 11 décembre : n'importe qui pouvait le modifier, le signer avec sa propre clé et lire « valide ». Sablier le refuse depuis sa version 0.20. C'est ce que cet article dit des promesses, appliqué à la nôtre : elle ne vaut que si quelqu'un la vérifie.
 
-Nous présentons cette adresse comme une proposition, rien de plus. Les noms sous `/.well-known/` doivent être enregistrés auprès de l'IANA (RFC 8615), et `sablier.json` ne l'est pas. Le format est celui d'un outil, le nôtre, et il est libre. S'il doit devenir commun, il faudra qu'il cesse d'être le nôtre.
+Elle ne contient pas tout ce que la première partie de cet article énumère. Ce qu'un site négocie (TLS, DNSSEC, en-têtes) se mesure de l'extérieur et n'a pas besoin d'être déclaré ; ce qui ne se voit pas, si. Combien de temps une donnée doit rester secrète, ce que le serveur garde, qui en répond : c'est cela qu'aucune sonde ne peut deviner, et c'est cela qu'une déclaration signée et datée rend vérifiable plus tard, le jour où quelqu'un demandera « qu'aviez-vous promis, et quand ? ».
+
+Nous présentons cette adresse comme une proposition, rien de plus. Un Internet-Draft n'est pas une norme : c'est un document que n'importe qui peut déposer, et que l'IETF archive. Nous l'avons soumis à la discussion ; l'enregistrement de l'adresse auprès de l'IANA (RFC 8615) viendra après. Le format est né dans un outil, le nôtre. S'il doit devenir commun, il faudra qu'il cesse d'être le nôtre, et c'est pour cela qu'il est maintenant écrit ailleurs que dans son code.
 
 La seule idée que nous défendons est plus simple que le format : **un site devrait dire ce qu'il fait, à une adresse connue, sous une forme qu'une machine peut lire, signée par quelqu'un qui en répond, datée par quelqu'un d'autre.** **Pas parce que la déclaration empêchera la panne. Elle ne l'empêchera pas. Mais le jour où elle viendra, et elle viendra, on saura ce qui avait été promis, et depuis quand.**

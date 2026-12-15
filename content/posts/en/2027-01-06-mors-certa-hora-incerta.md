@@ -93,24 +93,26 @@ The machine is uncertain. The record is not, provided it was made before.
 
 A site that wants to say whom to report a vulnerability to has an address for it, `/.well-known/security.txt`, standardised in 2022. It has none to say what it protects, for how long, and with what.
 
-Since 11 December, our three sites publish theirs, each its own, with its signature beside it (the same name followed by `.sig`):
+Since 11 December, our three sites publish theirs. Since the 15th, in a format we have submitted to the IETF: an Internet-Draft, [draft-nadaud-crypto-declaration](https://datatracker.ietf.org/doc/draft-nadaud-crypto-declaration/), which proposes the address `/.well-known/crypto-declaration.json`:
 
 ```
-https://mesa.black/.well-known/sablier.json
-https://stellar.mesa.black/.well-known/sablier.json
-https://observatoire.mesa.black/.well-known/sablier.json
+https://mesa.black/.well-known/crypto-declaration.json
+https://stellar.mesa.black/.well-known/crypto-declaration.json
+https://observatoire.mesa.black/.well-known/crypto-declaration.json
 ```
 
-It is the declaration Sablier uses for our reports: the confidentiality regime that applies, how long each part of the code must stay confidential, the key that signs our reports, and who declared it, when. It is signed, and the signature covers the decisions, not the formatting: reformatting the file does not break it, changing a duration does.
+It says who declared what, and when; the years after which the site holds classical cryptography deprecated, then disallowed; the categories of data it protects and how long each must stay confidential; and the keys that sign our reports. The whole document is signed, in a canonical form (JCS, RFC 8785): reformatting the file does not break the signature, changing a duration does. It is signed twice, with Ed25519 and with ML-DSA-65, and both signatures are required. And the keys are bound to the domain by a DNSSEC-signed record, `_crypto-declaration`: whoever controls only the web server cannot replace the declaration and its keys together.
 
 ```
-$ curl -sO https://mesa.black/.well-known/sablier.json
-$ curl -sO https://mesa.black/.well-known/sablier.json.sig
-$ sablier verify sablier.json.sig --declare=sablier.json
+$ sablier check-declaration mesa.black
+  valid: both signatures hold, and a DNSSEC-validated record binds
+  the keys to the domain
 ```
 
-It does not yet contain everything the first part of this piece lists. What a site negotiates (TLS, DNSSEC, headers) is measured from outside and does not need declaring; what cannot be seen does. How long a piece of data must stay secret, what the server keeps, who answers for it: that is what no probe can guess, and that is what a signed and dated declaration makes checkable later, the day someone asks "what had you promised, and when?".
+Writing this format down for others taught us something about the previous one, `sablier.json`, which our sites have published since 11 December: anybody could change it, sign it with a key of their own and read "valid". Sablier refuses that since version 0.20. It is what this piece says about promises, applied to ours: it is only worth something if somebody checks it.
 
-We present this address as a proposal, nothing more. Names under `/.well-known/` must be registered with IANA (RFC 8615), and `sablier.json` is not. The format is that of one tool, ours, and it is free. If it is to become common, it will have to stop being ours.
+It does not contain everything the first part of this piece lists. What a site negotiates (TLS, DNSSEC, headers) is measured from outside and does not need declaring; what cannot be seen does. How long a piece of data must stay secret, what the server keeps, who answers for it: that is what no probe can guess, and that is what a signed and dated declaration makes checkable later, the day someone asks "what had you promised, and when?".
+
+We present this address as a proposal, nothing more. An Internet-Draft is not a standard: it is a document anybody can submit, and that the IETF archives. We have put it up for discussion; registering the address with IANA (RFC 8615) comes after. The format was born in one tool, ours. If it is to become common, it will have to stop being ours, which is why it is now written down somewhere other than in its code.
 
 The only idea we defend is simpler than the format: **a site should say what it does, at a known address, in a form a machine can read, signed by someone who answers for it, dated by someone else.** **Not because the declaration will prevent the outage. It will not. But the day it comes, and it will come, we will know what had been promised, and since when.**

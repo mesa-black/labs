@@ -45,72 +45,26 @@ Una declaración sin firmar es una frase. Una frase firmada dice quién la escri
 
 **Los informes y las declaraciones.** Cada sitio publica el inventario de su propia criptografía, producido por [Sablier](https://github.com/mesa-black/sablier): firmado dos veces (Ed25519 y ML-DSA-65, poscuántico), fechado por tres autoridades de sellado de tiempo y anclado en Bitcoin mediante OpenTimestamps. No volvemos a explicar aquí cómo: [Una firma prueba quién y qué. Nunca cuándo.](/es/cuando/) y [Una fecha que nadie tiene que creer](/es/una-fecha-que-nadie-tiene-que-creer/) lo hacen.
 
-**Las imágenes.** Desde el 11 de diciembre, cada imagen que construyen nuestros repositorios públicos lleva una atestación de procedencia (SLSA): este resumen fue construido por este workflow, a partir de este commit, en esta ejecución. Está firmada a través de Sigstore con la identidad de la propia ejecución, sin clave que guardar, e inscrita en un registro público. Cualquiera puede comprobarla:
+**Las imágenes.** Desde el 11 de diciembre, nuestros tres sitios publican la suya. Desde el 15, en un formato que hemos sometido al IETF: un Internet-Draft, [draft-nadaud-crypto-declaration](https://datatracker.ietf.org/doc/draft-nadaud-crypto-declaration/), que propone la dirección `/.well-known/crypto-declaration.json`:
 
 ```
-$ gh attestation verify oci://ghcr.io/mesa-black/stellar@sha256:… --owner mesa-black
+https://mesa.black/.well-known/crypto-declaration.json
+https://stellar.mesa.black/.well-known/crypto-declaration.json
+https://observatoire.mesa.black/.well-known/crypto-declaration.json
 ```
 
-Nuestro despliegue la comprueba antes de poner una imagen en línea. Una imagen que no la lleva nunca se despliega, ni siquiera cuando la culpa es de Sigstore: su registro respondió con errores varias veces el 11 de diciembre. Añadimos reintentos, separados por dos y luego cinco minutos, pero ningún atajo. Solo una imagen no está atestada, la que hace las copias de seguridad de nuestras bóvedas: construida en un repositorio privado, no puede estarlo con nuestro plan de GitHub. Se analiza cada día, como las demás.
-
-**El historial.** Lo que desplegamos está descrito en repositorios Git, y un despliegue es un commit. Lo que cambiamos, y cuándo, está en el historial; lo que es público se puede comprobar.
-
-## Lo que medimos cada día
-
-Una prueba dice lo que era cierto en una fecha. No dice nada del día siguiente. Así que cada día unas tareas automáticas miran nuestros sitios desde fuera, como lo haría cualquiera, y fallan ruidosamente si algo ha cambiado:
-
-- **los registros de certificados.** Todo certificado emitido para `mesa.black` debe inscribirse en registros públicos (Certificate Transparency), o los navegadores lo rechazan. Los leemos: un certificado que no es de Let's Encrypt, o cuya clave no es la que presentan nuestros servidores, es una alerta. Así se vería un certificado obtenido en nuestro nombre;
-- **las atestaciones.** Cada imagen en producción se vuelve a comprobar contra el único workflow autorizado a construirla;
-- **SSH.** Se vuelve a leer la oferta de intercambio de claves del servidor, sin iniciar sesión. Un algoritmo más de los dos esperados hace fallar la tarea;
-- **las vulnerabilidades conocidas.** Todas nuestras imágenes se analizan (Trivy). Una vulnerabilidad de gravedad alta o crítica con corrección publicada detiene la construcción: la imagen no se atesta ni se despliega. Las que están en marcha se vuelven a analizar cada día, porque un fallo publicado mañana afecta a una imagen construida ayer. El primer análisis de los tres sitios, el 12 de diciembre, encontró fallos en tres imágenes de cuatro: 39 en total, dos de ellos críticos. Los corregimos el mismo día, antes de poner la barrera, o habría bloqueado nuestra propia publicación. Caddy, el servidor de este blog, lo compilamos ahora nosotros: incluso su última versión traía dos dependencias vulnerables;
-- **la memoria del servidor.** Más abajo, por qué.
-
-Y el [Observatoire](https://observatoire.mesa.black/), que mide la criptografía de sitios franceses, nos mide primero a nosotros, con las mismas sondas.
-
-## Lo que nada de esto evitó
-
-El 11 de diciembre quisimos ir más lejos: que el propio clúster se negara a lanzar una imagen sin atestar. La herramienta prevista para ello, Kyverno, se comprobó antes de instalarla, la política se probó y se puso en modo «solo observar» para no bloquear nada.
-
-Nuestros sitios estuvieron caídos cerca de una hora.
-
-No fue la política, fue la instalación. Sus componentes llenaron la memoria del servidor, su base de datos interna dejó de responder a tiempo, el clúster se reinició y el punto de entrada del tráfico dejó de responder. Habíamos dicho que no habría corte. Lo quitamos todo a mano, y la lección está escrita en el repositorio de la infraestructura: nada que afecte a todo el clúster llega a producción sin haberse instalado antes en otro sitio, con su memoria medida frente a la que el servidor tiene libre. El modo «solo observar» protege a las aplicaciones de una política. No protege al servidor de la herramienta que la aplica.
-
-El reinicio reveló un segundo fallo, que esperaba desde el primer día: nuestro resolutor DNS ya no podía arrancar. En este servidor, la herramienta de WireGuard solo puede leer sus claves en una carpeta, y nosotros las poníamos en otra. Siempre había funcionado porque nunca se había reiniciado. Cualquier reinicio lo habría parado.
-
-Todas nuestras firmas eran válidas durante esa hora. Todas nuestras declaraciones también. Ese es el límite que hay que decir: **una firma prueba quién dijo qué, y cuándo. No prueba que sea cierto, ni que vaya a seguir siéndolo.** Una declaración solo sirve si alguien la contrasta con la realidad, y esa es la tarea de las mediciones diarias. Ninguna miraba la memoria del servidor. Desde el 12 de diciembre, una lo hace cada día, desde fuera: un usuario dedicado, cuya única clave no puede hacer otra cosa que leer el estado de la memoria, y una alerta por debajo de 256 MB libres. Tiene sus límites, y los decimos: una medición al día no ve un pico entre dos pasadas, y su hora no es fija: GitHub, que la lanza, a veces la retrasa varias horas. Dice si el servidor tenía margen en ese momento, no que nunca le vaya a faltar.
-
-## Mors certa
-
-El cifrado poscuántico es la aplicación más directa del lema.
-
-Un ordenador cuántico capaz de romper las curvas elípticas y RSA no existe hoy. Nadie sabe cuándo existirá. Pero una conversación cifrada grabada hoy podrá leerse ese día, y para ello basta con haberla guardado. La hora es incierta; lo grabado es cierto. Por eso el intercambio de claves de nuestros sitios y de SSH es híbrido desde ahora, y no el día en que se confirme la amenaza.
-
-Con las firmas ocurre lo contrario. Una firma no necesita seguir siendo secreta, necesita seguir siendo creíble. La que se rompa mañana no valdrá nada mañana, pero habrá valido algo ayer, siempre que se pueda probar que existía antes. Ese es el papel del anclaje en Bitcoin: una prueba hecha solo de huellas SHA-256, que resisten mucho mejor a un ordenador cuántico que las firmas que fechan. Y por eso nuestros informes se firman dos veces, una clásica y una poscuántica: el día en que una caiga, la otra seguirá en pie.
-
-La máquina es incierta. El registro no lo es, siempre que se haya hecho antes.
-
-## Una propuesta: que cada sitio lo declare
-
-Un sitio que quiere decir a quién comunicar una vulnerabilidad tiene una dirección para ello, `/.well-known/security.txt`, normalizada en 2022. No tiene ninguna para decir qué protege, durante cuánto tiempo y con qué.
-
-Desde el 11 de diciembre, nuestros tres sitios publican la suya, cada uno la propia, con su firma al lado (el mismo nombre seguido de `.sig`):
+Dice quién declaró qué, y cuándo; los años a partir de los cuales el sitio considera la criptografía clásica obsoleta y luego prohibida; las categorías de datos que protege y cuánto tiempo debe seguir siendo confidencial cada una; y las claves que firman nuestros informes. Se firma el documento entero, en una forma canónica (JCS, RFC 8785): reformatear el archivo no rompe la firma, cambiar una duración sí. Se firma dos veces, con Ed25519 y con ML-DSA-65, y se exigen las dos firmas. Y las claves están vinculadas al dominio por un registro DNS firmado con DNSSEC, `_crypto-declaration`: quien solo controla el servidor web no puede sustituir a la vez la declaración y sus claves.
 
 ```
-https://mesa.black/.well-known/sablier.json
-https://stellar.mesa.black/.well-known/sablier.json
-https://observatoire.mesa.black/.well-known/sablier.json
+$ sablier check-declaration mesa.black
+  válida: las dos firmas se sostienen, y un registro validado con
+  DNSSEC vincula las claves al dominio
 ```
 
-Es la declaración que Sablier usa para nuestros informes: el régimen de confidencialidad aplicable, durante cuánto tiempo cada parte del código debe seguir siendo confidencial, la clave que firma nuestros informes, y quién lo declaró y cuándo. Está firmada, y la firma cubre las decisiones, no el formato: reformatear el archivo no la rompe, cambiar una duración sí.
+Escribir este formato para otros nos enseñó algo sobre el anterior, `sablier.json`, que nuestros sitios publican desde el 11 de diciembre: cualquiera podía modificarlo, firmarlo con su propia clave y leer «válida». Sablier lo rechaza desde su versión 0.20. Es lo que este artículo dice de las promesas, aplicado a la nuestra: solo vale si alguien la comprueba.
 
-```
-$ curl -sO https://mesa.black/.well-known/sablier.json
-$ curl -sO https://mesa.black/.well-known/sablier.json.sig
-$ sablier verify sablier.json.sig --declare=sablier.json
-```
+No contiene todo lo que enumera la primera parte de este artículo. Lo que un sitio negocia (TLS, DNSSEC, cabeceras) se mide desde fuera y no necesita declararse; lo que no se ve, sí. Cuánto tiempo debe seguir siendo secreto un dato, qué guarda el servidor, quién responde de ello: eso es lo que ninguna sonda puede adivinar, y eso es lo que una declaración firmada y fechada hace comprobable más tarde, el día en que alguien pregunte «¿qué habían prometido, y desde cuándo?».
 
-Todavía no contiene todo lo que enumera la primera parte de este artículo. Lo que un sitio negocia (TLS, DNSSEC, cabeceras) se mide desde fuera y no necesita declararse; lo que no se ve, sí. Cuánto tiempo debe seguir siendo secreto un dato, qué guarda el servidor, quién responde de ello: eso es lo que ninguna sonda puede adivinar, y eso es lo que una declaración firmada y fechada hace comprobable más adelante, el día en que alguien pregunte «¿qué habían prometido, y cuándo?».
-
-Presentamos esta dirección como una propuesta, nada más. Los nombres bajo `/.well-known/` deben registrarse ante la IANA (RFC 8615), y `sablier.json` no lo está. El formato es el de una herramienta, la nuestra, y es libre. Si ha de volverse común, tendrá que dejar de ser nuestro.
+Presentamos esta dirección como una propuesta, nada más. Un Internet-Draft no es una norma: es un documento que cualquiera puede presentar y que el IETF archiva. Lo hemos sometido a debate; el registro de la dirección ante la IANA (RFC 8615) vendrá después. El formato nació en una herramienta, la nuestra. Si ha de volverse común, tendrá que dejar de ser nuestro, y por eso ahora está escrito en otro sitio que en su código.
 
 La única idea que defendemos es más sencilla que el formato: **un sitio debería decir lo que hace, en una dirección conocida, en una forma que una máquina pueda leer, firmada por alguien que responda de ello, fechada por otro.** **No porque la declaración vaya a evitar la caída. No la evitará. Pero el día en que llegue, y llegará, se sabrá lo que se había prometido, y desde cuándo.**

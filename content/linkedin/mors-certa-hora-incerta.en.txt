@@ -4,7 +4,7 @@ That is the limit people forget: a signature proves who said what, and when. It 
 
 So we took stock of what our three sites declare (DNSSEC and DANE, TLS 1.3 with a hybrid post-quantum key exchange, SSH that now accepts only ML-KEM and sntrup), what they prove (reports signed twice and anchored in Bitcoin, images attested through Sigstore), and what we measure from outside every day. Then of what none of it prevented: a tested install, in "observe only" mode, that filled the server's memory.
 
-And a proposal: a site can say whom to report a vulnerability to (security.txt). It cannot say what it protects, for how long, or who answers for it. Ours now publish that under /.well-known/, signed and dated. It is not a standard. It is an idea to argue about.
+And a proposal: a site can say whom to report a vulnerability to (security.txt). It cannot say what it protects, for how long, or who answers for it. Ours now publish that at /.well-known/crypto-declaration.json, signed, dated and bound to the domain by DNSSEC, and we have submitted it to the IETF as an Internet-Draft. It is not a standard. It is an idea to argue about.
 
 Mors certa, hora incerta: the outage will come. The day it does, we should know what had been promised, and since when.
 
