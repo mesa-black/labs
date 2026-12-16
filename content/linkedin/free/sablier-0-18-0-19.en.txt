@@ -14,6 +14,8 @@ DANE records only count when the resolver validated them. Which, as last week re
 
 Also in this round: a Go detector (Stellar's own inventory went from seven findings to sixty-eight), and a page listing every command that reaches the network, what it sends and to whom. Writing it turned up Trivy's version check and anonymous telemetry, still on. Both are off now.
 
+Two releases have followed since, 0.20 and 0.21. More on those soon.
+
 Open source, MIT: https://github.com/mesa-black/sablier
 
 #PostQuantum #Cryptography #EmailSecurity #DMARC #MTASTS #DANE #DNSSEC #OpenSource
