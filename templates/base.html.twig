@@ -97,9 +97,10 @@
        when the pointer does; a click sends a wave from the sight that lights
        the contour lines it crosses and rings the whole screen. Once the page
        has scrolled, the mark alone still answers a click. CSS alone (:has on a grid of cells,
-       :active and a transition), no script;
+       two radio buttons that each click checks in turn, an animation named
+       after the one checked), no script;
        only on wide screens and at the top of the page, where nothing to click
        lies under it. #}
-    <span class="viseur-onde" aria-hidden="true"><span></span><span></span></span><span class="viseur-anneau" aria-hidden="true"><span></span></span><div class="viseur" aria-hidden="true"><div class="viseur-zone">{% for i in 1..49 %}<i></i>{% endfor %}</div><span class="viseur-mire"></span></div>
+    <span class="viseur-onde" aria-hidden="true"><span></span><span></span></span><span class="viseur-anneau" aria-hidden="true"><span></span></span><input type="radio" name="onde" id="onde-a" class="onde-etat" aria-hidden="true" tabindex="-1"><input type="radio" name="onde" id="onde-b" class="onde-etat" aria-hidden="true" tabindex="-1"><div class="viseur" aria-hidden="true"><div class="viseur-zone zone-a">{% for i in 1..49 %}<label for="onde-a"></label>{% endfor %}</div><div class="viseur-zone zone-b">{% for i in 1..49 %}<label for="onde-b"></label>{% endfor %}</div><span class="viseur-mire"></span></div>
 </body>
 </html>
