@@ -90,6 +90,7 @@ $strings = [
         'footer_observatoire' => 'Chaque mois, ce que les grandes organisations françaises exposent au déchiffrement quantique :', 'footer_observatoire_link' => 'l’Observatoire post-quantique', 'signature_observatoire' => 'Observatoire',
         'footer_audit' => 'Inventaire cryptographique de ce site, signé',
         'footer_audit_hint' => 'vérifiable sans nous',
+        'footer_etat' => 'Disponibilité de ce site sur 90 jours, mesurée de l\'extérieur toutes les cinq minutes et inscrite au', 'footer_etat_link' => 'registre', 'footer_etat_alt' => 'la bande des 90 derniers jours',
         'footer_legal' => 'Mentions légales et confidentialité', 'updated' => 'Mis à jour le',
     ],
     'en' => [
@@ -110,6 +111,7 @@ $strings = [
         'footer_observatoire' => 'Every month, what large French organisations leave open to quantum decryption:', 'footer_observatoire_link' => 'the post-quantum Observatory (in French)', 'signature_observatoire' => 'Observatory',
         'footer_audit' => 'This site’s cryptographic inventory, signed',
         'footer_audit_hint' => 'verifiable without us',
+        'footer_etat' => 'This site\'s availability over 90 days, measured from outside every five minutes and written in the', 'footer_etat_link' => 'ledger', 'footer_etat_alt' => 'the strip of the last 90 days',
         'footer_legal' => 'Legal notice and privacy', 'updated' => 'Last updated',
     ],
     'es' => [
@@ -130,6 +132,7 @@ $strings = [
         'footer_observatoire' => 'Cada mes, lo que las grandes organizaciones francesas dejan expuesto al descifrado cuántico:', 'footer_observatoire_link' => 'el Observatorio poscuántico (en francés)', 'signature_observatoire' => 'Observatorio',
         'footer_audit' => 'Inventario criptográfico de este sitio, firmado',
         'footer_audit_hint' => 'verificable sin nosotros',
+        'footer_etat' => 'Disponibilidad de este sitio en 90 días, medida desde fuera cada cinco minutos y anotada en el', 'footer_etat_link' => 'registro', 'footer_etat_alt' => 'la franja de los últimos 90 días',
         'footer_legal' => 'Aviso legal y privacidad', 'updated' => 'Actualizado el',
     ],
 ];
