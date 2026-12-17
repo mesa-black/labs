@@ -82,6 +82,10 @@ RUN go install github.com/caddyserver/xcaddy/cmd/xcaddy@v0.4.7 \
 FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
 
 # Alpine's own fixes, published after the base image was: the same scan.
+# The day of the build, from the CI: a new day changes this argument, so the
+# layer below is built again rather than taken from the CI's cache, and a fix
+# Alpine published since the last build is not left out (busybox, 17/12/2026).
+ARG APK_DAY
 RUN apk upgrade --no-cache
 
 # The official image's binary carries a file capability (cap_net_bind_service)

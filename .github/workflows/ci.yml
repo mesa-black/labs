@@ -171,6 +171,12 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       -
+        # The day, for the Dockerfile's APK_DAY: Alpine's fixes are applied at
+        # least once a day, whatever the cache holds.
+        name: Build day
+        id: apkday
+        run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      -
         # Two architectures without QEMU: the build stage runs on the runner's
         # own platform, the final stage only copies files.
         #
@@ -185,6 +191,7 @@ jobs:
           push: true
           build-args: |
             SITE_DATE=${{ steps.day.outputs.date }}
+            APK_DAY=${{ steps.apkday.outputs.day }}
           tags: ghcr.io/mesa-black/labs:${{ github.sha }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
