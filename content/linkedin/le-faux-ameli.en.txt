@@ -1,0 +1,13 @@
+On 16 December, I received a message from Ameli, France's health insurance: a sum linked to my file was waiting.
+
+It passed every check. Signed, DMARC "pass", sent by the real servers of a real company: an American clinic whose sending account had been hacked. DMARC guarantees that the domain in the address is not spoofed. It says nothing of the name shown before it, the one mail clients display in large while they hide the address.
+
+I wanted to catch it automatically: an "Ameli" that does not write from ameli.fr is lying. First try, nothing. The name was not "InfosAmeli". It was "lnfosAmeIi": an l for the I, an I for the l. Identical on screen, invisible to a keyword filter.
+
+Facteur, our free tool that already read DMARC reports, now also reads the mail you receive: it compares the name with the domain that really sends it, and names as they read, not letter by letter. In Apple Mail, a rule turns the fake ones red.
+
+It knows only about twenty brands: it narrows the trick, it does not end it. The gesture that always works is still to look at the domain, not the name.
+
+https://mesa.black/en/the-fake-ameli/
+
+#cybersecurity #phishing #DMARC #email #opensource

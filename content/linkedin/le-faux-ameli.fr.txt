@@ -1,0 +1,13 @@
+Le 16 décembre, j'ai reçu un message d'Ameli : une somme liée à mon dossier était en attente.
+
+Il passait toutes les vérifications. Signé, DMARC « pass », envoyé par les vrais serveurs d'une vraie entreprise : une clinique américaine dont un compte d'envoi avait été piraté. DMARC garantit que le domaine de l'adresse n'est pas usurpé. Il ne dit rien du nom affiché devant, celui que les messageries montrent en grand pendant qu'elles cachent l'adresse.
+
+J'ai voulu le repérer automatiquement : un « Ameli » qui n'écrit pas depuis ameli.fr ment. Premier essai, rien. Le nom n'était pas « InfosAmeli ». C'était « lnfosAmeIi » : un l à la place du I, un I à la place du l. Identique à l'écran, invisible pour un filtre par mots-clés.
+
+Facteur, notre outil libre qui lisait déjà les rapports DMARC, lit maintenant aussi le courrier qu'on reçoit : il compare le nom au domaine qui envoie vraiment, et les noms tels qu'on les lit, pas lettre par lettre. Dans Apple Mail, une règle passe les faux en rouge.
+
+Il ne connaît qu'une vingtaine de marques : il réduit la ruse, il ne l'abolit pas. Le geste qui marche toujours reste de regarder le domaine, pas le nom.
+
+https://mesa.black/le-faux-ameli/
+
+#cybersécurité #hameçonnage #phishing #DMARC #courriel #opensource
