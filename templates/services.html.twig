@@ -48,9 +48,13 @@
 {% macro glyph(name) %}
     <svg class="work-glyph" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
     {% if name == 'rex' %}
+        {# Two bubbles fill the whole width: drawn smaller, to weigh what the
+           other glyphs weigh; the stroke thickened back to theirs. #}
+        <g transform="translate(24 24) scale(.78) translate(-24 -24)" stroke-width="1.8">
         <path d="M6 10h24a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H16l-7 6v-6H6a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z"/>
         <path d="M38 18h4a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-2v5l-6-5H24a4 4 0 0 1-4-4" opacity=".55"/>
         <path d="M10 17h16M10 22h10"/>
+        </g>
     {% elseif name == 'observatoire' %}
         <path d="M6 34a18 18 0 0 1 36 0"/>
         <path d="M12 34a12 12 0 0 1 24 0" opacity=".55"/>
@@ -91,7 +95,7 @@
         <section class="svc-hero">
             <div class="svc-wide">
                 <p class="svc-kicker">{{ d.hero.kicker }}</p>
-                <h1 class="svc-title">From prototype<br>to <em>production.</em></h1>
+                <h1 class="svc-title">From prototype<br>to <em>production.</em>{% include '_crowbar.html.twig' with {id: 'crowbar-title-cuts', class: 'svc-crowbar'} only %}</h1>
                 {% if locale != 'en' %}<p class="svc-translation" lang="{{ locale }}">{{ d.hero.translation }}</p>{% endif %}
                 <p class="svc-lead">{{ d.hero.lead }}</p>
                 <p class="svc-actions">

@@ -41,8 +41,7 @@
                facility where one came in handy. Drawn here, like the mesa in
                the footer; neither is anybody else's picture. #}
             <div class="masthead-brand">
-            <a class="wordmark" href="{{ home }}"><svg class="crowbar" viewBox="0 0 24.7 18.5" aria-hidden="true"
-                fill="currentColor" stroke="currentColor" stroke-width=".6" stroke-linejoin="round"><path d="M1.96 16.53 L4.29 17.65 L6.99 18.06 L12.09 15.14 L16.95 12.33 L21.99 9.42 L23.18 8.44 L24.02 7.11 L24.39 5.58 L24.26 4.01 L23.64 2.57 L22.59 1.39 L21.17 0.75 L19.67 0.60 L18.24 0.93 L17.10 1.63 L16.00 2.81 L15.01 4.01 L15.41 4.58 L16.88 4.06 L18.24 3.52 L18.95 3.33 L19.57 3.40 L20.08 3.65 L20.45 4.03 L20.77 4.39 L20.96 4.84 L21.00 5.32 L20.89 5.78 L20.63 6.19 L20.22 6.52 L15.25 9.39 L10.39 12.19 L5.77 14.88 L4.53 14.94 L2.04 15.64Z"/></svg>{{ site.name }}</a>
+            <a class="wordmark" href="{{ home }}">{% include '_crowbar.html.twig' with {id: 'crowbar-cuts', class: 'crowbar', bold: true} only %}{{ site.name }}</a>
             {# The house beside the notebook: what BlackMesa does, one step from
                every page, without taking the home page from the blog. #}
             {% if services_url %}<a class="masthead-services" href="{{ services_url }}"
@@ -89,5 +88,14 @@
             {% if legal_url %}<p><a href="{{ legal_url }}">{{ t.footer_legal }}</a></p>{% endif %}
         </div>
     </footer>
+    {# The survey mark of the map behind the page, alive: over it, a sight
+       leaves the mark and follows the pointer, cell by cell, and goes back
+       when the pointer does; a click sends a wave from the sight that lights
+       the contour lines it crosses and rings the whole screen. Once the page
+       has scrolled, the mark alone still answers a click. CSS alone (:has on a grid of cells,
+       :active and a transition), no script;
+       only on wide screens and at the top of the page, where nothing to click
+       lies under it. #}
+    <span class="viseur-onde" aria-hidden="true"><span></span><span></span></span><span class="viseur-anneau" aria-hidden="true"><span></span></span><div class="viseur" aria-hidden="true"><div class="viseur-zone">{% for i in 1..49 %}<i></i>{% endfor %}</div><span class="viseur-mire"></span></div>
 </body>
 </html>

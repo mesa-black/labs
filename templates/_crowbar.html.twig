@@ -1,0 +1,8 @@
+{# The crowbar, drawn here: a forked claw, a chisel, two cuts in the bar.
+   Filled with currentColor; the cuts are a mask, named by the caller so two
+   crowbars on one page do not share an id. "bold" thickens it for small
+   sizes, where the thin one reads as a line. #}
+{% set w = bold|default(false) ? 5.2 : 4.2 %}
+{% set cut = bold|default(false) ? 1.6 : 1.3 %}
+{% set h = w / 2 / 1.4142 %}
+<svg class="{{ class }}" viewBox="1.6 8.4 45.4 35" aria-hidden="true"><mask id="{{ id }}" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><rect width="48" height="48" fill="#fff"/><path d="M9.2 34.2l4.8 4.8M29.7 13.7l4.8 4.8M43.5 17.8v5" stroke="#000" stroke-width="{{ cut }}" fill="none"/></mask><g mask="url(#{{ id }})"><path d="M10.6 37.4 33.6 14.4C36.2 11.8 39.3 10.4 41.7 11.4 43.8 12.3 44.2 14.9 43.8 17.5L43.5 20.4" fill="none" stroke="currentColor" stroke-width="{{ w }}" stroke-linecap="round" stroke-linejoin="round"/><path d="M{{ (10.6 - h)|round(2) }} {{ (37.4 - h)|round(2) }} {{ (10.6 + h)|round(2) }} {{ (37.4 + h)|round(2) }} 8.4 42.3Q7.6 42.9 6.4 42.9H3.2Q2.4 42.9 2.9 42.3Z" fill="currentColor"/></g></svg>

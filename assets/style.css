@@ -179,8 +179,8 @@ a { color: inherit; }
    a line at this size. */
 .crowbar {
     flex: none;
-    height: 1.35em;
-    width: 1.81em;
+    height: 1.5em;
+    width: 1.95em;
     color: var(--hazard);
 }
 
@@ -743,6 +743,8 @@ body::before {
     letter-spacing: -.025em;
 }
 .svc-title em { color: var(--hazard); font-style: italic; }
+/* The crowbar after the line, at the height of its small letters. */
+.svc-crowbar { display: inline-block; height: .5em; width: .65em; margin-left: .12em; color: var(--hazard); vertical-align: .02em; }
 .svc-translation { margin: 1rem 0 0; font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 2.6vw, 1.7rem); color: var(--muted); }
 .svc-lead { max-width: 40rem; margin: 2rem 0 0; font-size: clamp(1.05rem, 1.6vw, 1.22rem); line-height: 1.6; }
 .svc-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 0; }
@@ -761,6 +763,12 @@ body::before {
 .svc-button:hover { background: var(--hazard); border-color: var(--hazard); color: #fff; }
 .svc-button.is-quiet { background: transparent; color: var(--ink); border-color: var(--rule); }
 .svc-button.is-quiet:hover { border-color: var(--ink); background: transparent; color: var(--ink); }
+/* At night the rule is near black: the quiet button would lose its outline,
+   so it takes the orange. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .svc-button.is-quiet { border-color: var(--hazard); }
+}
+:root[data-theme="dark"] .svc-button.is-quiet { border-color: var(--hazard); }
 
 /* The path, four stations on one line; the last one lit, because it is the
    one that never ends. */
@@ -899,4 +907,148 @@ body::before {
     .services, .works, .principles, .about { grid-template-columns: 1fr; }
     .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .masthead-services { font-size: .8rem; }
+}
+
+/* The sight over the map's survey mark (bin/topo.py: 580, 404 of 1000), in
+   a box laid exactly as body::before. The column and row under the pointer
+   are set on body, for the sight and the wave both. A 7×7 grid of cells, 2.2rem each,
+   centred on the mark: the cell under the pointer says, through :has, which
+   column and row the sight moves to. Inert by default; switched on only
+   where the browser can switch it off again once the page scrolls, so the
+   cells never lie over something to click. */
+.viseur {
+    position: fixed;
+    inset: -8rem -10rem auto auto;
+    width: min(70rem, 130vw);
+    aspect-ratio: 1;
+    z-index: 1;
+    pointer-events: none;
+    display: none;
+}
+.viseur-zone {
+    position: absolute;
+    left: 58%;
+    top: 40.4%;
+    display: grid;
+    grid-template-columns: repeat(7, 2.2rem);
+    grid-auto-rows: 2.2rem;
+    translate: -50% -50%;
+}
+.viseur-mire {
+    position: absolute;
+    left: 58%;
+    top: 40.4%;
+    width: 2.4rem;
+    height: 2.4rem;
+    margin: -1.2rem 0 0 -1.2rem;
+    border: 1.5px solid var(--hazard);
+    border-radius: 50%;
+    opacity: 0;
+    scale: .4;
+    translate: calc(var(--dx, 0) * 2.2rem) calc(var(--dy, 0) * 2.2rem);
+    transition: translate .45s cubic-bezier(.2, .8, .2, 1), opacity .3s, scale .3s;
+}
+/* The cross of the sight, longer than the circle, as on the map. */
+.viseur-mire::before,
+.viseur-mire::after {
+    content: "";
+    position: absolute;
+    background: var(--hazard);
+}
+.viseur-mire::before { left: -.7rem; right: -.7rem; top: 50%; height: 1.5px; margin-top: -.75px; }
+.viseur-mire::after { top: -.7rem; bottom: -.7rem; left: 50%; width: 1.5px; margin-left: -.75px; }
+body:has(.viseur-zone > :hover) .viseur-mire { opacity: .85; scale: 1; }
+body:has(.viseur-zone > :active) .viseur-mire { scale: .8; transition-duration: .1s; }
+.viseur-zone > i { cursor: crosshair; }
+
+/* The wave, behind the text like the map: a ring around the sight, seen only through the map's own
+   contour lines (the same mask as body::before), so it lights them as it
+   passes. Pressing sets it back on the sight at full strength, at once;
+   letting go lets the transition carry it out to the edge, fading. Every
+   click starts it again. */
+.viseur-onde {
+    position: fixed;
+    inset: -8rem -10rem auto auto;
+    width: min(70rem, 130vw);
+    aspect-ratio: 1;
+    z-index: -1;
+    pointer-events: none;
+    display: none;
+    -webkit-mask: url("/topo.svg") no-repeat 0 0 / 100%;
+    mask: url("/topo.svg") no-repeat 0 0 / 100%;
+    opacity: 0;
+    transition: opacity 4.2s cubic-bezier(.7, 0, .9, .5);
+}
+/* The ring itself, 320rem across (it must reach the far corner of a wide
+   screen), drawn at its full size and scaled: a transform is what every
+   browser animates smoothly. A fainter echo follows it. */
+.viseur-onde > span, .viseur-anneau > span {
+    position: absolute;
+    left: calc(58% + var(--dx, 0) * 2.2rem);
+    top: calc(40.4% + var(--dy, 0) * 2.2rem);
+    width: 320rem;
+    height: 320rem;
+    margin: -160rem 0 0 -160rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, transparent 92%, var(--hazard) 99.7%, transparent 100%);
+    transform: scale(1);
+    transition: transform 4.2s cubic-bezier(.3, .3, .45, 1);
+}
+.viseur-onde > span + span { opacity: .45; transition-delay: .35s; }
+/* Beyond the map, over the whole screen: the same ring, faint, without the
+   mask, its centre the sight's in the viewport (the map's box is fixed:
+   right -10rem, top -8rem, min(70rem, 130vw) wide). */
+.viseur-anneau {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    display: none;
+    opacity: 0;
+    --carte: min(70rem, 130vw);
+    transition: opacity 4.2s cubic-bezier(.7, 0, .9, .5);
+}
+.viseur-anneau > span {
+    left: calc(100% + 10rem - var(--carte) + var(--carte) * .58 + var(--dx, 0) * 2.2rem);
+    top: calc(-8rem + var(--carte) * .404 + var(--dy, 0) * 2.2rem);
+    background: radial-gradient(closest-side, transparent 99.2%, var(--hazard) 99.7%, transparent 100%);
+}
+body:has(.viseur-zone > :active) :is(.viseur-onde, .viseur-anneau) { opacity: 1; transition: none; }
+body:has(.viseur-zone > :active) .viseur-anneau { opacity: .35; }
+body:has(.viseur-zone > :active) :is(.viseur-onde, .viseur-anneau) > span { transform: scale(0); transition: none; }
+
+body:has(.viseur-zone > :nth-child(7n+1):hover) { --dx: -3; }
+body:has(.viseur-zone > :nth-child(7n+2):hover) { --dx: -2; }
+body:has(.viseur-zone > :nth-child(7n+3):hover) { --dx: -1; }
+body:has(.viseur-zone > :nth-child(7n+5):hover) { --dx: 1; }
+body:has(.viseur-zone > :nth-child(7n+6):hover) { --dx: 2; }
+body:has(.viseur-zone > :nth-child(7n+7):hover) { --dx: 3; }
+body:has(.viseur-zone > :nth-child(-n+7):hover) { --dy: -3; }
+body:has(.viseur-zone > :nth-child(n+8):nth-child(-n+14):hover) { --dy: -2; }
+body:has(.viseur-zone > :nth-child(n+15):nth-child(-n+21):hover) { --dy: -1; }
+body:has(.viseur-zone > :nth-child(n+29):nth-child(-n+35):hover) { --dy: 1; }
+body:has(.viseur-zone > :nth-child(n+36):nth-child(-n+42):hover) { --dy: 2; }
+body:has(.viseur-zone > :nth-child(n+43):hover) { --dy: 3; }
+
+@media (min-width: 80rem) and (hover: hover) and (pointer: fine) {
+    @supports (animation-timeline: scroll()) {
+        .viseur, .viseur-onde, .viseur-anneau { display: block; }
+        .viseur-zone > i {
+            pointer-events: auto;
+            animation: viseur-inert linear both;
+            animation-timeline: scroll(root);
+            animation-range: 0 12rem;
+        }
+        /* The mark itself stays live at any scroll: one small square. */
+        .viseur-zone > i:nth-child(25) { animation: none; pointer-events: auto; }
+    }
+}
+@keyframes viseur-inert {
+    from { pointer-events: auto; }
+    to { pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .viseur-mire { transition: opacity .3s; }
+    .viseur-onde, .viseur-anneau { display: none !important; }
 }
