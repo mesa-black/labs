@@ -1033,7 +1033,10 @@ body:has(#onde-a:checked) .viseur-anneau { animation: anneau-fondu-a 4.2s cubic-
 body:has(#onde-b:checked) .viseur-anneau { animation: anneau-fondu-b 4.2s cubic-bezier(.7, 0, .9, .5) both; }
 body:has(#onde-a:checked) :is(.viseur-onde, .viseur-anneau) > span { animation: onde-a 4.2s cubic-bezier(.3, .3, .45, 1) both; }
 body:has(#onde-b:checked) :is(.viseur-onde, .viseur-anneau) > span { animation: onde-b 4.2s cubic-bezier(.3, .3, .45, 1) both; }
-body:has(.onde-etat:checked) .viseur-onde > span + span { animation-delay: .35s; }
+/* The echo, a little behind: as specific as the rules above, and after them,
+   or their animation shorthand would set its delay back to zero. */
+body:has(#onde-a:checked) .viseur-onde > span + span,
+body:has(#onde-b:checked) .viseur-onde > span + span { animation-delay: .35s; }
 /* Two names for the same movement: changing the name is what restarts it. */
 @keyframes onde-a { from { transform: scale(0); } to { transform: scale(1); } }
 @keyframes onde-b { from { transform: scale(0); } to { transform: scale(1); } }
