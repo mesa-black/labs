@@ -119,7 +119,9 @@ jobs:
     uses: ./.github/workflows/wire.yml
 
   # ---------------------------------------------------------------- delivery
-  # Only for a push to main, and only once the site builds, its dependencies
+  # Only for main — a push, or a rebuild started by hand (workflow_dispatch:
+  # Alpine published a fix for a package of the image, APK_DAY takes it) —
+  # and only once the site builds, its dependencies
   # are clean and its source inventory matches. The TLS probe is not in `needs`
   # on purpose: it measures the live server, which a commit to this repository
   # does not change — blocking a fix because a certificate is being renewed
@@ -127,7 +129,7 @@ jobs:
   image:
     name: Image
     needs: [build, dependencies, cryptography]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-26.04
     # The repository's default token is read-only; this job alone may write
     # packages. No personal token involved: the image is pushed by the
