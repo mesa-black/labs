@@ -48,6 +48,8 @@ In Apple Mail, an “Every Message” rule runs Facteur on each message that arr
 
 A brand the list does not know passes unnoticed. A fraudster imitating your regional bank, or a supplier nobody thought of adding, triggers nothing. Facteur narrows the trick; it does not end it.
 
+The list, though, is open. A brand left out, a domain missing: propose them on GitHub, with a pull request on [`brands.txt`](https://github.com/mesa-black/facteur/blob/main/brands.txt). The [contribution guide](https://github.com/mesa-black/facteur/blob/main/CONTRIBUTING.md) says what a line holds and which source to give for each domain. And Apple Mail is only a start: Thunderbird and Outlook are on the way.
+
 The gesture that always works is still the simplest: before clicking, look at the address's domain, not the name. Mail clients hide it; clicking on the name is often enough to see it.
 
 And two useful gestures when one arrives:

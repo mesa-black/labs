@@ -48,6 +48,8 @@ Dans Apple Mail, une règle « Tous les messages » lance Facteur sur chaque mes
 
 Une marque que la liste ne connaît pas passe inaperçue. Un fraudeur qui imite votre banque régionale, ou un fournisseur que personne n'a pensé à ajouter, ne déclenchera rien. Facteur réduit la ruse ; il ne l'abolit pas.
 
+La liste, elle, est ouverte. Une marque oubliée, un domaine qui manque : proposez-les sur GitHub, par une pull request sur [`brands.txt`](https://github.com/mesa-black/facteur/blob/main/brands.txt). Le [guide de contribution](https://github.com/mesa-black/facteur/blob/main/CONTRIBUTING.md) dit ce qu'une ligne contient et quelle source donner pour chaque domaine. Et Apple Mail n'est qu'un début : Thunderbird et Outlook sont en route.
+
 Le geste qui marche à tous les coups reste le plus simple : avant de cliquer, regarder le domaine de l'adresse, pas le nom. Les messageries le cachent ; il suffit souvent de cliquer sur le nom pour le voir.
 
 Et deux gestes utiles quand on en reçoit un :

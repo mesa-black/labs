@@ -48,6 +48,8 @@ En Apple Mail, una regla «Todos los mensajes» ejecuta Facteur con cada mensaje
 
 Una marca que la lista no conoce pasa inadvertida. Un estafador que imita a su banco regional, o a un proveedor que nadie pensó en añadir, no activa nada. Facteur reduce el engaño; no lo elimina.
 
+La lista, en cambio, está abierta. Una marca olvidada, un dominio que falta: propóngalos en GitHub, con una pull request sobre [`brands.txt`](https://github.com/mesa-black/facteur/blob/main/brands.txt). La [guía de contribución](https://github.com/mesa-black/facteur/blob/main/CONTRIBUTING.md) explica lo que contiene una línea y qué fuente dar para cada dominio. Y Apple Mail es solo el comienzo: Thunderbird y Outlook están en camino.
+
 El gesto que siempre funciona sigue siendo el más sencillo: antes de hacer clic, mirar el dominio de la dirección, no el nombre. Los clientes de correo lo ocultan; a menudo basta con hacer clic en el nombre para verlo.
 
 Y dos gestos útiles cuando llega uno:
