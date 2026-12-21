@@ -2,7 +2,7 @@
 title: "Le faux Ameli passait toutes les vérifications"
 standfirst: "Le 16 décembre, un message « Ameli » nous annonçait qu'une somme nous attendait. Il était signé, venait des vrais serveurs d'une vraie entreprise, et passait DMARC. Ce qui le trahissait, aucune messagerie ne le regardait : le nom affiché, et la façon dont il était écrit. Nous avons appris à Facteur à le lire."
 key: le-faux-ameli
-date: 2026-12-22
+date: 2026-12-21
 slug: le-faux-ameli
 ---
 

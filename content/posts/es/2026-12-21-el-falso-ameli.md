@@ -2,7 +2,7 @@
 title: "El falso Ameli pasaba todas las comprobaciones"
 standfirst: "El 16 de diciembre, un mensaje de «Ameli», el seguro de salud francés, nos anunciaba que una suma nos esperaba. Estaba firmado, venía de los servidores reales de una empresa real y pasaba DMARC. Lo que lo delataba, ningún cliente de correo lo miraba: el nombre mostrado, y la forma en que estaba escrito. Enseñamos a Facteur a leerlo."
 key: le-faux-ameli
-date: 2026-12-22
+date: 2026-12-21
 slug: el-falso-ameli
 ---
 

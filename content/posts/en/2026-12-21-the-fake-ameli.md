@@ -2,7 +2,7 @@
 title: "The fake Ameli passed every check"
 standfirst: "On 16 December, a message from “Ameli”, France's national health insurance, told us a sum was waiting for us. It was signed, came from the real servers of a real company, and passed DMARC. What gave it away, no mail client looked at: the name it showed, and the way that name was spelled. We taught Facteur to read it."
 key: le-faux-ameli
-date: 2026-12-22
+date: 2026-12-21
 slug: the-fake-ameli
 ---
 
