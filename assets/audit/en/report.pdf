@@ -3,10 +3,10 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Count 4 /Kids [3 0 R 5 0 R 7 0 R 9 0 R] >>
+<< /Type /Pages /Count 5 /Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R] >>
 endobj
 3 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 11 0 R /F2 12 0 R /F3 13 0 R >> >> /Contents 4 0 R >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 13 0 R /F2 14 0 R /F3 15 0 R >> >> /Contents 4 0 R >>
 endobj
 4 0 obj
 << /Length 4786 >>
@@ -79,12 +79,12 @@ BT 0 g /F2 9.5 Tf 56.00 94.28 Td (DANE) Tj ET
 BT 0 g /F1 9.5 Tf 206.00 94.28 Td (0 of 2 mail servers pinned under DNSSEC) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 75.17 Td (-) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 75.17 Td (DMARC in p=quarantine: forged mail goes to spam rather than being refused. p=reject, once the reports show) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — BlackMesa Labs · 1/4) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — BlackMesa Labs · 1/5) Tj ET
 
 endstream
 endobj
 5 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 11 0 R /F2 12 0 R /F3 13 0 R >> >> /Contents 6 0 R >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 13 0 R /F2 14 0 R /F3 15 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
 << /Length 5209 >>
@@ -96,7 +96,7 @@ BT 0 g /F2 11.5 Tf 56.00 727.56 Td (WATCH 1) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 696.69 Td (ECDSA undeclared) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 678.89 Td (Signature: not harvestable. Migrate before 2030 for compliance, with no confidentiality urgency. Server certificate.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 665.78 Td (Its lifetime is short: replacing it with a post-quantum signature happens at renewal, with no data migration.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 647.67 Td (Accept this finding: sablier accept 4d2a0227 --reason="…" --until=2027-06-15) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 647.67 Td (Accept this finding: sablier accept 4d2a0227 --reason="…" --until=2027-06-21) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 629.56 Td (The tool is wrong? Open a pre-filled report) Tj ET
 BT 0 g /F2 11.5 Tf 56.00 600.45 Td (ACCEPTED 1) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 569.58 Td (Mail encryption not required undeclared) Tj ET
@@ -141,29 +141,29 @@ BT 0 g /F1 9.5 Tf 56.00 137.40 Td (An inventory that does not say what it failed
 BT 0 g /F2 11.5 Tf 56.00 108.29 Td (What it looked for and did not find) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 88.42 Td (Every line here is a result rather than a silence: a detector opened these files and got nothing out of them. The) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 75.31 Td (count is there so you can judge how far the sentence reaches instead of taking it.) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — BlackMesa Labs · 2/4) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — BlackMesa Labs · 2/5) Tj ET
 
 endstream
 endobj
 7 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 11 0 R /F2 12 0 R /F3 13 0 R >> >> /Contents 8 0 R >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 13 0 R /F2 14 0 R /F3 15 0 R >> >> /Contents 8 0 R >>
 endobj
 8 0 obj
 << /Length 5801 >>
 stream
 BT 0 g /F1 9.5 Tf 56.00 785.89 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 785.89 Td (7 PHP file\(s\) read: no cryptographic call.) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 785.89 Td (4 PHP file\(s\) read: no cryptographic call.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 769.78 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 769.78 Td (471 file\(s\) read: no private key, no certificate, no keystore in the versioned tree.) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 769.78 Td (387 file\(s\) read: no private key, no certificate, no keystore in the versioned tree.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 753.67 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 753.67 Td (127 binary file\(s\) examined: none carries a key block, bytes past the end of the image, or an extension that lies) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 753.67 Td (108 binary file\(s\) examined: none carries a key block, bytes past the end of the image, or an extension that lies) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 740.56 Td (about its content.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 724.45 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 724.45 Td (2 dependency file\(s\) read: no catalogued cryptographic library.) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 724.45 Td (1 dependency file\(s\) read: no catalogued cryptographic library.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 708.34 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 708.34 Td (2 web server configuration\(s\) read: no cipher and no protocol version declared.) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 708.34 Td (1 web server configuration\(s\) read: no cipher and no protocol version declared.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 692.23 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 692.23 Td (7 script\(s\) and Dockerfile\(s\) read: no cryptographic command.) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 692.23 Td (5 script\(s\) and Dockerfile\(s\) read: no cryptographic command.) Tj ET
 BT 0 g /F2 11.5 Tf 56.00 665.12 Td (What there is to change) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 645.25 Td (1 place\(s\) to revisit, across 1 file\(s\). The rows below count places, not weeks.) Tj ET
 BT 0 g /F2 8.5 Tf 56.00 621.14 Td (Algorithm) Tj ET
@@ -206,20 +206,20 @@ BT 0 g /F2 11.5 Tf 56.00 240.61 Td (False positive?) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 220.74 Td (Two different things get called a false positive, and they do not go to the same place.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 202.63 Td (1. The tool is right, but this finding is accepted here. That is a project decision: add this block to your declaration. It) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 189.52 Td (is versioned, so the review happens in code review. A reason and an expiry date are both required.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 171.41 Td (On the command line: sablier accept <fingerprint> --reason="…" --until=2027-06-15) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 171.41 Td (On the command line: sablier accept <fingerprint> --reason="…" --until=2027-06-21) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 153.30 Td (2. The tool is wrong. That is a rule to fix, and it belongs in Sablier's own repository: github.com/mesa-black/sablier) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 135.19 Td (The fingerprint printed next to each finding identifies it, and it is what you quote in either case. It is computed from) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 122.08 Td (the evidence rather than the line number: it survives the code moving, and it changes the day the line materially) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 108.97 Td (changes.) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — BlackMesa Labs · 3/4) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — BlackMesa Labs · 3/5) Tj ET
 
 endstream
 endobj
 9 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 11 0 R /F2 12 0 R /F3 13 0 R >> >> /Contents 10 0 R >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 13 0 R /F2 14 0 R /F3 15 0 R >> >> /Contents 10 0 R >>
 endobj
 10 0 obj
-<< /Length 6983 >>
+<< /Length 7013 >>
 stream
 BT 0 g /F2 11.5 Tf 56.00 785.89 Td (Digest and signature) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 766.02 Td (findings digest) Tj ET
@@ -268,51 +268,67 @@ BT 0 g /F1 9.5 Tf 56.00 263.28 Td (Checked without any authority, with the proof
 BT 0 g /F1 9.5 Tf 56.00 245.17 Td (The official client \(pip install opentimestamps-client\) takes the block header from a Bitcoin node of your own.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 232.06 Td (sablier verify takes it from two public explorers that must agree, and checks the header's proof of work itself rather) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 218.95 Td (than believing them; on a machine with no network, the header is passed by hand with --block-header.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 200.84 Td (What the signature guarantees: the list of what was found — each algorithm, the file it was found in, the verdict it) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 187.73 Td (was given. It does not depend on how this page is laid out or on the language it is written in: the same analysis) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 174.62 Td (checks out in French, English or Spanish. The page itself has its own signature, in the file report.html.page.sig filed) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 161.51 Td (beside it. That one is made from a fingerprint of the file — change one character and the fingerprint changes) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 148.40 Td (completely — so if a single character of this page is changed, a verdict, a date, a comma, checking it fails. What) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 135.29 Td (neither signature can stop: whoever holds the signing key can sign another page. Which key is the right one is the) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 122.18 Td (subject of the next paragraph. One command checks both: sablier verify report.html.sig --declare=sablier.json) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 104.07 Td (What the signatures establish: the list and the page were signed by the key the declaration designates. What ties) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 90.96 Td (that key to somebody is not this page — it is the history of the file that declares it, where any change of key is a) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 77.85 Td (dated commit anybody can read.) Tj ET
-BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — BlackMesa Labs · 4/4) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 200.84 Td (This date is earlier than the report's \(21/12/2026 07:54 UTC\), and that is not an inconsistency: the findings have) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 187.73 Td (not moved since, so the original signature and the original token are both kept. Only the rendering changed. The) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 174.62 Td (earliest attestation is the one that carries weight — re-signing and re-attesting on every run would destroy the) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 161.51 Td (antecedence it establishes, for no new information at all.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 143.40 Td (What the signature guarantees: the list of what was found — each algorithm, the file it was found in, the verdict it) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 130.29 Td (was given. It does not depend on how this page is laid out or on the language it is written in: the same analysis) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 117.18 Td (checks out in French, English or Spanish. The page itself has its own signature, in the file report.html.page.sig filed) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 104.07 Td (beside it. That one is made from a fingerprint of the file — change one character and the fingerprint changes) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 90.96 Td (completely — so if a single character of this page is changed, a verdict, a date, a comma, checking it fails. What) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 77.85 Td (neither signature can stop: whoever holds the signing key can sign another page. Which key is the right one is the) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — BlackMesa Labs · 4/5) Tj ET
 
 endstream
 endobj
 11 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 13 0 R /F2 14 0 R /F3 15 0 R >> >> /Contents 12 0 R >>
 endobj
 12 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+<< /Length 616 >>
+stream
+BT 0 g /F1 9.5 Tf 56.00 785.89 Td (subject of the next paragraph. One command checks both: sablier verify report.html.sig --declare=sablier.json) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 767.78 Td (What the signatures establish: the list and the page were signed by the key the declaration designates. What ties) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 754.67 Td (that key to somebody is not this page — it is the history of the file that declares it, where any change of key is a) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 741.56 Td (dated commit anybody can read.) Tj ET
+BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — BlackMesa Labs · 5/5) Tj ET
+
+endstream
 endobj
 13 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
 endobj
 14 0 obj
-<< /Title (Sablier — BlackMesa Labs) /Producer (Sablier 0.20.0) /CreationDate (D:20261215001627) >>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+15 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+16 0 obj
+<< /Title (Sablier — BlackMesa Labs) /Producer (Sablier 0.21.0) /CreationDate (D:20261221085410) >>
 endobj
 xref
-0 15
+0 17
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000133 00000 n 
-0000000288 00000 n 
-0000005125 00000 n 
-0000005280 00000 n 
-0000010540 00000 n 
-0000010695 00000 n 
-0000016547 00000 n 
-0000016703 00000 n 
-0000023738 00000 n 
-0000023836 00000 n 
-0000023939 00000 n 
-0000024035 00000 n 
+0000000140 00000 n 
+0000000295 00000 n 
+0000005132 00000 n 
+0000005287 00000 n 
+0000010547 00000 n 
+0000010702 00000 n 
+0000016554 00000 n 
+0000016710 00000 n 
+0000023775 00000 n 
+0000023932 00000 n 
+0000024599 00000 n 
+0000024697 00000 n 
+0000024800 00000 n 
+0000024896 00000 n 
 trailer
-<< /Size 15 /Root 1 0 R /Info 14 0 R >>
+<< /Size 17 /Root 1 0 R /Info 16 0 R >>
 startxref
-24151
+25012
 %%EOF

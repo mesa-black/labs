@@ -97,7 +97,7 @@ BT 0 g /F2 10.0 Tf 56.00 696.69 Td (ECDSA non déclaré) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 678.89 Td (Signature : pas de récolte possible. À migrer avant 2030 pour la conformité, sans urgence de confidentialité.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 665.78 Td (Certificat serveur. Sa durée de vie est courte : le remplacer par une signature post-quantique se fera au) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 652.67 Td (renouvellement, sans migration de données.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 634.56 Td (Accepter ce constat : sablier accept 4d2a0227 --reason="…" --until=2027-06-15) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 634.56 Td (Accepter ce constat : sablier accept 4d2a0227 --reason="…" --until=2027-06-21) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 616.45 Td (L'outil a tort ? Ouvrir un signalement pré-rempli) Tj ET
 BT 0 g /F2 11.5 Tf 56.00 587.34 Td (ACCEPTÉ 1) Tj ET
 BT 0 g /F2 10.0 Tf 56.00 556.47 Td (Chiffrement du courrier non exigé non déclaré) Tj ET
@@ -154,18 +154,18 @@ BT 0 g /F2 11.5 Tf 56.00 785.89 Td (Ce qu'il a cherché et n'a pas trouvé) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 766.02 Td (Chaque ligne est un résultat, pas un silence : un détecteur a ouvert ces fichiers et n'en a rien tiré. Le nombre est là) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 752.91 Td (pour que vous puissiez juger la portée de la phrase plutôt que la croire.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 734.80 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 734.80 Td (7 fichier\(s\) PHP lu\(s\) : aucun appel cryptographique.) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 734.80 Td (4 fichier\(s\) PHP lu\(s\) : aucun appel cryptographique.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 718.69 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 718.69 Td (471 fichier\(s\) lu\(s\) : aucune clé privée, aucun certificat, aucun magasin de clés dans l'arborescence versionnée.) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 718.69 Td (387 fichier\(s\) lu\(s\) : aucune clé privée, aucun certificat, aucun magasin de clés dans l'arborescence versionnée.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 702.58 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 702.58 Td (127 fichier\(s\) binaire\(s\) examiné\(s\) : aucun ne porte de bloc de clé, d'octets après la fin de l'image, ni) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 702.58 Td (108 fichier\(s\) binaire\(s\) examiné\(s\) : aucun ne porte de bloc de clé, d'octets après la fin de l'image, ni) Tj ET
 BT 0 g /F1 9.5 Tf 70.00 689.47 Td (d'extension qui mente sur son contenu.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 673.36 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 673.36 Td (2 fichier\(s\) de dépendances lu\(s\) : aucune bibliothèque cryptographique du catalogue.) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 673.36 Td (1 fichier\(s\) de dépendances lu\(s\) : aucune bibliothèque cryptographique du catalogue.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 657.25 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 657.25 Td (2 configuration\(s\) de serveur web lue\(s\) : aucun chiffre ni version de protocole déclarés.) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 657.25 Td (1 configuration\(s\) de serveur web lue\(s\) : aucun chiffre ni version de protocole déclarés.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 641.14 Td (-) Tj ET
-BT 0 g /F1 9.5 Tf 70.00 641.14 Td (7 script\(s\) et Dockerfile lu\(s\) : aucune commande cryptographique.) Tj ET
+BT 0 g /F1 9.5 Tf 70.00 641.14 Td (5 script\(s\) et Dockerfile lu\(s\) : aucune commande cryptographique.) Tj ET
 BT 0 g /F2 11.5 Tf 56.00 614.03 Td (Ce qu'il y a à changer) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 594.16 Td (1 emplacement\(s\) à reprendre, dans 1 fichier\(s\). Les lignes ci-dessous comptent des endroits, pas des semaines.) Tj ET
 BT 0 g /F2 8.5 Tf 56.00 570.05 Td (Algorithme) Tj ET
@@ -207,7 +207,7 @@ BT 0 g /F2 11.5 Tf 56.00 202.63 Td (Faux positif ?) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 182.76 Td (Deux choses s'appellent « faux positif », et elles ne vont pas au même endroit.) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 164.65 Td (1. L'outil a raison, mais ce constat est accepté ici. C'est une décision de projet : ajoutez ce bloc à votre déclaration,) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 151.54 Td (elle est versionnée, donc la relecture se fait en revue de code. La raison et la date d'expiration sont obligatoires.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 133.43 Td (En ligne de commande : sablier accept <empreinte> --reason="…" --until=2027-06-15) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 133.43 Td (En ligne de commande : sablier accept <empreinte> --reason="…" --until=2027-06-21) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 115.32 Td (2. L'outil a tort. C'est une règle à corriger, et sa place est dans le dépôt de Sablier : github.com/mesa-black/sablier) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 97.21 Td (L'empreinte imprimée à côté de chaque constat le désigne, et c'est elle qu'on cite dans les deux cas. Elle est) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 84.10 Td (calculée sur la preuve, pas sur le numéro de ligne : elle survit à un déplacement du code, et change le jour où la) Tj ET
@@ -220,7 +220,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 13 0 R /F2 14 0 R /F3 15 0 R >> >> /Contents 10 0 R >>
 endobj
 10 0 obj
-<< /Length 6957 >>
+<< /Length 6974 >>
 stream
 BT 0 g /F2 11.5 Tf 56.00 785.89 Td (Empreinte et signature) Tj ET
 BT 0 g /F2 9.5 Tf 56.00 766.02 Td (empreinte des constats) Tj ET
@@ -271,14 +271,14 @@ BT 0 g /F1 9.5 Tf 56.00 232.06 Td (Le client officiel \(pip install opentimestam
 BT 0 g /F1 9.5 Tf 56.00 218.95 Td (verify le prend auprès de deux explorateurs publics qui doivent concorder, et vérifie lui-même la preuve de travail) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 205.84 Td (de l'en-tête plutôt que de les croire ; sur une machine sans réseau, l'en-tête se passe à la main avec) Tj ET
 BT 0 g /F1 9.5 Tf 56.00 192.73 Td (--block-header.) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 174.62 Td (Ce que la signature garantit : la liste de ce qui a été trouvé — chaque algorithme, le fichier où il a été trouvé, le) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 161.51 Td (verdict qui lui a été donné. Elle ne dépend ni de la mise en page ni de la langue : la même analyse se vérifie en) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 148.40 Td (français, en anglais ou en espagnol. La page elle-même a sa propre signature, dans le fichier report.html.page.sig) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 135.29 Td (déposé à côté d'elle. Celle-là est calculée sur une empreinte du fichier — changez un seul caractère et l'empreinte) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 122.18 Td (change complètement —, si bien que si un seul caractère de cette page est modifié, un verdict, une date, une) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 109.07 Td (virgule, la vérification échoue. Ce qu'aucune des deux ne peut empêcher : celui qui détient la clé de signature peut) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 95.96 Td (signer une autre page. Savoir quelle clé est la bonne, c'est l'objet du paragraphe suivant. Une seule commande) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 82.85 Td (vérifie les deux : sablier verify report.html.sig --declare=sablier.json) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 174.62 Td (Cette date est antérieure à celle du rapport \(21/12/2026 07:53 UTC\), et ce n'est pas une incohérence : les constats) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 161.51 Td (n'ont pas bougé depuis, donc la signature et le jeton d'origine sont tous deux conservés. Seul le rendu a changé.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 148.40 Td (C'est l'attestation la plus ancienne qui a une valeur — en resignant et en réattestant à chaque passage, on détruirait) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 135.29 Td (l'antériorité qu'elle établit, pour n'y gagner aucune information nouvelle.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 117.18 Td (Ce que la signature garantit : la liste de ce qui a été trouvé — chaque algorithme, le fichier où il a été trouvé, le) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 104.07 Td (verdict qui lui a été donné. Elle ne dépend ni de la mise en page ni de la langue : la même analyse se vérifie en) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 90.96 Td (français, en anglais ou en espagnol. La page elle-même a sa propre signature, dans le fichier report.html.page.sig) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 77.85 Td (déposé à côté d'elle. Celle-là est calculée sur une empreinte du fichier — changez un seul caractère et l'empreinte) Tj ET
 BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — BlackMesa Labs · 4/5) Tj ET
 
 endstream
@@ -287,11 +287,15 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 13 0 R /F2 14 0 R /F3 15 0 R >> >> /Contents 12 0 R >>
 endobj
 12 0 obj
-<< /Length 496 >>
+<< /Length 1074 >>
 stream
-BT 0 g /F1 9.5 Tf 56.00 785.89 Td (Ce que les signatures établissent : la liste et la page ont été signées par la clé que la déclaration désigne. Ce qui) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 772.78 Td (rattache cette clé à quelqu'un n'est pas cette page — c'est l'historique du fichier qui la déclare, où tout changement) Tj ET
-BT 0 g /F1 9.5 Tf 56.00 759.67 Td (de clé est un commit daté que n'importe qui peut relire.) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 785.89 Td (change complètement —, si bien que si un seul caractère de cette page est modifié, un verdict, une date, une) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 772.78 Td (virgule, la vérification échoue. Ce qu'aucune des deux ne peut empêcher : celui qui détient la clé de signature peut) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 759.67 Td (signer une autre page. Savoir quelle clé est la bonne, c'est l'objet du paragraphe suivant. Une seule commande) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 746.56 Td (vérifie les deux : sablier verify report.html.sig --declare=sablier.json) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 728.45 Td (Ce que les signatures établissent : la liste et la page ont été signées par la clé que la déclaration désigne. Ce qui) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 715.34 Td (rattache cette clé à quelqu'un n'est pas cette page — c'est l'historique du fichier qui la déclare, où tout changement) Tj ET
+BT 0 g /F1 9.5 Tf 56.00 702.23 Td (de clé est un commit daté que n'importe qui peut relire.) Tj ET
 BT 0.45 g /F1 7.5 Tf 56.00 38.00 Td (Sablier — BlackMesa Labs · 5/5) Tj ET
 
 endstream
@@ -306,7 +310,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
 endobj
 16 0 obj
-<< /Title (Sablier — BlackMesa Labs) /Producer (Sablier 0.20.0) /CreationDate (D:20261215001602) >>
+<< /Title (Sablier — BlackMesa Labs) /Producer (Sablier 0.21.0) /CreationDate (D:20261221085346) >>
 endobj
 xref
 0 17
@@ -321,14 +325,14 @@ xref
 0000010893 00000 n 
 0000017365 00000 n 
 0000017521 00000 n 
-0000024530 00000 n 
-0000024687 00000 n 
-0000025234 00000 n 
-0000025332 00000 n 
-0000025435 00000 n 
-0000025531 00000 n 
+0000024547 00000 n 
+0000024704 00000 n 
+0000025830 00000 n 
+0000025928 00000 n 
+0000026031 00000 n 
+0000026127 00000 n 
 trailer
 << /Size 17 /Root 1 0 R /Info 16 0 R >>
 startxref
-25647
+26243
 %%EOF
