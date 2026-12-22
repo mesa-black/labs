@@ -47,7 +47,7 @@ services:
     url: "https://github.com/mesa-black/sablier"
   - title: "Dirección interina y CTO interino"
     text: "CTO, Head of Engineering o directivo interino, el tiempo que haga falta: arquitectura, contratación, organización, retomar un equipo o un proyecto en dificultades. Presencial o a distancia, hasta que el relevo esté en su sitio."
-    proof: "Más de veinte años de dirección técnica, entre ellos SensioLabs y PrestaShop."
+    proof: "Más de veinte años de dirección técnica, entre otros en SensioLabs y PrestaShop."
     url: "https://www.linkedin.com/in/jeromenadaud"
 works_label: "Nuestro trabajo"
 works_intro: "Lo que construimos para nosotros funciona en producción, y casi todo es público: el código, los manifiestos, las mediciones."
@@ -91,7 +91,7 @@ works:
 principles_label: "Cómo trabajamos"
 principles:
   - title: "Público"
-    text: "Lo que construimos para nosotros se publica: el código, los manifiestos, las reglas. Puede leer antes de creernos."
+    text: "Lo que construimos para nosotros se publica: el código, los manifiestos, las reglas. Puede leerlo antes de creernos."
     url: "https://github.com/mesa-black"
     link: "github.com/mesa-black"
   - title: "Firmado y fechado"

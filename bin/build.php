@@ -135,7 +135,7 @@ $strings = [
         'footer_observatoire' => 'Cada mes, lo que las grandes organizaciones francesas dejan expuesto al descifrado cuántico:', 'footer_observatoire_link' => 'el Observatorio poscuántico (en francés)', 'signature_observatoire' => 'Observatorio',
         'footer_audit' => 'Inventario criptográfico de este sitio, firmado',
         'footer_audit_hint' => 'verificable sin nosotros',
-        'footer_etat' => 'Disponibilidad de este sitio en 90 días, medida desde fuera cada cinco minutos y anotada en el', 'footer_etat_link' => 'registro', 'footer_etat_alt' => 'la franja de los últimos 90 días',
+        'footer_etat' => 'Disponibilidad de este sitio en los últimos 90 días, medida desde fuera cada cinco minutos y anotada en el', 'footer_etat_link' => 'registro', 'footer_etat_alt' => 'la franja de los últimos 90 días',
         'footer_legal' => 'Aviso legal y privacidad', 'updated' => 'Actualizado el',
     ],
 ];
