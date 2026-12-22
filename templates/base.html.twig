@@ -83,6 +83,7 @@
             {# French only: the other languages say so in the link itself. #}
             <p>{{ t.footer_observatoire }} <a href="https://observatoire.mesa.black/" target="_blank" rel="noopener"{{ locale != 'fr' ? ' hreflang="fr"' : '' }}>{{ t.footer_observatoire_link }}</a>.</p>
             <p>{{ t.footer_stellar }} <a href="https://stellar.mesa.black/?lang={{ locale }}" target="_blank" rel="noopener">{{ t.footer_stellar_link }}</a>.</p>
+            <p>{{ t.footer_capsule }} <a href="https://capsule.mesa.black/?lang={{ locale }}" target="_blank" rel="noopener">Capsule</a>.</p>
             {% if audit_published %}<p>{{ t.footer_audit }} :
                 <a href="{{ audit_url }}" target="_blank" rel="noopener">{{ t.footer_audit_hint }}</a>.</p>{% endif %}
             {# The strip from Registre, served from this address (/etat.svg, by the
